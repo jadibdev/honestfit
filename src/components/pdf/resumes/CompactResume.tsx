@@ -1,0 +1,204 @@
+
+import React from 'react';
+import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
+import { ResumeData } from '@/lib/types';
+import { DESIGN } from '@/lib/design-system';
+
+// Compact: High density, 2 columns for experience/skills, minimal spacing
+
+const styles = StyleSheet.create({
+    page: {
+        padding: 24, // Tighter margin
+        fontFamily: 'Helvetica',
+        fontSize: 9, // Smaller base
+        color: '#111827',
+    },
+    // Header
+    header: {
+        marginBottom: 12,
+        borderBottomWidth: 1,
+        borderBottomColor: '#ccc',
+        paddingBottom: 8,
+    },
+    name: {
+        fontSize: 18,
+        fontFamily: 'Helvetica-Bold',
+        marginBottom: 4,
+    },
+    contactRow: {
+        flexDirection: 'row',
+        gap: 12,
+        fontSize: 8,
+        color: '#4b5563',
+    },
+
+    // 2-Column Main Layout
+    container: {
+        flexDirection: 'row',
+        gap: 16,
+    },
+    leftCol: {
+        width: '65%', // Main content
+    },
+    rightCol: {
+        width: '35%', // Sidebar content
+    },
+
+    // Section
+    section: {
+        marginBottom: 10,
+    },
+    sectionTitle: {
+        fontSize: 10,
+        fontFamily: 'Helvetica-Bold',
+        textTransform: 'uppercase',
+        borderBottomWidth: 1,
+        borderBottomColor: '#e5e7eb',
+        marginBottom: 4,
+        paddingBottom: 2,
+    },
+
+    // Items
+    jobBlock: {
+        marginBottom: 8,
+    },
+    roleLine: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'baseline',
+    },
+    role: {
+        fontFamily: 'Helvetica-Bold',
+        fontSize: 10,
+    },
+    company: {
+        fontSize: 9,
+        fontStyle: 'italic',
+        color: '#374151',
+    },
+    dates: {
+        fontSize: 8,
+        color: '#6b7280',
+    },
+    bullet: {
+        flexDirection: 'row',
+        marginLeft: 4,
+    },
+    bulletText: {
+        fontSize: 8.5,
+        lineHeight: 1.3,
+        flex: 1,
+    },
+
+    // Skill Tag for compact
+    skillText: {
+        fontSize: 8,
+        backgroundColor: '#f3f4f6',
+        padding: '2 4',
+        borderRadius: 2,
+        marginRight: 4,
+        marginBottom: 4,
+    }
+});
+
+interface CompactResumeProps {
+    data: ResumeData;
+}
+
+export const CompactResume = ({ data }: CompactResumeProps) => {
+    const { profile, experience, education, skills, projects } = data;
+
+    return (
+        <Page size="A4" style={styles.page}>
+            {/* Compact Header */}
+            <View style={styles.header}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                    <View>
+                        <Text style={styles.name}>{profile.firstName} {profile.lastName}</Text>
+                        <Text style={{ fontSize: 10, color: '#4b5563' }}>{profile.title}</Text>
+                    </View>
+                    <View style={styles.contactRow}>
+                        <Text>{profile.email}</Text>
+                        <Text>|</Text>
+                        <Text>{profile.phone}</Text>
+                        <Text>|</Text>
+                        <Text>{profile.location}</Text>
+                        {profile.linkedin && <><Text>|</Text><Text>{profile.linkedin}</Text></>}
+                    </View>
+                </View>
+            </View>
+
+            <View style={styles.container}>
+                {/* Main Column */}
+                <View style={styles.leftCol}>
+                    {profile.summary && (
+                        <View style={styles.section}>
+                            <Text style={styles.sectionTitle}>Summary</Text>
+                            <Text style={{ fontSize: 9, lineHeight: 1.3, textAlign: 'justify' }}>{profile.summary}</Text>
+                        </View>
+                    )}
+
+                    <View style={styles.section}>
+                        <Text style={styles.sectionTitle}>Key Experience</Text>
+                        {experience.map((job, i) => (
+                            <View key={i} style={styles.jobBlock}>
+                                <View style={styles.roleLine}>
+                                    <Text style={styles.role}>{job.role}</Text>
+                                    <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                                </View>
+                                <Text style={styles.company}>{job.company}, {job.location}</Text>
+                                <View style={{ marginTop: 2 }}>
+                                    {(job.bullets || []).map((bullet, j) => (
+                                        <View key={j} style={styles.bullet}>
+                                            <Text style={{ fontSize: 8, marginRight: 4 }}>•</Text>
+                                            <Text style={styles.bulletText}>{bullet}</Text>
+                                        </View>
+                                    ))}
+                                </View>
+                            </View>
+                        ))}
+                    </View>
+                </View>
+
+                {/* Sidebar Column */}
+                <View style={styles.rightCol}>
+                    {education && education.length > 0 && (
+                        <View style={styles.section}>
+                            <Text style={styles.sectionTitle}>Education</Text>
+                            {education.map((edu, i) => (
+                                <View key={i} style={{ marginBottom: 6 }}>
+                                    <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{edu.degree}</Text>
+                                    <Text style={{ fontSize: 8 }}>{edu.institution}</Text>
+                                    <Text style={{ fontSize: 8, color: '#6b7280' }}>{edu.endDate}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    )}
+
+                    {skills && skills.length > 0 && (
+                        <View style={styles.section}>
+                            <Text style={styles.sectionTitle}>Expertise</Text>
+                            <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+                                {skills.map((skill, i) => (
+                                    <Text key={i} style={styles.skillText}>{skill}</Text>
+                                ))}
+                            </View>
+                        </View>
+                    )}
+
+                    {projects && projects.length > 0 && (
+                        <View style={styles.section}>
+                            <Text style={styles.sectionTitle}>Projects</Text>
+                            {projects.map((proj, i) => (
+                                <View key={i} style={{ marginBottom: 6 }}>
+                                    <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{proj.name}</Text>
+                                    <Text style={{ fontSize: 8 }}>{proj.description}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    )}
+                </View>
+            </View>
+        </Page>
+    );
+};

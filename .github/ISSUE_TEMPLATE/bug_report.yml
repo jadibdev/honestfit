@@ -1,0 +1,47 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste an API key, a full resume, or other personal data here.**
+        Security problems go through a private advisory instead (see SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Hosted demo (honestfit.vercel.app)
+        - Self-hosted
+        - Local development
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: AI provider and model (if relevant)
+      placeholder: e.g. OpenAI gpt-4o-mini, OpenRouter, local Ollama
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Check that they contain no keys or personal data.
+      render: text

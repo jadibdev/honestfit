@@ -1,0 +1,55 @@
+name: E2E (manual)
+
+# Playwright against `next dev` with placeholder Supabase values: no secrets, and
+# no calls to a real project (the tests mock the Supabase REST endpoints they need).
+# Manual for now: run it once from the Actions tab, refresh the visual snapshots
+# if needed, then add `pull_request` to `on:` to make it a regular check.
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Regenerate visual snapshots and upload them as an artifact'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright
+    runs-on: ubuntu-24.04
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_placeholder
+      NEXT_PUBLIC_ENABLE_EMAIL_LOGIN: 'true'
+      BILLING_MODE: byok
+      HOSTED_MODE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright
+        run: npx playwright test ${{ inputs.update_snapshots && '--update-snapshots' || '' }}
+
+      - name: Upload report and snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: |
+            playwright-report/
+            tests/visual.spec.ts-snapshots/
+          retention-days: 7

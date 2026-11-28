@@ -1,0 +1,21 @@
+{
+    "name": "Honestfit",
+    "short_name": "Honestfit",
+    "description": "Open-source resume and cover-letter tailoring. Bring your own key.",
+    "start_url": "/dashboard",
+    "display": "standalone",
+    "background_color": "#00A678",
+    "theme_color": "#00A678",
+    "icons": [
+        {
+            "src": "/icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

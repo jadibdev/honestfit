@@ -1,0 +1,45 @@
+name: CI
+
+# Needs no repository secrets: forks and first-time contributors get the same checks.
+# LLM evals (`npm run test:evals`) are opt-in and never run here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Type-check, lint, unit tests, build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests (includes the database schema in PGlite)
+        run: npm run test:ci
+
+      - name: Build (no Supabase or integration env set)
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'

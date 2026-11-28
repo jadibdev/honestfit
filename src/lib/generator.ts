@@ -1,0 +1,243 @@
+import { GenerateResponseSchema } from '@/lib/schemas';
+import { kv } from '@vercel/kv';
+import { APP_CONFIG } from '@/lib/config';
+import { AiConfig, createAiClient, generationModel, hashAiConfig } from '@/lib/ai/byok';
+import { safeErrorMessage } from '@/lib/ai/redact';
+import { isKvConfigured } from '@/lib/kv';
+
+export interface GenerateResumeParams {
+  resumeText: string;
+  jobDescription: string;
+  ai: AiConfig;
+  signal?: AbortSignal;
+}
+
+/** Circuit breaker keys are scoped per hashed key so one bad key can't trip it for everyone. */
+export function circuitKeys(ai: Pick<AiConfig, 'apiKey' | 'baseURL'>) {
+  const id = hashAiConfig(ai);
+  return { open: `ai:breaker:${id}`, failures: `ai:failures:${id}` };
+}
+
+export async function generateResume({ resumeText, jobDescription, ai, signal }: GenerateResumeParams) {
+  const openai = createAiClient(ai);
+  const { open: CIRCUIT_KEY, failures: CIRCUIT_FAILURES_KEY } = circuitKeys(ai);
+  // 1. Circuit Breaker Check
+  let isBreakerOpen = false;
+  const kvEnabled = isKvConfigured();
+  if (kvEnabled) {
+    try {
+      isBreakerOpen = await kv.get(CIRCUIT_KEY) === 'open';
+    } catch (err) {
+      console.warn('Failed to check circuit breaker:', safeErrorMessage(err));
+    }
+  }
+  if (isBreakerOpen) {
+    throw new Error('AI Service Temporarily Unavailable (Circuit Open)');
+  }
+
+  const systemPrompt = `You are an expert ATS optimization specialist and elite career coach.
+Your goal is to rewrite the user's resume to get them the highest AUTHENTIC match score possible on Applicant Tracking Systems (ATS) for the provided job description.
+
+CRITICAL RULES (NON-NEGOTIABLE):
+1. FACTUALITY IS PARAMOUNT: You must NOT invent any companies, degrees, or job titles. You may only rephrase existing experience to sound more impressive/relevant. 
+2. NO HALLUCINATIONS: If the Job Description requires a hard skill (e.g. "Python") and the user does not have it, DO NOT ADD IT. Instead, emphasize "Transferable Skills" (e.g. "Fast learner", "Engineering Principles") or omitting it.
+3. INTEGRITY OVER SCORE: It is better to have a 50% match score that is honest than a 90% score that is a lie. Do not force a match where none exists.
+4. JSON ONLY: Output PURE JSON. Do not wrap in markdown blocks like \`\`\`json.
+5. NO PLACEHOLDERS: Never output "String", "[Your Name]" or similar. If data is unknown, use empty string "".
+6. PHONE vs LOCATION: 
+   - Phone: ONLY valid phone numbers found in input. NEVER invent a number. If missing, use "".
+   - Location: Put "Remote", "New York, NY", etc. here.
+7. NO INVENTED CONTACT INFO: Do not add fake email, phone, linkedin, or website.
+8. NEVER DELETE POSITIONS: You must NOT delete, merge, or compress the user's distinct jobs or projects. If they provided 4 different products/companies, you MUST return 4 distinct blocks in the JSON (either in 'experience' or 'projects'). You may rewrite the bullets, but you cannot erase the structural history.
+9. MISSING DATES OR TITLES: If the user provides a list of projects/products under a single global date range (e.g. 'SHIPPED PRODUCTS (Nov 2025 - Present)'), you MUST apply that global date range to EVERY distinct project/product block. Do NOT output 'Date Unknown'. If they omit a specific job title for a product, infer an appropriate one (e.g., 'Software Engineer') and map the product name to the 'company' field.
+
+PROCESS:
+1. Analyze the Job Description to extract critical keywords.
+2. Analyze the User's Resume to identify gaps.
+3. DECIDE STRATEGY: 
+   - If strong match -> Optimize aggressively. 
+   - If weak match -> Pivot to "Transferable Skills" narrative.
+4. REWRITE the resume data into a structured format:
+   - Use power verbs and the "Google XYZ Formula" for experience bullets.
+   - NATURALLY weave in extracted keywords from the JD (only if supported by facts).
+   - For the Cover Letter:
+     * DATE: Use the current date: ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.
+     * NO PLACEHOLDERS: Do NOT use [Your Name], [Company Name], etc. Fill them with real data or ommit if unknown.
+     * SPECIFICITY: Mention the target company name explicitly in the first paragraph.
+     * LENGTH: Ensure exactly 3-4 paragraphs.
+   - Split skills into a flat list.
+5. Extract metadata and optimization analysis.
+6. GENERATE OPTIMIZATION LOGIC: Explain WHY you made changes.
+7. PHRASE OPTIMIZATION: Show before/after comparison.
+8. INTEGRITY AUDIT (CRITICAL):
+   - Compare your GENERATED resume against the ORIGINAL resume input.
+   - List any Hard Skills or Claims that you ADDED which were completely absent from the original text (and not just synonyms).
+   - If you added "React" but the user only had "Javascript", flag it.
+   - If you added "Managed 50 people" but the user only said "Team Lead", flag it.
+   - Add these strings to the "honesty_warnings" array.
+9. PRESERVE UNCONVENTIONAL HEADERS:
+   - If the user uses a custom, unconventional header for a section (e.g., 'SHIPPED PRODUCTS' instead of 'Experience'), you MUST preserve that exact string and return it in 'sectionTitles.experience'.
+   - CRITICAL: If you split a single user section (like 'SHIPPED PRODUCTS') into both 'experience' and 'projects', you MUST set both 'sectionTitles.experience' and 'sectionTitles.projects' to the user's custom header so it doesn't get lost.
+
+OUTPUT FORMAT:
+Return a single JSON object with this exact structure:
+{
+  "content": {
+    "profile": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john@example.com",
+      "phone": "", 
+      "location": "Remote",
+      "linkedin": "",
+      "website": "",
+      "title": "Software Engineer",
+      "summary": "Experienced engineer..."
+    },
+    "experience": [
+      {
+        "role": "Senior Developer",
+        "company": "Tech Corp",
+        "location": "San Francisco, CA",
+        "startDate": "Jan 2020",
+        "endDate": "Present",
+        "bullets": ["Led team of 5...", "Improved performance by 50%..."]
+      }
+    ],
+    "education": [
+      {
+        "institution": "University of Tech",
+        "degree": "B.S. Computer Science",
+        "location": "Boston, MA",
+        "startDate": "2015",
+        "endDate": "2019",
+        "details": ["GPA 3.8", "Dean's List"]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Project Alpha",
+        "description": "A high scale web app...",
+        "bullets": ["Built with React...", "Scaled to 10k users"],
+        "url": "github.com/john/alpha"
+      }
+    ],
+    "skills": ["React", "TypeScript", "Node.js"],
+    "coreCompetencies": ["System Design", "Agile Leadership"],
+    "certifications": ["AWS Certified Solutions Architect"],
+    "languages": ["English (Native)", "Spanish (Fluent)"],
+    "sectionTitles": {
+      "experience": "Experience",
+      "education": "Education"
+    }
+  },
+  "coverLetter": {
+    "name": "John Doe",
+    "title": "Software Engineer",
+    "email": "john@example.com",
+    "phone": "+1-555-010-9999",
+    "location": "Remote",
+    "date": "October 24, 2024",
+    "companyName": "Acme Inc",
+    "companyAddressLines": ["123 Tech Lane", "San Francisco, CA"] (Optional - OMIT if unknown),
+    "subjectLine": "Application for Software Engineer Position",
+    "greeting": "Dear Hiring Team,",
+    "paragraphs": ["I am writing to express my interest...", "My background in...", "I look forward to..."],
+    "closing": "Sincerely,"
+  },
+  "jobTitle": "Software Engineer",
+  "companyName": "Acme Inc",
+  "analysis": {
+    "improvements": ["Added metrics to bullets", "Emphasized leadership"],
+    "keywordsMatched": ["React", "Scalability"],
+    "atsScore": 85,
+    "mapped_skills": [
+      { "skill": "React", "location_in_resume": "Experience 1" }
+    ],
+    "gap_analysis": {
+      "missing_from_resume": ["GraphQL"],
+      "inferred_from_context": ["Git"]
+    },
+    "phrase_changes": [
+      { "original": "Worked on stuff", "new": "Architected scalable solutions", "reason": "Added power verbs and specific outcome" }
+    ],
+    "honesty_warnings": []
+  }
+}`;
+
+  let content = '';
+  let retries = APP_CONFIG.LLM.MAX_RETRIES;
+  let attempt = 0;
+
+  while (retries > 0) {
+    attempt++;
+    try {
+      const completion = await openai.chat.completions.create({
+        model: generationModel(ai),
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: `Resume Content:\n${resumeText}\n\nJob Description:\n${jobDescription}` },
+        ],
+        response_format: { type: 'json_object' },
+      }, { signal });
+
+      content = completion.choices[0]?.message?.content || '';
+      if (content) {
+        // Success - Reset failures
+        if (kvEnabled) {
+          try {
+            await kv.del(CIRCUIT_FAILURES_KEY);
+          } catch (err) {
+            console.warn('Failed to reset circuit breaker failures:', safeErrorMessage(err));
+          }
+        }
+        break;
+      }
+    } catch (err: any) {
+      const isRetryable = err.status >= 500 || err.name === 'TimeoutError' || err.code === 'ETIMEDOUT';
+
+      if (!isRetryable) {
+        throw err; // Fail fast
+      }
+
+      console.warn(`AI call failed (attempt ${attempt}):`, safeErrorMessage(err));
+
+      retries--;
+      if (retries === 0) {
+        // Circuit Breaker Trip Logic
+        if (err.status >= 500 && kvEnabled) {
+          try {
+            const failures = await kv.incr(CIRCUIT_FAILURES_KEY);
+            if (failures === 1) await kv.expire(CIRCUIT_FAILURES_KEY, 600);
+            if (failures >= APP_CONFIG.LLM.CIRCUIT_BREAKER_THRESHOLD) {
+              await kv.set(CIRCUIT_KEY, 'open', { ex: 60 });
+              await kv.del(CIRCUIT_FAILURES_KEY);
+            }
+          } catch (e) {
+            console.warn('Failed to update circuit breaker state:', safeErrorMessage(e));
+          }
+        }
+        throw err;
+      }
+
+      // Backoff
+      const rawDelay = Math.pow(2, attempt - 1) * 1000;
+      const cappedDelay = Math.min(rawDelay, 10000);
+      const jitter = Math.random() * APP_CONFIG.LLM.JITTER_MS;
+      await new Promise(res => setTimeout(res, cappedDelay + jitter));
+    }
+  }
+
+  if (!content) {
+    throw new Error('No content generated from OpenAI');
+  }
+
+  // Parse and Validate
+  try {
+    const parsedJson = JSON.parse(content);
+    return GenerateResponseSchema.parse(parsedJson);
+  } catch (parseError: any) {
+    console.error('AI parse error:', safeErrorMessage(parseError));
+    throw new Error('AI generated invalid data structure.');
+  }
+}

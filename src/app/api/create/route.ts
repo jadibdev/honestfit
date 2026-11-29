@@ -8,7 +8,7 @@ import { GenerateResponseSchema } from '@/lib/schemas';
 import { DbProfile } from '@/lib/types';
 import { kv } from '@vercel/kv';
 import { headers } from 'next/headers';
-import pdf from 'pdf-parse';
+import { parsePdf } from '@/lib/pdf';
 import { ipCreateRatelimit as ipRatelimit, userCreateRatelimit as userGenerationRatelimit } from '@/lib/ratelimit';
 import { enforceRateLimit } from '@/lib/ratelimit-response';
 import { getClientIp } from '@/lib/client-ip';
@@ -26,16 +26,6 @@ export const maxDuration = 60;
 
 // --- CONFIGURATION ---
 import { APP_CONFIG, getMaxStoredApplications } from '@/lib/config';
-
-async function parsePdf(buffer: Buffer): Promise<string> {
-    try {
-        const data = await pdf(buffer);
-        return data.text;
-    } catch (error) {
-        console.error('Error parsing PDF:', safeErrorMessage(error));
-        throw new PublicError(400, 'Could not read that PDF. Try another file or paste your resume as text.');
-    }
-}
 
 const COMPANY_PLACEHOLDER_PATTERNS: RegExp[] = [
     /^acme(?:\s+inc\.?)?$/i,

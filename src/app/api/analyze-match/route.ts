@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server';
 import { MatchAnalysisSchema } from '@/lib/schemas';
 import { createServerClient } from '@/lib/supabase/server';
-import pdf from 'pdf-parse';
+import { parsePdf } from '@/lib/pdf';
 import { checkEntitlement } from '@/lib/pricing';
 import { DbProfile } from '@/lib/types';
 import { headers } from 'next/headers';
@@ -14,22 +14,12 @@ import { isKvConfigured } from '@/lib/kv';
 import { getBillingMode } from '@/lib/billing-mode';
 import { PublicError, errorResponse } from '@/lib/http-errors';
 
-// use nodejs runtime for pdf-parse
+// PDF parsing (unpdf / pdf.js) needs the Node.js runtime
 export const runtime = 'nodejs';
 
 import { ipAnalyzeRatelimit as ipRatelimit, userAnalyzeRatelimit } from '@/lib/ratelimit';
 import { enforceRateLimit } from '@/lib/ratelimit-response';
 import { getClientIp } from '@/lib/client-ip';
-
-async function parsePdf(buffer: Buffer): Promise<string> {
-    try {
-        const data = await pdf(buffer);
-        return data.text;
-    } catch (error) {
-        console.error('Error parsing PDF:', safeErrorMessage(error));
-        throw new PublicError(400, 'Could not read that PDF. Try another file or paste your resume as text.');
-    }
-}
 
 export async function POST(req: Request) {
     let analyzeLockKey: string | null = null;

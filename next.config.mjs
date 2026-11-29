@@ -13,7 +13,8 @@ const nextConfig = {
     images: {
         unoptimized: true,
     },
-    serverExternalPackages: ['pdf-parse'],
+    // unpdf ships a self-contained serverless pdf.js build; keep it out of the bundler.
+    serverExternalPackages: ['unpdf'],
 };
 
 // Sentry is optional: the build is wrapped only when a DSN is set. Source maps are

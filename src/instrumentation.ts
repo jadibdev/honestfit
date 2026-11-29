@@ -14,7 +14,19 @@ export async function register() {
 }
 
 export async function onRequestError(...args: unknown[]) {
+    await Promise.all([reportToPostHog(args), reportToSentry(args)]);
+}
+
+async function reportToSentry(args: unknown[]) {
     if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return;
     const Sentry = await import('@sentry/nextjs');
     return (Sentry.captureRequestError as (...a: unknown[]) => void)(...args);
+}
+
+// Only the path and method go to PostHog: never the request headers.
+async function reportToPostHog([error, request]: unknown[]) {
+    if (process.env.NEXT_RUNTIME !== 'nodejs' || !getIntegrationStatus().posthog) return;
+    const { captureServerException } = await import('@/lib/posthog-server');
+    const req = (request ?? {}) as { path?: string; method?: string };
+    await captureServerException(error, { source: 'onRequestError', path: req.path, method: req.method });
 }

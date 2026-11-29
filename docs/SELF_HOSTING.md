@@ -143,6 +143,7 @@ Optional, each one off until set:
 | Sentry | `NEXT_PUBLIC_SENTRY_DSN` (+ `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` for source maps) | Error monitoring. Never sends AI keys, cookies, headers or bodies. |
 | PostHog | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Product analytics. |
 | Resend | `RESEND_API_KEY`, `EMAIL_FROM` (+ `ADMIN_EMAIL`) | Welcome email and support-ticket notifications. |
+| Keep-alive cron | `CRON_SECRET` | Vercel Cron calls `/api/cron/keep-alive` daily ([`vercel.json`](../vercel.json)) with a head-only database read, so a free Supabase project doesn't pause after about 7 idle days. Crons run on production deployments only. Without the secret the route returns 503. |
 | Stripe | `BILLING_MODE=credits`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `OPENAI_API_KEY` | Credits mode: the operator's key, packs sold through Stripe. Use test keys. See [section 4](#4-credits-mode-with-stripe-test-mode). |
 
 ## 4. Credits mode with Stripe test mode

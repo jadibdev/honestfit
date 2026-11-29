@@ -146,6 +146,13 @@ Optional, each one off until set:
 | Keep-alive cron | `CRON_SECRET` | Vercel Cron calls `/api/cron/keep-alive` daily ([`vercel.json`](../vercel.json)) with a head-only database read, so a free Supabase project doesn't pause after about 7 idle days. Crons run on production deployments only. Without the secret the route returns 503. |
 | Stripe | `BILLING_MODE=credits`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `OPENAI_API_KEY` | Credits mode: the operator's key, packs sold through Stripe. Use test keys. See [section 4](#4-credits-mode-with-stripe-test-mode). |
 
+**Uptime check.** `GET /api/health` needs no auth: it runs a head-only database
+read and returns `{ "ok": true }`, or a bare 503 when the database is unreachable
+or Supabase isn't configured. [`.github/workflows/health-check.yml`](../.github/workflows/health-check.yml)
+probes it and the homepage every 15 minutes and opens one `production-down` issue
+on failure, closing it on recovery. In a fork, change `SITE` in that file.
+GitHub disables scheduled workflows after 60 days without repository activity.
+
 ## 4. Credits mode with Stripe test mode
 
 Credits mode (`BILLING_MODE=credits`) is optional and off by default. In it, the

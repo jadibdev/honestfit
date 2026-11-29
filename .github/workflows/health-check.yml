@@ -1,0 +1,90 @@
+name: Production health check
+
+# Every 15 minutes, checks that https://honestfit.vercel.app and its database
+# answer. A failure opens (or comments on) one issue labeled `production-down`;
+# the next passing run comments "recovered" and closes it. GitHub's issue
+# notifications (email, mobile push) are the alert.
+#
+# GitHub disables scheduled workflows after 60 days without repository
+# activity. Re-enable it from the Actions tab if that happens.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+env:
+  SITE: https://honestfit.vercel.app
+  LABEL: production-down
+
+jobs:
+  check:
+    name: Check site and database
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Probe the homepage and /api/health (one retry)
+        id: probe
+        run: |
+          probe() {
+            home=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE/" || echo 000)
+            health=$(curl -s -o /tmp/health.json -w '%{http_code}' --max-time 20 "$SITE/api/health" || echo 000)
+            healthy=false
+            if [ "$home" = 200 ] && [ "$health" = 200 ] && grep -q '"ok":true' /tmp/health.json; then healthy=true; fi
+          }
+          probe
+          if [ "$healthy" != true ]; then
+            echo "First probe failed (home=$home, health=$health); retrying in 60s"
+            sleep 60
+            probe
+          fi
+          echo "Homepage: $home, /api/health: $health, healthy: $healthy"
+          {
+            echo "home=$home"
+            echo "health=$health"
+            echo "healthy=$healthy"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the production-down issue
+        if: steps.probe.outputs.healthy != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HOME_CODE: ${{ steps.probe.outputs.home }}
+          HEALTH_CODE: ${{ steps.probe.outputs.health }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create "$LABEL" --color B60205 --description "Opened by the health-check workflow" 2>/dev/null || true
+          msg="Health check failed twice, 60 s apart, at $(date -u '+%Y-%m-%d %H:%M UTC').
+
+          - Homepage (\`/\`): HTTP $HOME_CODE
+          - Database check (\`/api/health\`): HTTP $HEALTH_CODE
+
+          000 means no response within 20 s. Run: $RUN_URL"
+          open=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$msg"
+          else
+            gh issue create --title "Production down: $SITE" --label "$LABEL" --body "$msg
+
+          This issue closes itself when the next check passes."
+          fi
+          exit 1
+
+      - name: Close the production-down issue on recovery
+        if: steps.probe.outputs.healthy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --label "$LABEL" --state open --json number --jq '.[].number'); do
+            gh issue comment "$n" --body "Recovered at $(date -u '+%Y-%m-%d %H:%M UTC'): homepage and \`/api/health\` both returned 200. Run: $RUN_URL"
+            gh issue close "$n"
+          done

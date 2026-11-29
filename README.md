@@ -11,12 +11,19 @@ It's bring-your-own-key: you paste your own OpenAI (or OpenAI-compatible) API ke
 - **Self-hosting:** [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md)
 - **Architecture notes:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-<!-- TODO: screenshots and GIF. Record from the live demo and /example, save under docs/images/, then replace these placeholders. -->
-| Tailored resume | Honesty check | Changes and gaps |
-|---|---|---|
-| _screenshot: `docs/images/resume.png`_ | _screenshot: `docs/images/honesty-check.png`_ | _screenshot: `docs/images/changes.png`_ |
+![From the landing page to the example result: tailored resume, honesty check, cover letter and PDF templates](docs/images/demo.gif)
 
-_GIF placeholder: `docs/images/demo.gif` (upload → result → PDF download)._
+![A generated application: the tailored resume, match rate, and the honesty check listing what to verify before sending](docs/images/result.png)
+
+| Honesty check | Changes, next to your originals |
+|---|---|
+| ![Honesty check: claims the model added or assumed, to verify before sending](docs/images/honesty-check.png) | ![Actions taken and rewritten phrases shown next to the original wording](docs/images/changes.png) |
+
+| Landing page | Dashboard: new application |
+|---|---|
+| ![Honestfit landing page](docs/images/landing.png) | ![Dashboard with the resume upload and job description form](docs/images/dashboard.png) |
+
+_The result screenshots come from the public [example page](https://honestfit.vercel.app/example), whose candidate and company are fictional._
 
 ## Why
 

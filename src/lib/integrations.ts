@@ -17,7 +17,7 @@ export function isSentryConfigured(): boolean {
   return has('NEXT_PUBLIC_SENTRY_DSN');
 }
 
-/** Product analytics (browser only). */
+/** Product analytics and error tracking (browser and server). */
 export function isPostHogConfigured(): boolean {
   return has('NEXT_PUBLIC_POSTHOG_KEY', 'NEXT_PUBLIC_POSTHOG_HOST');
 }

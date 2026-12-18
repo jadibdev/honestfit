@@ -13,7 +13,7 @@ import { validateEnv } from '@/lib/env';
 import { getSupabaseAdminKey, getSupabasePublishableKey, getSupabaseUrl } from '@/lib/supabase/keys';
 
 export async function POST(request: Request) {
-    // Stripe routes exist only in credits mode (BILLING_MODE=credits) with Stripe keys set.
+    // Stripe routes don't exist in byok mode, and need the Stripe keys set.
     const unavailable = stripeRouteGuard();
     if (unavailable) return unavailable;
 

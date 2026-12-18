@@ -19,6 +19,10 @@ describe('parseBillingMode', () => {
     expect(parseBillingMode('credits')).toBe('credits');
     expect(parseBillingMode(' CREDITS ')).toBe('credits');
   });
+
+  it('recognises hybrid case-insensitively', () => {
+    expect(parseBillingMode(' Hybrid ')).toBe('hybrid');
+  });
 });
 
 describe('getBillingMode', () => {

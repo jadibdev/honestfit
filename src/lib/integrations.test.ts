@@ -56,15 +56,15 @@ describe('stripeRouteGuard', () => {
     expect(stripeRouteGuard()?.status).toBe(404);
   });
 
-  it('503s in credits mode without Stripe keys', () => {
+  it.each(['credits', 'hybrid'])('503s in %s mode without Stripe keys', (mode) => {
     clearAll();
-    vi.stubEnv('BILLING_MODE', 'credits');
+    vi.stubEnv('BILLING_MODE', mode);
     expect(stripeRouteGuard()?.status).toBe(503);
   });
 
-  it('lets the route run in credits mode with Stripe keys', () => {
+  it.each(['credits', 'hybrid'])('lets the route run in %s mode with Stripe keys', (mode) => {
     clearAll();
-    vi.stubEnv('BILLING_MODE', 'credits');
+    vi.stubEnv('BILLING_MODE', mode);
     vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x');
     vi.stubEnv('STRIPE_WEBHOOK_SECRET', 'whsec_x');
     expect(stripeRouteGuard()).toBeNull();

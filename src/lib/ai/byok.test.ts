@@ -104,6 +104,32 @@ describe('resolveAiConfig', () => {
     });
   });
 
+  it('hybrid mode uses the user key when one is sent', () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-operator-0123456789abcdefghij');
+    expect(resolveAiConfig(h({ [AI_KEY_HEADER]: KEY }), 'hybrid')).toMatchObject({
+      ok: true,
+      config: { source: 'user', apiKey: KEY },
+    });
+  });
+
+  it('hybrid mode without a user key uses the operator key and ignores the user base URL and model', () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-operator-0123456789abcdefghij');
+    const headers = h({
+      [AI_KEY_HEADER]: ' ',
+      [AI_BASE_URL_HEADER]: 'https://attacker.example.com/v1',
+      [AI_MODEL_HEADER]: 'expensive-model',
+    });
+    expect(resolveAiConfig(headers, 'hybrid')).toEqual({
+      ok: true,
+      config: { source: 'operator', apiKey: 'sk-operator-0123456789abcdefghij' },
+    });
+  });
+
+  it('hybrid mode rejects a malformed user key instead of falling back to the operator key', () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-operator-0123456789abcdefghij');
+    expect(resolveAiConfig(h({ [AI_KEY_HEADER]: 'short' }), 'hybrid')).toMatchObject({ ok: false, status: 400 });
+  });
+
   it('credits mode without an operator key is a 503', () => {
     vi.stubEnv('OPENAI_API_KEY', '');
     expect(resolveAiConfig(h({}), 'credits')).toMatchObject({ ok: false, status: 503 });

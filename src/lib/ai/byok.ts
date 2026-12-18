@@ -15,7 +15,7 @@ export interface AiConfig {
   baseURL?: string | undefined;
   /** User-chosen model. Undefined means the app defaults. */
   model?: string | undefined;
-  /** Who pays: the user's own key, or the operator's key (credits mode). */
+  /** Whose key it is. Requests on the operator's key are charged; the user's never are. */
   source: 'user' | 'operator';
 }
 
@@ -137,7 +137,7 @@ export function readUserAiConfig(headers: HeaderSource): AiConfigResult {
   return { ok: true, config: { apiKey, baseURL, model, source: 'user' } };
 }
 
-/** The operator's own key from the environment (credits mode only). */
+/** The operator's own key from the environment (credits and hybrid modes). */
 export function readOperatorAiConfig(): AiConfigResult {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) {
@@ -207,7 +207,11 @@ export function mapAiError(error: unknown): { status: number; error: string } {
 /**
  * Picks the AI credentials for a request based on the billing mode:
  * BYOK uses only the user's key; credits mode uses only the operator's key.
+ * Hybrid uses the user's key when one is sent, even a malformed one (an error, not
+ * a silent charge), and the operator's key otherwise.
  */
 export function resolveAiConfig(headers: HeaderSource, mode: BillingMode): AiConfigResult {
-  return mode === 'credits' ? readOperatorAiConfig() : readUserAiConfig(headers);
+  const useOperatorKey =
+    mode === 'credits' || (mode === 'hybrid' && !headers.get(AI_KEY_HEADER)?.trim());
+  return useOperatorKey ? readOperatorAiConfig() : readUserAiConfig(headers);
 }

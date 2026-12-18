@@ -6,7 +6,7 @@ const { withSentryConfig } = sentryConfig;
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
-    // Expose BILLING_MODE to client components (byok | credits, default byok).
+    // Expose BILLING_MODE to client components (byok | credits | hybrid, default byok).
     env: {
         NEXT_PUBLIC_BILLING_MODE: process.env.BILLING_MODE ?? process.env.NEXT_PUBLIC_BILLING_MODE ?? 'byok',
     },

@@ -9,6 +9,12 @@ const nextConfig = {
     // Expose BILLING_MODE to client components (byok | credits | hybrid, default byok).
     env: {
         NEXT_PUBLIC_BILLING_MODE: process.env.BILLING_MODE ?? process.env.NEXT_PUBLIC_BILLING_MODE ?? 'byok',
+        // Tells the sign-in button to use /auth/google. Same condition as getGoogleOAuthConfig().
+        NEXT_PUBLIC_GOOGLE_DIRECT_SIGN_IN: String(Boolean(
+            process.env.GOOGLE_OAUTH_CLIENT_ID?.trim() &&
+            process.env.GOOGLE_OAUTH_CLIENT_SECRET?.trim() &&
+            process.env.NEXT_PUBLIC_SITE_URL?.trim()
+        )),
     },
     images: {
         unoptimized: true,

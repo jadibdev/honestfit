@@ -65,8 +65,8 @@ export async function POST(req: Request) {
             analyzeLockKey = candidateLockKey;
         }
 
-        // --- BILLING PRE-CHECK (credits mode only) ---
-        if (billingMode === 'credits') {
+        // --- BILLING PRE-CHECK (operator's key only) ---
+        if (ai.source === 'operator') {
             const { data: rawProfile } = await supabase
                 .from('profiles')
                 .select('generation_count, generations_remaining, credits')

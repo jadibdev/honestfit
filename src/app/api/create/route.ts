@@ -201,8 +201,8 @@ export async function POST(request: Request) {
             );
         }
 
-        // --- BILLING PRE-CHECK (credits mode only) ---
-        if (billingMode === 'credits') {
+        // --- BILLING PRE-CHECK (operator's key only) ---
+        if (ai.source === 'operator') {
             const { data: rawProfile } = await supabase
                 .from('profiles')
                 .select('generation_count, generations_remaining, credits')
@@ -261,10 +261,10 @@ export async function POST(request: Request) {
             );
         }
 
-        // --- BILLING CHARGE (credits mode only; atomic, service-role-only RPC) ---
+        // --- BILLING CHARGE (operator's key only; atomic, service-role-only RPC) ---
         let chargedBucket: string | null = null;
 
-        if (billingMode === 'credits') {
+        if (ai.source === 'operator') {
             const { data: charged, error: rpcError } = await supabaseAdmin.rpc('increment_usage', {
                 row_user_id: user.id,
                 free_limit: APP_CONFIG.LIMITS.FREE_LIMIT,
@@ -303,7 +303,7 @@ export async function POST(request: Request) {
         } catch (genError: any) {
             console.error('[API] Generator Error:', safeErrorMessage(genError));
             
-            // Refund exactly what was charged (credits mode only).
+            // Refund exactly what was charged.
             if (chargedBucket) {
                 const { error: restoreError } = await supabaseAdmin.rpc('restore_usage', {
                     row_user_id: user.id,

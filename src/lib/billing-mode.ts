@@ -2,14 +2,17 @@
 //   byok    (default): each user brings their own API key. No balances, no Stripe.
 //   credits: the operator's OPENAI_API_KEY is used and users buy generation packs
 //            through Stripe (intended for Stripe test mode / preview deployments).
+//   hybrid:  a request with the user's own key runs on that key and is never charged;
+//            any other request uses the operator's key and is charged as in credits.
 //
 // next.config.mjs mirrors BILLING_MODE into NEXT_PUBLIC_BILLING_MODE at build time
 // so client components can read it.
 
-export type BillingMode = 'byok' | 'credits';
+export type BillingMode = 'byok' | 'credits' | 'hybrid';
 
 export function parseBillingMode(value: string | undefined | null): BillingMode {
-  return value?.trim().toLowerCase() === 'credits' ? 'credits' : 'byok';
+  const mode = value?.trim().toLowerCase();
+  return mode === 'credits' || mode === 'hybrid' ? mode : 'byok';
 }
 
 /** Server-side billing mode (runtime env). */

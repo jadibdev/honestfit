@@ -21,10 +21,11 @@ The server reads the key from the header for that one request. It is not written
 
 ## Billing modes
 
-`BILLING_MODE=byok|credits` (`src/lib/billing-mode.ts`, default `byok`), mirrored to `NEXT_PUBLIC_BILLING_MODE` at build time.
+`BILLING_MODE=byok|credits|hybrid` (`src/lib/billing-mode.ts`, default `byok`), mirrored to `NEXT_PUBLIC_BILLING_MODE` at build time.
 
 - **byok:** only the user's key is used. No balances, no Stripe routes (they return 404), no pricing UI.
 - **credits:** only the operator's `OPENAI_API_KEY` is used. `/api/create` charges through the atomic `increment_usage` RPC and refunds the same bucket with `restore_usage` on failure. Packs are sold through Stripe Checkout; the webhook calls `add_generation_balance`. All three RPCs are executable by `service_role` only.
+- **hybrid:** a request that carries the user's key works as in byok and is never charged. A request without one uses the operator's key and is charged as in credits. The Stripe routes are on.
 
 ## Guardrails
 

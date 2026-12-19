@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isCreditsMode } from '@/lib/billing-mode';
+import { getBillingMode } from '@/lib/billing-mode';
 import { isKvConfigured } from '@/lib/kv';
 
 /**
@@ -32,7 +32,7 @@ export function isRedisConfigured(): boolean {
   return isKvConfigured();
 }
 
-/** Stripe checkout and webhooks (only used in BILLING_MODE=credits). */
+/** Stripe checkout and webhooks (not used in BILLING_MODE=byok). */
 export function isStripeConfigured(): boolean {
   return has('STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET');
 }
@@ -48,11 +48,11 @@ export function getIntegrationStatus() {
 }
 
 /**
- * Guard for every Stripe route: 404 outside credits mode, 503 when credits mode
- * is on but Stripe keys are missing. Returns null when the route may proceed.
+ * Guard for every Stripe route: 404 in byok mode, 503 in the modes that
+ * sell packs when Stripe keys are missing. Returns null when the route may proceed.
  */
 export function stripeRouteGuard(): NextResponse | null {
-  if (!isCreditsMode()) {
+  if (getBillingMode() === 'byok') {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
   if (!isStripeConfigured()) {

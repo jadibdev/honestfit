@@ -114,7 +114,8 @@ The stub isn't a full Supabase, so do a final check on a real (staging) project.
 
 The app signs in through Supabase Auth with Google, LinkedIn (OIDC) and,
 optionally, an email magic link (`NEXT_PUBLIC_ENABLE_EMAIL_LOGIN=true`).
-All three return to `<site>/auth/callback`.
+All three return to `<site>/auth/callback`, unless you set up the direct Google
+sign-in below.
 
 In the Supabase dashboard, under Authentication → URL Configuration:
 - **Site URL:** your app's URL.
@@ -123,6 +124,22 @@ In the Supabase dashboard, under Authentication → URL Configuration:
 Under Sign In / Providers, enable the providers you use. The provider consoles
 (Google Cloud, LinkedIn) get Supabase's callback URL,
 `https://<ref>.supabase.co/auth/v1/callback`, not the app's.
+
+### Show your own domain on Google's sign-in screen (optional)
+
+Until Google has verified your app's branding, its sign-in screen names the
+domain it returns to. With the setup above, that's `<ref>.supabase.co`. To show
+your own domain:
+
+1. In the Google OAuth client, add the redirect URI
+   `<your app>/auth/google/callback`.
+2. In Supabase, under Sign In / Providers → Google, make sure the client ID is
+   listed in **Client IDs**.
+3. Set `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` and
+   `NEXT_PUBLIC_SITE_URL` (your app's URL), then rebuild.
+
+To go back to Supabase's flow, remove the two `GOOGLE_OAUTH_*` variables and
+rebuild.
 
 ## 3. App
 

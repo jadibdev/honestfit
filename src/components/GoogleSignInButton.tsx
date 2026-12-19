@@ -5,11 +5,19 @@ import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 
+// Set by next.config.mjs when the direct Google sign-in is configured.
+const DIRECT_SIGN_IN = process.env.NEXT_PUBLIC_GOOGLE_DIRECT_SIGN_IN === 'true';
+
 export default function GoogleSignInButton() {
     const [isLoading, setIsLoading] = useState(false);
 
     const handleGoogleSignIn = async () => {
         setIsLoading(true);
+        if (DIRECT_SIGN_IN) {
+            // The configured site URL, not the current origin: the sign-in cookie must be set on the host Google returns to.
+            window.location.assign(new URL('/auth/google', process.env.NEXT_PUBLIC_SITE_URL));
+            return;
+        }
         try {
             const supabase = createClient();
             const { error } = await supabase.auth.signInWithOAuth({

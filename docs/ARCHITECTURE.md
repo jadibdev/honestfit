@@ -13,8 +13,8 @@ How Honestfit fits together, for contributors. For setup, see [`SELF_HOSTING.md`
 
 1. The user saves their key in Settings (`ApiKeySettings`). It stays in the browser: `localStorage` with "Remember on this device", otherwise `sessionStorage`. `POST /api/ai/validate-key` checks it with a cheap `models.list` call.
 2. On the dashboard, the browser sends the key with each request in the `x-ai-api-key` header (plus optional `x-ai-base-url` and `x-ai-model`).
-3. `POST /api/analyze-match` scores the resume against the job description (default model `gpt-4o`).
-4. `POST /api/create` runs its checks before any expensive work: config and key headers → per-IP rate limit → auth → per-user rate limit → in-flight lock → stored-applications cap → only then PDF parsing. It calls the model (default `gpt-4o-mini`) and validates the JSON against `GenerateResponseSchema` (`src/lib/schemas.ts`).
+3. `POST /api/analyze-match` scores the resume against the job description (default model `gpt-6-luna`).
+4. `POST /api/create` runs its checks before any expensive work: config and key headers → per-IP rate limit → auth → per-user rate limit → in-flight lock → stored-applications cap → only then PDF parsing. It calls the model (default `gpt-6-luna`) and validates the JSON against `GenerateResponseSchema` (`src/lib/schemas.ts`).
 5. The result is saved to `applications` with the service role (users can't insert rows directly), unless the browser sent `x-save-history: false`. Then it is returned once and kept only in `sessionStorage` (`/dashboard/result`).
 
 The server reads the key from the header for that one request. It is not written to the database, and the logger (`src/lib/logger.ts`) and Sentry scrubber (`src/lib/sentry-scrub.ts`) redact key patterns and drop the key header. Provider errors are mapped to fixed messages (`mapAiError` in `src/lib/ai/byok.ts`), because raw provider errors can echo the key.

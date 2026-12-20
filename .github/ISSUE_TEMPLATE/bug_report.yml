@@ -38,7 +38,7 @@ body:
     id: provider
     attributes:
       label: AI provider and model (if relevant)
-      placeholder: e.g. OpenAI gpt-4o-mini, OpenRouter, local Ollama
+      placeholder: e.g. OpenAI gpt-6-luna, OpenRouter, local Ollama
   - type: textarea
     id: logs
     attributes:

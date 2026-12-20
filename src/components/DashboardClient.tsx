@@ -29,6 +29,7 @@ import { ResumeContent, CoverLetterData } from "@/lib/types";
 import { Palette } from "lucide-react";
 import { RESUME_TEMPLATES, COVER_LETTER_TEMPLATES } from "@/lib/templates";
 import { PricingDialog } from "./PricingDialog";
+import { ApiKeySettings } from "@/components/ApiKeySettings";
 import { RoleAlignmentAnalysis } from "@/components/RoleAlignmentAnalysis";
 import { MatchScoreModal } from "@/components/MatchScoreModal";
 import { APP_CONFIG } from "@/lib/config";
@@ -84,10 +85,13 @@ export default function DashboardClient() {
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const devAuthBypassEnabled = isDevAuthBypassEnabledClient();
   const [authBootstrapError, setAuthBootstrapError] = useState<string | null>(null);
-  const [hasKey, setHasKey] = useState(true);
+  const [showKeyForm, setShowKeyForm] = useState(false);
 
   useEffect(() => {
-    const refresh = () => setHasKey(hasAiKey());
+    // Stays open after saving, so the "Key works" message is seen.
+    const refresh = () => {
+      if (!hasAiKey()) setShowKeyForm(true);
+    };
     refresh();
     window.addEventListener(AI_SETTINGS_CHANGED_EVENT, refresh);
     window.addEventListener("storage", refresh);
@@ -96,6 +100,12 @@ export default function DashboardClient() {
       window.removeEventListener("storage", refresh);
     };
   }, []);
+
+  // Asks for the key on this page: leaving it would drop the pasted job description.
+  const focusKeyForm = () => {
+    document.getElementById("api-key")?.scrollIntoView({ block: "start" });
+    document.getElementById("ai-key")?.focus({ preventScroll: true });
+  };
 
   const ensureSession = useCallback(async () => {
     try {
@@ -301,7 +311,7 @@ export default function DashboardClient() {
           return;
         }
         if (response.status === 401 && !hasAiKey()) {
-          router.push("/dashboard/settings#api-key");
+          focusKeyForm();
           return;
         }
         throw new Error(data.error || "Failed to generate");
@@ -343,7 +353,7 @@ export default function DashboardClient() {
         return;
       }
     } else if (!hasAiKey()) {
-      router.push("/dashboard/settings#api-key");
+      focusKeyForm();
       return;
     }
 
@@ -367,7 +377,7 @@ export default function DashboardClient() {
 
       if (!res.ok) {
         if (res.status === 401 && !hasAiKey()) {
-          router.push("/dashboard/settings#api-key");
+          focusKeyForm();
           return;
         }
         const body = await res.json().catch(() => null);
@@ -593,16 +603,7 @@ export default function DashboardClient() {
           </div>
 
           <div className="grid gap-8">
-            {!CREDITS_MODE && !hasKey && (
-              <Card className="border-amber-200 bg-amber-50">
-                <CardContent className="pt-6 text-sm text-amber-800">
-                  Add your OpenAI API key to generate. It stays in your browser.{" "}
-                  <Link href="/dashboard/settings#api-key" className="font-medium underline">
-                    Add key in Settings
-                  </Link>
-                </CardContent>
-              </Card>
-            )}
+            {!CREDITS_MODE && showKeyForm && <ApiKeySettings />}
 
             {authBootstrapError && (
               <Card className="border-red-200 bg-red-50">

@@ -98,6 +98,19 @@ export function ApiKeySettings() {
               value={settings.apiKey}
               onChange={(e) => update({ apiKey: e.target.value })}
             />
+            <p className="text-xs text-slate-500">
+              No key yet?{' '}
+              <a
+                href="https://platform.openai.com/api-keys"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium underline"
+              >
+                Create one on OpenAI
+              </a>
+              . OpenAI bills you directly, usually a few cents or less per application. A ChatGPT
+              subscription doesn&apos;t include API usage.
+            </p>
           </div>
 
           <label className="flex items-center gap-2 text-sm text-slate-700">

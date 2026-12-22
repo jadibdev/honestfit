@@ -74,7 +74,7 @@ export function ApiKeySettings() {
   };
 
   return (
-    <Card id="api-key">
+    <Card id="api-key" className="scroll-mt-20">
       <CardHeader>
         <CardTitle className="flex items-center">
           <KeyRound className="w-5 h-5 mr-2 text-slate-500" />
@@ -149,12 +149,12 @@ export function ApiKeySettings() {
                 <Label htmlFor="ai-model">Model (optional)</Label>
                 <Input
                   id="ai-model"
-                  placeholder="gpt-4o-mini"
+                  placeholder="gpt-6-luna"
                   value={settings.model}
                   onChange={(e) => update({ model: e.target.value })}
                 />
                 <p className="text-xs text-slate-400">
-                  The model must support JSON output. Defaults to gpt-4o-mini (generation) and gpt-4o (match analysis).
+                  The model must support JSON output. Defaults to gpt-6-luna.
                 </p>
               </div>
             </div>

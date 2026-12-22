@@ -9,7 +9,6 @@ export const APP_CONFIG = {
         ALLOWED_MIME_TYPES: ['application/pdf', 'text/plain'],
     },
     LLM: {
-        MODEL: 'gpt-4o-mini',
         MAX_RETRIES: 3,
         TIMEOUT_MS: 55000,
         JITTER_MS: 1000,

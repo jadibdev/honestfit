@@ -8,5 +8,5 @@ export const AI_MODEL_HEADER = 'x-ai-model';
 
 export const AI_SENSITIVE_HEADERS = [AI_KEY_HEADER, 'authorization', 'cookie'] as const;
 
-export const DEFAULT_GENERATION_MODEL = 'gpt-4o-mini';
-export const DEFAULT_ANALYSIS_MODEL = 'gpt-4o';
+export const DEFAULT_GENERATION_MODEL = 'gpt-6-luna';
+export const DEFAULT_ANALYSIS_MODEL = 'gpt-6-luna';

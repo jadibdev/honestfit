@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Honestfit',
   tagline: 'Tailor your resume to each job, honestly.',
   description:
-    'Open-source resume and cover-letter tailoring. Bring your own OpenAI key; Honestfit rewrites your real experience for each job and flags claims it added that your resume doesn’t back up.',
+    'Open-source resume and cover-letter tailoring. Honestfit rewrites your real experience for each job and flags claims it added that your resume doesn’t back up.',
   /** The public demo. Self-hosters set NEXT_PUBLIC_SITE_URL instead. */
   demoUrl: 'https://honestfit.vercel.app',
   repoUrl: 'https://github.com/jadibdev/honestfit',

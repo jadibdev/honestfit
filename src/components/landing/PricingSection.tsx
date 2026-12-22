@@ -17,7 +17,7 @@ function Features() {
   );
 }
 
-/** The free allowance and the generation pack. Shown on the landing page in BILLING_MODE=credits only. */
+/** The free allowance and the generation pack. Shown on the landing page wherever packs are sold. */
 export function PricingSection() {
   return (
     <section className="py-24 bg-slate-950 text-white border-t border-slate-800">

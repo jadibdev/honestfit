@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { getClientBillingMode } from '@/lib/billing-mode';
 import { KeyRound, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -81,8 +82,10 @@ export function ApiKeySettings() {
           Your AI API key
         </CardTitle>
         <CardDescription>
-          Generations run on your own OpenAI key (or any OpenAI-compatible provider). The key stays in
-          this browser and is sent only with each request. We never store or log it.
+          {getClientBillingMode() === 'hybrid'
+            ? 'Optional. With your own OpenAI key (or any OpenAI-compatible provider), generations don’t use your free runs or your pack.'
+            : 'Generations run on your own OpenAI key (or any OpenAI-compatible provider).'}{' '}
+          The key stays in this browser and is sent only with each request. We never store or log it.
         </CardDescription>
       </CardHeader>
       <CardContent>

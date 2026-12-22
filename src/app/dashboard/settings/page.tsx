@@ -16,7 +16,9 @@ import { ApiKeySettings } from '@/components/ApiKeySettings';
 import { PrivacySettings } from '@/components/PrivacySettings';
 import { getClientBillingMode } from '@/lib/billing-mode';
 
-const CREDITS_MODE = getClientBillingMode() === 'credits';
+const BILLING_MODE = getClientBillingMode();
+const SELLS_PACKS = BILLING_MODE !== 'byok';
+const OWN_KEY_ALLOWED = BILLING_MODE !== 'credits';
 
 export default function SettingsPage() {
     const router = useRouter();
@@ -137,7 +139,7 @@ export default function SettingsPage() {
                 <div className="flex items-center justify-between">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-                        <p className="text-slate-500">{CREDITS_MODE ? 'Manage your account and generation balance.' : 'Manage your account and your AI API key.'}</p>
+                        <p className="text-slate-500">{SELLS_PACKS ? 'Manage your account and generation balance.' : 'Manage your account and your AI API key.'}</p>
                     </div>
                     <Link href="/dashboard">
                         <Button variant="outline">Back to Dashboard</Button>
@@ -152,7 +154,7 @@ export default function SettingsPage() {
                     </Card>
                 )}
 
-                {!CREDITS_MODE && <ApiKeySettings />}
+                {OWN_KEY_ALLOWED && <ApiKeySettings />}
 
                 {/* Identity Section */}
                 <Card>
@@ -220,8 +222,8 @@ export default function SettingsPage() {
 
                 <PrivacySettings />
 
-                {/* Billing Section (credits mode only) */}
-                {CREDITS_MODE && (
+                {/* Billing Section (only where packs are sold) */}
+                {SELLS_PACKS && (
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center">
@@ -280,7 +282,7 @@ export default function SettingsPage() {
 
             </div>
 
-            {CREDITS_MODE && (
+            {SELLS_PACKS && (
                 <PricingDialog
                     open={showPricing}
                     onOpenChange={setShowPricing}

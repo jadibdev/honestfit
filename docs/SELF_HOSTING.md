@@ -175,9 +175,8 @@ GitHub disables scheduled workflows after 60 days without repository activity.
 Credits mode (`BILLING_MODE=credits`) is optional and off by default. In it, the
 server uses **your** `OPENAI_API_KEY` for every user (a key a user sends is
 ignored), each new user gets 10 free generations, and users buy packs through
-Stripe Checkout: 50 for $5, 120 for $9, 250 for $15 (`src/lib/config.ts`). The
-prices are created inline per checkout session, so you don't create products or
-prices in Stripe.
+Stripe Checkout: 250 for $5 (`src/lib/config.ts`). The price is created inline
+per checkout session, so you don't create products or prices in Stripe.
 
 Run it with Stripe **test** keys only. Test mode moves no real money; pay with
 the test card `4242 4242 4242 4242`, any future expiry date and any CVC.
@@ -265,8 +264,8 @@ Vercel is created by the code; do these by hand.
 1. Sign in on the preview. The dashboard shows a balance card, Settings shows a
    billing card, and the landing page shows pricing.
 2. Generate once: it uses one of the 10 free generations.
-3. Buy the smallest pack with `4242 4242 4242 4242`. You return to
-   `/dashboard?success=true…` and the balance goes up by 50.
+3. Buy the pack with `4242 4242 4242 4242`. You return to
+   `/dashboard?success=true…` and the balance goes up by 250.
 4. In Stripe test mode → Developers → Webhooks → your endpoint, the
    `checkout.session.completed` delivery shows 200. In Supabase, `purchases`
    has one row for the session.

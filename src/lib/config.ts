@@ -1,3 +1,8 @@
+function freeGenerations(): number {
+    const value = (process.env.FREE_GENERATIONS ?? process.env.NEXT_PUBLIC_FREE_GENERATIONS)?.trim();
+    return value && /^\d+$/.test(value) ? Number(value) : 3;
+}
+
 export const APP_CONFIG = {
     UPLOAD: {
         MAX_FILE_SIZE: 5 * 1024 * 1024, // 5MB
@@ -16,7 +21,7 @@ export const APP_CONFIG = {
         pack_250: { price_cents: 1500, generations: 250 },
     },
     LIMITS: {
-        FREE_LIMIT: 3, // Free generations for new users
+        FREE_LIMIT: freeGenerations(), // Free generations for new users (override: FREE_GENERATIONS)
         MAX_STORED_APPLICATIONS: 50, // Per-user cap on saved applications (override: MAX_STORED_APPLICATIONS)
     },
 };

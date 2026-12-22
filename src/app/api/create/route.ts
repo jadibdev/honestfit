@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { checkEntitlement } from '@/lib/pricing';
+import { freeCapResponse, takeFreeRequest } from '@/lib/free-tier';
 import { getBillingMode } from '@/lib/billing-mode';
 import { GenerateResponseSchema } from '@/lib/schemas';
 import { DbProfile } from '@/lib/types';
@@ -202,6 +203,7 @@ export async function POST(request: Request) {
         }
 
         // --- BILLING PRE-CHECK (operator's key only) ---
+        let hasFreeRun = false;
         if (ai.source === 'operator') {
             const { data: rawProfile } = await supabase
                 .from('profiles')
@@ -209,13 +211,14 @@ export async function POST(request: Request) {
                 .eq('id', user.id)
                 .single();
 
-            const { hasAccess } = checkEntitlement(rawProfile as DbProfile | null, billingMode);
+            const { hasAccess, isGenerationDeduction } = checkEntitlement(rawProfile as DbProfile | null, billingMode);
             if (!hasAccess) {
                 return NextResponse.json(
                     { error: 'Your generation balance is empty. Please get more job applications to continue.' },
                     { status: 403 }
                 );
             }
+            hasFreeRun = !isGenerationDeduction;
         }
 
         let resumeText = '';
@@ -265,9 +268,11 @@ export async function POST(request: Request) {
         let chargedBucket: string | null = null;
 
         if (ai.source === 'operator') {
+            // Over the daily cap, a limit of 0 makes the RPC charge the paid balance, if there is one.
+            const freeAllowed = hasFreeRun && (await takeFreeRequest());
             const { data: charged, error: rpcError } = await supabaseAdmin.rpc('increment_usage', {
                 row_user_id: user.id,
-                free_limit: APP_CONFIG.LIMITS.FREE_LIMIT,
+                free_limit: freeAllowed ? APP_CONFIG.LIMITS.FREE_LIMIT : 0,
             });
 
             if (rpcError) {
@@ -275,6 +280,7 @@ export async function POST(request: Request) {
                 return NextResponse.json({ error: 'Billing transaction failed. No credits deducted, please try again.' }, { status: 500 });
             }
             if (charged === 'none') {
+                if (hasFreeRun && !freeAllowed) return freeCapResponse(billingMode);
                 return NextResponse.json(
                     { error: 'Your generation balance is empty. Please get more job applications to continue.' },
                     { status: 403 }

@@ -192,6 +192,8 @@ generations.
 |---|---|
 | `BILLING_MODE` | `credits`. It's copied to `NEXT_PUBLIC_BILLING_MODE` **at build time**, so redeploy after changing it. |
 | `OPENAI_API_KEY` | The operator key from the budget-capped OpenAI project |
+| `FREE_DAILY_CAP` | Unpaid AI requests allowed per UTC day across the whole site. One application uses two (a match analysis and a generation). Needs Redis. On a hosted deployment, users get no free runs until it's set; self-hosted without it, there's no cap. |
+| `FREE_GENERATIONS` | Optional. Free generations per user, default 3. Redeploy after changing it. |
 | `STRIPE_SECRET_KEY` | `sk_test_…` (Stripe dashboard in test mode → Developers → API keys) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` from the webhook endpoint or `stripe listen` (below) |
 | `NEXT_PUBLIC_SITE_URL` | The URL users return to after checkout: `success_url`, `cancel_url` and the billing portal's `return_url` are built from it. Without it they point at `http://localhost:3000`. |
@@ -237,14 +239,12 @@ Vercel is created by the code; do these by hand.
 4. **Stripe (test mode) → Settings → Billing → Customer portal:** save the
    default configuration once, so `/api/stripe/portal` can open it. Note that
    the portal only opens for users whose profile has a `stripe_customer_id`,
-   and Checkout in `payment` mode doesn't create a Stripe customer by default
-   (the code doesn't set `customer_creation`), so after a test purchase the
-   portal may answer "No billing history found." That's a known gap, not a
-   setup error.
+   which each purchase saves. Every purchase creates a new Stripe customer, so
+   the portal shows only the latest one.
 5. **Vercel → Settings → Environment Variables**, scope **Preview**, and
    limited to the demo branch:
    - `BILLING_MODE=credits`
-   - `OPENAI_API_KEY` (budget-capped project)
+   - `OPENAI_API_KEY` (budget-capped project) and `FREE_DAILY_CAP`
    - `STRIPE_SECRET_KEY=sk_test_…`, `STRIPE_WEBHOOK_SECRET=whsec_…`
    - `NEXT_PUBLIC_SITE_URL=https://<preview alias>`
    - the staging Supabase variables, and either the Redis variables or

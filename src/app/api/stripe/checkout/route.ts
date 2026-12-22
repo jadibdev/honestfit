@@ -87,6 +87,7 @@ export async function POST(request: Request) {
                 },
             ],
             mode: 'payment',
+            customer_creation: 'always', // the billing portal needs a Stripe customer
             success_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/dashboard?success=true&pack=${packId}&session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/dashboard?canceled=true`,
             client_reference_id: user.id,

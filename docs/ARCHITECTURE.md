@@ -35,6 +35,7 @@ Two kinds: against abuse of the operator's resources, and against the model inve
 - Sliding-window limits per IP and per user, for example 5 generations per user per 10 minutes. The client IP is the first `x-forwarded-for` entry, else `x-real-ip`.
 - **Hosted mode fails closed:** on Vercel (or with `HOSTED_MODE=true`) and without Redis, limited routes return 503. Self-hosted without Redis allows everything and logs a warning.
 - At most 50 saved applications per user (`MAX_STORED_APPLICATIONS`), a 5 MB upload limit, and (with Redis) one generation at a time per user.
+- A site-wide daily cap on unpaid AI requests on the operator's key (`FREE_DAILY_CAP`, `src/lib/free-tier.ts`). Match analyses count too, unless the user has a paid balance. Over the cap, a paid balance still works; everyone else gets a 429 with the code `free_daily_cap`. It fails closed: hosted without a cap, or a cap without Redis, means no free runs. Requests on the user's own key are never counted.
 - A circuit breaker per key (hashed, with Redis), so one failing key or provider never blocks everyone.
 - An SSRF check on the custom base URL: public `https` only, unless a self-hoster sets `ALLOW_PRIVATE_AI_BASE_URL=true` (for a local Ollama).
 

@@ -2,6 +2,11 @@ import { DbProfile } from './types';
 import { APP_CONFIG } from './config';
 import type { BillingMode } from './billing-mode';
 
+/** Generations the user has paid for and not used yet. */
+export function paidBalance(profile: DbProfile | null): number {
+    return (profile?.generations_remaining || 0) + (profile?.credits || 0);
+}
+
 /**
  * Pre-check before doing expensive work. In BYOK mode the user pays their own
  * provider, so there is nothing to check. In credits mode the authoritative,
@@ -20,8 +25,7 @@ export function checkEntitlement(profile: DbProfile | null, mode: BillingMode = 
     }
 
     // 2. Paid balance
-    const generationsRemaining = (profile.generations_remaining || 0) + (profile.credits || 0);
-    if (generationsRemaining > 0) {
+    if (paidBalance(profile) > 0) {
         return { hasAccess: true, isGenerationDeduction: true };
     }
 

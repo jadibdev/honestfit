@@ -14,7 +14,7 @@ describe('FREE_GENERATIONS', () => {
     expect(await freeLimit('0')).toBe(0);
   });
 
-  it('falls back to 3 when empty or invalid', async () => {
-    for (const value of ['', ' ', '-1', '2.5', 'many']) expect(await freeLimit(value)).toBe(3);
+  it('falls back to 10 when empty or invalid', async () => {
+    for (const value of ['', ' ', '-1', '2.5', 'many']) expect(await freeLimit(value)).toBe(10);
   });
 });

@@ -174,7 +174,7 @@ GitHub disables scheduled workflows after 60 days without repository activity.
 
 Credits mode (`BILLING_MODE=credits`) is optional and off by default. In it, the
 server uses **your** `OPENAI_API_KEY` for every user (a key a user sends is
-ignored), each new user gets 3 free generations, and users buy packs through
+ignored), each new user gets 10 free generations, and users buy packs through
 Stripe Checkout: 50 for $5, 120 for $9, 250 for $15 (`src/lib/config.ts`). The
 prices are created inline per checkout session, so you don't create products or
 prices in Stripe.
@@ -193,7 +193,7 @@ generations.
 | `BILLING_MODE` | `credits`. It's copied to `NEXT_PUBLIC_BILLING_MODE` **at build time**, so redeploy after changing it. |
 | `OPENAI_API_KEY` | The operator key from the budget-capped OpenAI project |
 | `FREE_DAILY_CAP` | Unpaid AI requests allowed per UTC day across the whole site. One application uses two (a match analysis and a generation). Needs Redis. On a hosted deployment, users get no free runs until it's set; self-hosted without it, there's no cap. |
-| `FREE_GENERATIONS` | Optional. Free generations per user, default 3. Redeploy after changing it. |
+| `FREE_GENERATIONS` | Optional. Free generations per user, default 10. Redeploy after changing it. |
 | `STRIPE_SECRET_KEY` | `sk_test_…` (Stripe dashboard in test mode → Developers → API keys) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` from the webhook endpoint or `stripe listen` (below) |
 | `NEXT_PUBLIC_SITE_URL` | The URL users return to after checkout: `success_url`, `cancel_url` and the billing portal's `return_url` are built from it. Without it they point at `http://localhost:3000`. |
@@ -264,7 +264,7 @@ Vercel is created by the code; do these by hand.
 
 1. Sign in on the preview. The dashboard shows a balance card, Settings shows a
    billing card, and the landing page shows pricing.
-2. Generate once: it uses one of the 3 free generations.
+2. Generate once: it uses one of the 10 free generations.
 3. Buy the smallest pack with `4242 4242 4242 4242`. You return to
    `/dashboard?success=true…` and the balance goes up by 50.
 4. In Stripe test mode → Developers → Webhooks → your endpoint, the

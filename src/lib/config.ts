@@ -1,6 +1,6 @@
 function freeGenerations(): number {
     const value = (process.env.FREE_GENERATIONS ?? process.env.NEXT_PUBLIC_FREE_GENERATIONS)?.trim();
-    return value && /^\d+$/.test(value) ? Number(value) : 3;
+    return value && /^\d+$/.test(value) ? Number(value) : 10;
 }
 
 export const APP_CONFIG = {

@@ -29,6 +29,13 @@ describe('terms', () => {
     expect(terms).not.toMatch(/free of charge|portfolio project/);
     expect(terms.includes('Your own API key')).toBe(mode === 'hybrid');
   });
+
+  it('names the operator when one is set', () => {
+    expect(text(TermsPage, 'hybrid')).toContain('run by the project’s maintainer.');
+    cleanup();
+    vi.stubEnv('OPERATOR_NAME', 'Example, Inc');
+    expect(text(TermsPage, 'hybrid')).toContain('run by Example, Inc.');
+  });
 });
 
 describe('privacy', () => {

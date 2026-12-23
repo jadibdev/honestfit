@@ -34,6 +34,7 @@ import { ApiKeySettings } from "@/components/ApiKeySettings";
 import { RoleAlignmentAnalysis } from "@/components/RoleAlignmentAnalysis";
 import { MatchScoreModal } from "@/components/MatchScoreModal";
 import { APP_CONFIG } from "@/lib/config";
+import { confirmPurchase } from "@/lib/confirm-purchase";
 import { ensureClientSession } from "@/lib/dev-auth-client";
 import { isDevAuthBypassEnabledClient } from "@/lib/dev-mode";
 import { getClientBillingMode } from "@/lib/billing-mode";
@@ -85,8 +86,7 @@ export default function DashboardClient() {
   const isVerifyingRef = useRef(false);
   const supabase = createClient();
   const searchParams = useSearchParams();
-  const [isVerifyingPayment, setIsVerifyingPayment] = useState(false);
-  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [purchaseStatus, setPurchaseStatus] = useState<"checking" | "confirmed" | "pending" | null>(null);
   const devAuthBypassEnabled = isDevAuthBypassEnabledClient();
   const [authBootstrapError, setAuthBootstrapError] = useState<string | null>(null);
   const [showKeyForm, setShowKeyForm] = useState(false);
@@ -197,79 +197,22 @@ export default function DashboardClient() {
     void Promise.all([fetchHistory(), fetchProfile()]);
   }, [fetchHistory, fetchProfile]);
 
-  // Payment Verification Polling
+  // Back from Stripe Checkout: confirm the purchase, then clear the URL.
   useEffect(() => {
-    const checkPayment = async () => {
-      const success = searchParams.get("success");
-      const purchasedPack = searchParams.get("pack");
-      const sessionId = searchParams.get("session_id");
+    const sessionId = searchParams.get("session_id");
+    if (!searchParams.get("success") || !sessionId || isVerifyingRef.current) return;
+    isVerifyingRef.current = true;
 
-      // Use ref to prevent dependency loop/premature cleanup
-      if (success && !isVerifyingRef.current && !paymentSuccess) {
-        isVerifyingRef.current = true;
-        setIsVerifyingPayment(true);
-
-        let attempts = 0;
-        const baselineBalance = generationsRemaining;
-
-        if (sessionId) {
-          try {
-            await fetch("/api/stripe/verify-session", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ sessionId }),
-            });
-          } catch (error) {
-            console.error("Session verification failed:", error);
-          }
-        }
-
-        const poll = setInterval(async () => {
-          attempts++;
-          const user = await ensureSession();
-          if (!user) return;
-
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("*")
-            .eq("id", user.id)
-            .single();
-
-            if (profile) {
-              let isUpdated = false;
-              if (purchasedPack) {
-                const latestBalance =
-                  (profile.generations_remaining || 0) + (profile.credits || 0);
-                setGenerationsRemaining(latestBalance);
-                if (latestBalance > baselineBalance) isUpdated = true;
-              }
-
-              if (isUpdated || attempts >= 5) {
-                clearInterval(poll);
-                setIsVerifyingPayment(false);
-              setPaymentSuccess(true);
-              fetchProfile();
-              router.replace("/dashboard");
-              setTimeout(() => setPaymentSuccess(false), 5000);
-            }
-          }
-        }, 2000);
-
-        return () => clearInterval(poll);
-      }
+    const checkPurchase = async () => {
+      setPurchaseStatus("checking");
+      const confirmed = await confirmPurchase(supabase, sessionId);
+      setPurchaseStatus(confirmed ? "confirmed" : "pending");
+      void fetchProfile();
+      router.replace("/dashboard");
+      if (confirmed) setTimeout(() => setPurchaseStatus(null), 5000);
     };
-
-    checkPayment();
-  }, [
-    searchParams,
-    supabase,
-    ensureSession,
-    router,
-    fetchProfile,
-    paymentSuccess,
-    generationsRemaining,
-  ]);
-
+    void checkPurchase();
+  }, [searchParams, supabase, router, fetchProfile]);
 
   const handleUpgrade = async (packId: string) => {
     try {
@@ -728,11 +671,11 @@ export default function DashboardClient() {
       />
 
       {/* Payment Verification Overlay */}
-      {(isVerifyingPayment || paymentSuccess) && (
+      {purchaseStatus && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in">
           <Card className="w-full max-w-md bg-white border-none shadow-2xl">
             <CardContent className="flex flex-col items-center p-8 text-center">
-              {isVerifyingPayment ? (
+              {purchaseStatus === "checking" ? (
                 <>
                   <Loader2 className="h-12 w-12 text-blue-500 animate-spin mb-4" />
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
@@ -741,6 +684,23 @@ export default function DashboardClient() {
                   <p className="text-slate-500">
                     Please wait while we confirm your payment with Stripe.
                   </p>
+                </>
+              ) : purchaseStatus === "pending" ? (
+                <>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                    Still confirming your purchase
+                  </h3>
+                  <p className="text-slate-500 mb-6">
+                    This is taking longer than usual. Your applications will be
+                    added once the payment is confirmed. If they aren&apos;t here
+                    in a few minutes, <Link href="/contact" className="underline">contact us</Link>.
+                  </p>
+                  <Button
+                    onClick={() => setPurchaseStatus(null)}
+                    className="w-full bg-slate-900 text-white hover:bg-slate-800"
+                  >
+                    Continue to Dashboard
+                  </Button>
                 </>
               ) : (
                 <>
@@ -755,7 +715,7 @@ export default function DashboardClient() {
                     creating tailored job applications.
                   </p>
                   <Button
-                    onClick={() => setPaymentSuccess(false)}
+                    onClick={() => setPurchaseStatus(null)}
                     className="w-full bg-slate-900 text-white hover:bg-slate-800"
                   >
                     Continue to Dashboard

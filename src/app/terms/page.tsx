@@ -52,6 +52,7 @@ function PaidTerms({ ownKeyAllowed }: { ownKeyAllowed: boolean }) {
 export default function TermsPage() {
     const mode = getBillingMode();
     const paid = mode !== 'byok';
+    const operator = process.env.OPERATOR_NAME?.trim() || 'the project’s maintainer';
 
     return (
         <div className="min-h-screen bg-white">
@@ -73,7 +74,7 @@ export default function TermsPage() {
                     {paid ? (
                         <p>
                             {SITE.name} is an open-source, MIT-licensed tool that tailors your resume and cover letter to a job. These
-                            terms cover this hosted version, which is run by the project&apos;s maintainer. It may change, and it may
+                            terms cover this hosted version, which is run by {operator}. It may change, and it may
                             sometimes be unavailable. Keep your own copies of the documents you need.
                         </p>
                     ) : (

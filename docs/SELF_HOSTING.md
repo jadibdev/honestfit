@@ -282,6 +282,8 @@ revoke the Stripe test webhook if you no longer need it.
   They promise a full refund within 14 days if fewer than 10 of the pack's
   applications were used (`REFUND` in `src/lib/packs.ts`), and they say your AI
   key is from OpenAI.
+- Set `OPERATOR_NAME` to the legal name of whoever sells the packs. The terms
+  name it, and otherwise say "the project's maintainer".
 - In Stripe, set a public support email or phone number and turn on emailed
   receipts for successful payments. The terms tell buyers to ask for refunds
   through the support contact on their receipt.

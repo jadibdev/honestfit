@@ -15,9 +15,7 @@ export const APP_CONFIG = {
         CIRCUIT_BREAKER_THRESHOLD: 5,
     },
     PACKS: {
-        pack_50: { price_cents: 500, generations: 50 },
-        pack_120: { price_cents: 900, generations: 120 },
-        pack_250: { price_cents: 1500, generations: 250 },
+        pack_250: { price_cents: 500, generations: 250 },
     },
     LIMITS: {
         FREE_LIMIT: freeGenerations(), // Free generations for new users (override: FREE_GENERATIONS)

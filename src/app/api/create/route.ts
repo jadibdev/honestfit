@@ -323,7 +323,7 @@ export async function POST(request: Request) {
                 }
             }
 
-            const mapped = mapAiError(genError);
+            const mapped = mapAiError(genError, ai.source);
             return NextResponse.json({ error: mapped.error }, { status: mapped.status });
         }
 

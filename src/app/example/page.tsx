@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CredibilityLayout } from '@/components/credibility/CredibilityLayout';
 import { SAMPLE_APPLICATION, SAMPLE_JOB_DESCRIPTION, SAMPLE_ORIGINAL_RESUME } from '@/lib/example/sample-application';
+import { getBillingMode } from '@/lib/billing-mode';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function ExamplePage() {
                         for this demo, not a live run, so nothing is sent to an AI provider.
                     </p>
                     <div className="flex gap-4 shrink-0">
-                        <Link href="/login" className="font-semibold underline">Try it with your own key</Link>
+                        <Link href="/login" className="font-semibold underline">{getBillingMode() === 'byok' ? 'Try it with your own key' : 'Try it free'}</Link>
                         <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
                             Source on GitHub
                         </a>

@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import Logo from '@/components/Logo';
 import { PricingSection } from '@/components/landing/PricingSection';
 import { CheckCircle2, FileCheck, Github, KeyRound, ScanSearch, ServerCog, ShieldAlert, Sparkles } from 'lucide-react';
-import { isCreditsMode } from '@/lib/billing-mode';
+import { getBillingMode } from '@/lib/billing-mode';
+import { APP_CONFIG } from '@/lib/config';
 import { SITE } from '@/lib/site';
 
 const steps = [
@@ -34,7 +35,7 @@ const honesty = [
 
 const byok = [
   'Your key is stored only in your browser. It’s sent with each request over HTTPS, and the server doesn’t store or log it.',
-  'You pay your AI provider directly, usually a few cents per application.',
+  'You pay your AI provider directly, usually less than a cent per application on the default model.',
   'Works with OpenAI and any OpenAI-compatible API (OpenRouter, Groq, or a local Ollama when self-hosted).',
 ];
 
@@ -45,7 +46,9 @@ const openSource = [
 ];
 
 export default function LandingPage() {
-  const credits = isCreditsMode();
+  const mode = getBillingMode();
+  const sellsPacks = mode !== 'byok';
+  const ownKeyAllowed = mode !== 'credits';
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
@@ -71,7 +74,7 @@ export default function LandingPage() {
       <section className="relative pt-20 pb-24 overflow-hidden bg-white">
         <div className="container relative z-10 px-4 md:px-6 mx-auto text-center max-w-4xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700 mb-8">
-            Open source{!credits && ' · Bring your own key'}
+            Open source · {sellsPacks ? `${APP_CONFIG.LIMITS.FREE_LIMIT} free applications` : 'Bring your own key'}
           </p>
           <h1 className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-slate-900 mb-6 leading-tight">
             Tailor your resume to each job,<br className="hidden md:block" />
@@ -91,7 +94,7 @@ export default function LandingPage() {
             </Link>
             <Link href="/login">
               <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-semibold border-2">
-                {credits ? 'Get started' : 'Try it with your key'}
+                {sellsPacks ? 'Start free' : 'Try it with your key'}
               </Button>
             </Link>
           </div>
@@ -146,13 +149,13 @@ export default function LandingPage() {
       {/* Bring your own key + open source */}
       <section className="py-24 bg-white">
         <div className="container px-4 md:px-6 mx-auto max-w-5xl grid md:grid-cols-2 gap-8">
-          {!credits && (
+          {ownKeyAllowed && (
             <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
               <div className="flex items-center gap-4 mb-6">
                 <div className="bg-emerald-100 p-3 rounded-lg text-emerald-700">
                   <KeyRound className="h-6 w-6" />
                 </div>
-                <h2 className="text-xl font-bold text-slate-900">Bring your own key</h2>
+                <h2 className="text-xl font-bold text-slate-900">{sellsPacks ? 'Or use your own key' : 'Bring your own key'}</h2>
               </div>
               <ul className="space-y-4">
                 {byok.map((item) => (
@@ -165,7 +168,7 @@ export default function LandingPage() {
             </div>
           )}
 
-          <div className={`bg-slate-50 p-8 rounded-2xl border border-slate-100 ${credits ? 'md:col-span-2' : ''}`}>
+          <div className={`bg-slate-50 p-8 rounded-2xl border border-slate-100 ${ownKeyAllowed ? '' : 'md:col-span-2'}`}>
             <div className="flex items-center gap-4 mb-6">
               <div className="bg-slate-200 p-3 rounded-lg text-slate-700">
                 <ServerCog className="h-6 w-6" />
@@ -207,7 +210,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {credits && <PricingSection />}
+      {sellsPacks && <PricingSection />}
 
       <footer className="py-12 bg-white border-t border-slate-200">
         <div className="container px-4 md:px-6 mx-auto flex flex-col md:flex-row justify-between items-center opacity-80">

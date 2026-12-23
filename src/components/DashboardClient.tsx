@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { flushSync } from "react-dom";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -38,7 +39,9 @@ import { isDevAuthBypassEnabledClient } from "@/lib/dev-mode";
 import { getClientBillingMode } from "@/lib/billing-mode";
 import { privacyRequestHeaders, stashUnsavedResult } from "@/lib/privacy";
 
-const CREDITS_MODE = getClientBillingMode() === "credits";
+const BILLING_MODE = getClientBillingMode();
+const SELLS_PACKS = BILLING_MODE !== "byok";
+const OWN_KEY_ALLOWED = BILLING_MODE !== "credits";
 import {
   AI_SETTINGS_CHANGED_EVENT,
   aiRequestHeaders,
@@ -74,6 +77,7 @@ export default function DashboardClient() {
   const [isLoadingHistory, setIsLoadingHistory] = useState(true);
   const [generationCount, setGenerationCount] = useState(0);
   const [showPricing, setShowPricing] = useState(false);
+  const [pricingReason, setPricingReason] = useState<string | null>(null);
   const [generationsRemaining, setGenerationsRemaining] = useState(0);
   const [persistedResumeText, setPersistedResumeText] = useState<string | null>(
     null
@@ -86,11 +90,14 @@ export default function DashboardClient() {
   const devAuthBypassEnabled = isDevAuthBypassEnabledClient();
   const [authBootstrapError, setAuthBootstrapError] = useState<string | null>(null);
   const [showKeyForm, setShowKeyForm] = useState(false);
+  const [usesOwnKey, setUsesOwnKey] = useState(false);
 
   useEffect(() => {
     // Stays open after saving, so the "Key works" message is seen.
     const refresh = () => {
-      if (!hasAiKey()) setShowKeyForm(true);
+      setUsesOwnKey(OWN_KEY_ALLOWED && hasAiKey());
+      // Where packs are sold, the key is a choice the user makes in the pricing dialog.
+      if (!SELLS_PACKS && !hasAiKey()) setShowKeyForm(true);
     };
     refresh();
     window.addEventListener(AI_SETTINGS_CHANGED_EVENT, refresh);
@@ -103,8 +110,22 @@ export default function DashboardClient() {
 
   // Asks for the key on this page: leaving it would drop the pasted job description.
   const focusKeyForm = () => {
+    flushSync(() => setShowKeyForm(true));
     document.getElementById("api-key")?.scrollIntoView({ block: "start" });
     document.getElementById("ai-key")?.focus({ preventScroll: true });
+  };
+
+  const openPricing = (reason: string | null = null) => {
+    setPricingReason(reason);
+    setShowPricing(true);
+  };
+
+  /** Opens the pricing dialog when the server refused for lack of free runs or balance. */
+  const handledAsPaywall = (status: number, body: { error?: string; code?: string } | null) => {
+    const refused = status === 403 || body?.code === "free_daily_cap";
+    if (!SELLS_PACKS || !refused) return false;
+    openPricing(body?.error ?? null);
+    return true;
   };
 
   const ensureSession = useCallback(async () => {
@@ -306,10 +327,7 @@ export default function DashboardClient() {
       const data = await response.json();
 
       if (!response.ok) {
-        if (response.status === 403 && CREDITS_MODE) {
-          setShowPricing(true);
-          return;
-        }
+        if (handledAsPaywall(response.status, data)) return;
         if (response.status === 401 && !hasAiKey()) {
           focusKeyForm();
           return;
@@ -344,15 +362,17 @@ export default function DashboardClient() {
     }
 
     // Access Check
-    if (CREDITS_MODE) {
+    if (OWN_KEY_ALLOWED && hasAiKey()) {
+      // Runs on the user's key: nothing to check.
+    } else if (SELLS_PACKS) {
       const hasAccess =
         generationsRemaining > 0 ||
         generationCount < APP_CONFIG.LIMITS.FREE_LIMIT;
       if (!hasAccess) {
-        setShowPricing(true);
+        openPricing();
         return;
       }
-    } else if (!hasAiKey()) {
+    } else {
       focusKeyForm();
       return;
     }
@@ -381,6 +401,7 @@ export default function DashboardClient() {
           return;
         }
         const body = await res.json().catch(() => null);
+        if (handledAsPaywall(res.status, body)) return;
         throw new Error(body?.error || `Request failed (${res.status})`);
       }
 
@@ -510,7 +531,7 @@ export default function DashboardClient() {
         </div>
 
         <div className="p-4 border-t border-slate-800 bg-slate-900">
-          {CREDITS_MODE && (
+          {SELLS_PACKS && (
           <div className="mb-4">
             <Card className="bg-slate-800 border-slate-700">
               <CardContent className="p-4">
@@ -534,9 +555,14 @@ export default function DashboardClient() {
                     /{APP_CONFIG.LIMITS.FREE_LIMIT}
                   </span>
                 </div>
+                {usesOwnKey && (
+                  <p className="mb-3 text-xs text-slate-300">
+                    Using your own API key, so this balance isn&apos;t touched.
+                  </p>
+                )}
                 <Button
                   onClick={() => {
-                    setShowPricing(true);
+                    openPricing();
                     setIsMobileMenuOpen(false);
                   }}
                   size="sm"
@@ -603,7 +629,7 @@ export default function DashboardClient() {
           </div>
 
           <div className="grid gap-8">
-            {!CREDITS_MODE && showKeyForm && <ApiKeySettings />}
+            {showKeyForm && <ApiKeySettings />}
 
             {authBootstrapError && (
               <Card className="border-red-200 bg-red-50">
@@ -684,11 +710,13 @@ export default function DashboardClient() {
           </div>
         </div>
       </main>
-      {CREDITS_MODE && (
+      {SELLS_PACKS && (
         <PricingDialog
           open={showPricing}
           onOpenChange={setShowPricing}
           onSelectPack={handleUpgrade}
+          reason={pricingReason}
+          onUseOwnKey={OWN_KEY_ALLOWED && !usesOwnKey ? focusKeyForm : undefined}
         />
       )}
 

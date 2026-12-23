@@ -171,4 +171,12 @@ describe('mapAiError', () => {
     expect(mapAiError(Object.assign(new Error('x'), { status: 500 })).status).toBe(502);
     expect(mapAiError(new Error('AI Service Temporarily Unavailable (Circuit Open)')).status).toBe(503);
   });
+
+  it("never blames the user's key for a problem with the operator's", () => {
+    for (const status of [401, 403, 404, 429]) {
+      const mapped = mapAiError(Object.assign(new Error('x'), { status }), 'operator');
+      expect(mapped.status).toBe(503);
+      expect(mapped.error).not.toMatch(/key|Settings/);
+    }
+  });
 });

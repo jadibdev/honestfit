@@ -3,6 +3,9 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import { Bug, Github, HelpCircle, ShieldAlert } from 'lucide-react';
 import HeaderAuthButtons from '@/components/HeaderAuthButtons';
+import { getBillingMode } from '@/lib/billing-mode';
+import { APP_CONFIG } from '@/lib/config';
+import { PACK, PACK_PRICE } from '@/lib/packs';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -26,6 +29,15 @@ const channels = [
         cta: 'Report privately',
     },
 ];
+
+const OWN_KEY = 'your own OpenAI-compatible API key and pay your provider directly for what you use. The key stays in your browser.';
+
+function paymentAnswer(): string {
+    const mode = getBillingMode();
+    if (mode === 'byok') return `No. You bring ${OWN_KEY}`;
+    const pack = `Not to start: your first ${APP_CONFIG.LIMITS.FREE_LIMIT} applications are free. After that, ${PACK.generations} more cost ${PACK_PRICE}, paid once.`;
+    return mode === 'hybrid' ? `${pack} You can also use ${OWN_KEY}` : pack;
+}
 
 export default function ContactPage() {
     return (
@@ -79,7 +91,7 @@ export default function ContactPage() {
                             <div className="space-y-2">
                                 <h3 className="font-medium text-slate-900">Do I need to pay?</h3>
                                 <p className="text-sm text-slate-600 leading-relaxed">
-                                    No. You bring your own OpenAI-compatible API key and pay your provider directly for what you use. The key stays in your browser.
+                                    {paymentAnswer()}
                                 </p>
                             </div>
                             <div className="space-y-2">

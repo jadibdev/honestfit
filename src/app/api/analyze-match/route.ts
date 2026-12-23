@@ -184,7 +184,7 @@ export async function POST(req: Request) {
         }, { signal: AbortSignal.timeout(APP_CONFIG.LLM.TIMEOUT_MS) });
         } catch (aiError) {
             console.error('Match analysis AI error:', safeErrorMessage(aiError));
-            const mapped = mapAiError(aiError);
+            const mapped = mapAiError(aiError, ai.source);
             return NextResponse.json({ error: mapped.error }, { status: mapped.status });
         }
 

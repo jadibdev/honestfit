@@ -176,13 +176,18 @@ export function analysisModel(config: AiConfig): string {
 /**
  * Maps a provider error to a status and a message that is safe to show the
  * user. Never includes the raw provider message (it can echo the key).
+ * Problems with the operator's key aren't the user's to fix, so they get a general message.
  */
-export function mapAiError(error: unknown): { status: number; error: string } {
+export function mapAiError(error: unknown, source: AiConfig['source'] = 'user'): { status: number; error: string } {
   const status = typeof (error as { status?: unknown })?.status === 'number'
     ? (error as { status: number }).status
     : undefined;
   const message = error instanceof Error ? error.message : '';
 
+  const isKeyProblem = message.includes('Circuit Open') || [401, 403, 404, 429].includes(status ?? 0);
+  if (source === 'operator' && isKeyProblem) {
+    return { status: 503, error: 'Our AI service is unavailable right now. Please try again later.' };
+  }
   if (message.includes('Circuit Open')) {
     return { status: 503, error: 'The AI provider is failing for this key. Please try again in a minute.' };
   }

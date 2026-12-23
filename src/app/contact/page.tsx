@@ -39,6 +39,12 @@ function paymentAnswer(): string {
     return mode === 'hybrid' ? `${pack} You can also use ${OWN_KEY}` : pack;
 }
 
+function aiProvider(): string {
+    const mode = getBillingMode();
+    if (mode === 'byok') return 'the AI provider you chose';
+    return mode === 'hybrid' ? 'OpenAI, or to your own AI provider if you use your own key,' : 'OpenAI';
+}
+
 export default function ContactPage() {
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -92,12 +98,15 @@ export default function ContactPage() {
                                 <h3 className="font-medium text-slate-900">Do I need to pay?</h3>
                                 <p className="text-sm text-slate-600 leading-relaxed">
                                     {paymentAnswer()}
+                                    {getBillingMode() !== 'byok' && (
+                                        <> See <Link href="/terms#refunds" className="underline">refunds</Link>.</>
+                                    )}
                                 </p>
                             </div>
                             <div className="space-y-2">
                                 <h3 className="font-medium text-slate-900">What happens to my resume?</h3>
                                 <p className="text-sm text-slate-600 leading-relaxed">
-                                    It&apos;s sent to the AI provider you chose to generate your documents. You can turn off saved history or delete your data in Settings. See the{' '}
+                                    It&apos;s sent to {aiProvider()} to generate your documents. You can turn off saved history or delete your data in Settings. See the{' '}
                                     <Link href="/privacy" className="underline">privacy page</Link>.
                                 </p>
                             </div>

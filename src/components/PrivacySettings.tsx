@@ -6,6 +6,7 @@ import { ShieldCheck, Loader2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { loadSaveHistoryPref, setSaveHistoryPref } from '@/lib/privacy';
+import { getClientBillingMode } from '@/lib/billing-mode';
 import { clearAiSettings } from '@/lib/ai/client-settings';
 
 type Scope = 'history' | 'account';
@@ -31,7 +32,9 @@ export function PrivacySettings() {
   const deleteData = async (scope: Scope) => {
     const confirmText =
       scope === 'account'
-        ? 'Delete your account and all saved data? This cannot be undone.'
+        ? getClientBillingMode() === 'byok'
+          ? 'Delete your account and all saved data? This cannot be undone.'
+          : 'Delete your account, all saved data and any applications you have left? This cannot be undone. If you want a refund, ask for it first.'
         : 'Delete all saved applications (job descriptions, resumes and generated documents)? This cannot be undone.';
     if (!window.confirm(confirmText)) return;
 

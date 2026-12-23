@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { PACK, PACK_FEATURES, PACK_ID, PACK_PRICE } from "@/lib/packs";
+import { PACK, PACK_FEATURES, PACK_ID, PACK_PRICE, REFUND } from "@/lib/packs";
 
 interface PricingDialogProps {
     open: boolean;
@@ -49,6 +50,10 @@ export function PricingDialog({ open, onOpenChange, onSelectPack, reason, onUseO
                 <Button onClick={handleBuy} disabled={loading} className="w-full font-bold">
                     {loading ? 'Processing...' : `Buy for ${PACK_PRICE}`}
                 </Button>
+                <p className="text-xs text-slate-500">
+                    Full refund within {REFUND.days} days if you&apos;ve used fewer than {REFUND.fewerThan}. By buying, you agree to the{' '}
+                    <Link href="/terms" target="_blank" className="underline">terms</Link>.
+                </p>
                 {onUseOwnKey && (
                     <Button
                         variant="outline"

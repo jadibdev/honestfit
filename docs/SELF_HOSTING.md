@@ -275,3 +275,16 @@ Vercel is created by the code; do these by hand.
 
 When done, remove `OPENAI_API_KEY` from the preview (or lower its budget), and
 revoke the Stripe test webhook if you no longer need it.
+
+### Before you take real payments
+
+- Read `/terms` and `/privacy` in your billing mode and change them to fit you.
+  They promise a full refund within 14 days if fewer than 10 of the pack's
+  applications were used (`REFUND` in `src/lib/packs.ts`), and they say your AI
+  key is from OpenAI.
+- In Stripe, set a public support email or phone number and turn on emailed
+  receipts for successful payments. The terms tell buyers to ask for refunds
+  through the support contact on their receipt.
+- A refund in Stripe doesn't change the user's balance. After refunding a pack,
+  lower `generations_remaining` in the user's `profiles` row by hand.
+- Check that your hosting plan allows commercial use.

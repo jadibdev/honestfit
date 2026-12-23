@@ -117,7 +117,7 @@ Optional integrations (Upstash Redis, Sentry, PostHog, Resend, Stripe) each swit
 
 ## Try billing in Stripe test mode
 
-The public demo runs in `byok` mode, with no payments. The code also has an optional **credits mode** (`BILLING_MODE=credits`): the operator's OpenAI key is used, and users buy generation packs through Stripe Checkout. A third mode, `hybrid`, adds the choice of using your own key instead of buying. Run either only with Stripe **test** keys. Test cards such as `4242 4242 4242 4242` work, and no real money moves.
+The public demo runs in `byok` mode, with no payments. The code also has an optional **credits mode** (`BILLING_MODE=credits`): the operator's OpenAI key is used, and users buy generation packs through Stripe Checkout. A third mode, `hybrid`, adds the choice of using your own key instead of buying. Try either with Stripe **test** keys first: test cards such as `4242 4242 4242 4242` work, and no real money moves.
 
 Step-by-step setup (env vars, the webhook, and the Stripe CLI for local testing): [docs/SELF_HOSTING.md → Credits mode with Stripe test mode](docs/SELF_HOSTING.md#4-credits-mode-with-stripe-test-mode).
 

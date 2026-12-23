@@ -3,7 +3,8 @@ import { NextResponse } from 'next/server';
 import { MatchAnalysisSchema } from '@/lib/schemas';
 import { createServerClient } from '@/lib/supabase/server';
 import { parsePdf } from '@/lib/pdf';
-import { checkEntitlement } from '@/lib/pricing';
+import { checkEntitlement, paidBalance } from '@/lib/pricing';
+import { freeCapResponse, takeFreeRequest } from '@/lib/free-tier';
 import { DbProfile } from '@/lib/types';
 import { headers } from 'next/headers';
 import { kv } from '@vercel/kv';
@@ -66,6 +67,7 @@ export async function POST(req: Request) {
         }
 
         // --- BILLING PRE-CHECK (operator's key only) ---
+        let isUnpaid = false;
         if (ai.source === 'operator') {
             const { data: rawProfile } = await supabase
                 .from('profiles')
@@ -80,6 +82,7 @@ export async function POST(req: Request) {
                     { status: 403 }
                 );
             }
+            isUnpaid = paidBalance(rawProfile as DbProfile | null) === 0;
         }
 
         const formData = await req.formData();
@@ -126,6 +129,9 @@ export async function POST(req: Request) {
         if (!resumeText) {
             return new NextResponse('Missing Resume Text or File', { status: 400 });
         }
+
+        // Analyses are never charged, so without a paid balance they count toward the daily cap.
+        if (isUnpaid && !(await takeFreeRequest())) return freeCapResponse(billingMode);
 
         let completion;
         try {

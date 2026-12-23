@@ -22,7 +22,7 @@ export function PricingSection() {
             <div className="mb-4">
               <h3 className="text-lg font-bold text-slate-300">Free</h3>
               <div className="text-3xl font-bold mt-2">$0</div>
-              <p className="text-sm text-slate-500 mt-1">Get started with 3 job applications.</p>
+              <p className="text-sm text-slate-500 mt-1">Get started with {APP_CONFIG.LIMITS.FREE_LIMIT} job applications.</p>
             </div>
             <ul className="space-y-3 text-sm text-slate-300 mb-8 flex-1">
               <li className="flex items-start"><CheckCircle2 className="w-4 h-4 text-slate-500 mr-2 mt-0.5" /><span>Up to {APP_CONFIG.LIMITS.FREE_LIMIT} tailored job applications</span></li>

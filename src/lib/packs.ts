@@ -8,7 +8,8 @@ export const PACK_PRICE = `$${PACK.price_cents / 100}`;
 export const REFUND = { days: 14, fewerThan: 10 };
 
 export const PACK_FEATURES = [
-  'A tailored resume and cover letter each time',
-  'Match score and honesty check',
-  'PDF downloads',
+  'Tailored resume and matching cover letter',
+  'Fit score, skill gaps, and side-by-side phrase diffs',
+  'Pre-send honesty check before you submit',
+  '5 clean, ATS-ready PDF templates',
 ];

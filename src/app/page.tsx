@@ -3,47 +3,41 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/Logo';
 import { PricingSection } from '@/components/landing/PricingSection';
-import { CheckCircle2, FileCheck, Github, KeyRound, ScanSearch, ServerCog, ShieldAlert, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileCheck, ScanSearch, ShieldCheck, Sparkles } from 'lucide-react';
 import { getBillingMode } from '@/lib/billing-mode';
 import { APP_CONFIG } from '@/lib/config';
+import { SAMPLE_APPLICATION } from '@/lib/example/sample-application';
+import { PACK, PACK_PRICE } from '@/lib/packs';
 import { SITE } from '@/lib/site';
 
 const steps = [
   {
     icon: FileCheck,
-    title: 'Upload your resume, paste a job',
-    body: 'A PDF resume and the job description are all it needs.',
+    title: 'Upload once, paste any job',
+    body: 'Drop in your PDF or text resume and paste the job description.',
+  },
+  {
+    icon: ScanSearch,
+    title: 'Check your fit and gaps first',
+    body: 'See your match score, matched skills, and the top requirements missing from your resume before you apply.',
   },
   {
     icon: Sparkles,
-    title: 'Get a tailored resume and cover letter',
-    body: 'Your real experience, reworded and reordered for this role, as clean PDFs in five templates.',
-  },
-  {
-    icon: ShieldAlert,
-    title: 'Review the honesty check',
-    body: 'Claims the model added that your resume doesn’t support are flagged, so you can fix them before sending.',
+    title: 'Download ready-to-send PDFs',
+    body: 'Get a tailored resume and matching cover letter in five clean templates, with every rewrite explained.',
   },
 ];
 
-const honesty = [
-  'Told never to invent employers, degrees or contact details',
-  'Told to leave out skills you don’t have instead of slipping them in',
-  'Shows rewritten phrases next to the originals',
-  'Lists the job’s requirements your resume doesn’t cover',
+const receipts = [
+  'Side-by-side phrase diffs showing every rewritten line next to your original',
+  'Skill mapping and gap analysis — missing requirements are listed instead of quietly slipped in',
+  'Pre-send honesty check flagging claims or assumptions to review before you submit',
+  'Five clean, parser-friendly PDF templates built for both hiring software and human recruiters',
 ];
 
-const byok = [
-  'Your key is stored only in your browser. It’s sent with each request over HTTPS, and the server doesn’t store or log it.',
-  'You pay your AI provider directly, usually less than a cent per application on the default model.',
-  'Works with OpenAI and any OpenAI-compatible API (OpenRouter, Groq, or a local Ollama when self-hosted).',
-];
-
-const openSource = [
-  'MIT-licensed. Read the code, fork it, run it.',
-  'Self-host with a free Supabase project. Sentry, PostHog, Resend, Redis and Stripe are all optional.',
-  'Rate limits, per-key circuit breakers and row-level security are built in.',
-];
+const sampleDiff = SAMPLE_APPLICATION.analysis.phrase_changes?.[0];
+const sampleMatched = SAMPLE_APPLICATION.analysis.keywordsMatched.slice(0, 4);
+const sampleMissing = SAMPLE_APPLICATION.analysis.gap_analysis?.missing_from_resume.slice(0, 3) ?? [];
 
 export default function LandingPage() {
   const mode = getBillingMode();
@@ -52,179 +46,274 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
-      <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-white/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-50 w-full border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <Logo />
-          <div className="flex items-center gap-4">
-            <a
-              href={SITE.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-            >
-              <Github className="h-4 w-4" />
-              GitHub
-            </a>
+          <div className="flex items-center gap-6">
+            <div className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+              <a href="#how-it-works" className="hover:text-slate-900 transition-colors">
+                How it works
+              </a>
+              <Link href="/example" className="hover:text-slate-900 transition-colors">
+                Example
+              </Link>
+              {sellsPacks && (
+                <a href="#pricing" className="hover:text-slate-900 transition-colors">
+                  Pricing
+                </a>
+              )}
+            </div>
             <HeaderAuthButtons />
           </div>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative pt-20 pb-24 overflow-hidden bg-white">
-        <div className="container relative z-10 px-4 md:px-6 mx-auto text-center max-w-4xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700 mb-8">
-            Open source · {sellsPacks ? `${APP_CONFIG.LIMITS.FREE_LIMIT} free applications` : 'Bring your own key'}
-          </p>
-          <h1 className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-slate-900 mb-6 leading-tight">
-            Tailor your resume to each job,<br className="hidden md:block" />
-            <span className="text-emerald-600"> without making things up.</span>
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-xl text-slate-600 mb-10 leading-relaxed">
-            {SITE.name} rewrites your real experience for a specific job description, drafts the cover letter, and flags
-            claims it added that your resume doesn’t back up.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-            <Link href="/example">
-              <Button size="lg" className="h-14 px-8 text-lg font-semibold shadow-xl shadow-primary/20">
-                See an example result
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-semibold border-2">
-                {sellsPacks ? 'Start free' : 'Try it with your key'}
-              </Button>
-            </Link>
-          </div>
-          <p className="text-sm text-slate-500">
-            The example needs no login and no API key.
-          </p>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-24 bg-slate-50">
-        <div className="container px-4 md:px-6 mx-auto max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-slate-900 text-center mb-12">How it works</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {steps.map(({ icon: Icon, title, body }, i) => (
-              <div key={title} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                <div className="h-12 w-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mb-4">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">Step {i + 1}</p>
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">{title}</h3>
-                <p className="text-slate-600">{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Honesty */}
-      <section className="py-24 bg-slate-900 text-white">
-        <div className="container px-4 md:px-6 mx-auto max-w-5xl grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6 tracking-tight">
-              A lower match score beats a resume you can’t defend in an interview.
-            </h2>
-            <p className="text-lg text-slate-300 leading-relaxed">
-              Most AI resume tools chase keywords. {SITE.name} is built the other way round: the model is told to keep
-              your facts, then audits its own output against your original resume.
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="relative pt-16 pb-20 md:pt-20 md:pb-24 overflow-hidden bg-white">
+          <div className="container relative z-10 px-4 md:px-6 mx-auto text-center max-w-4xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-sm font-medium text-emerald-700 mb-7">
+              {sellsPacks
+                ? `${APP_CONFIG.LIMITS.FREE_LIMIT} free applications · No card · No subscription`
+                : 'Bring your own API key · Pay your AI provider directly'}
             </p>
-          </div>
-          <ul className="space-y-4">
-            {honesty.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-slate-200">
-                <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-0.5 shrink-0" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+              Tailor your resume to every job in 60 seconds{' '}
+              <span className="text-emerald-600">
+                without inventing experience{sellsPacks ? ' — or a subscription' : ''}.
+              </span>
+            </h1>
 
-      {/* Bring your own key + open source */}
-      <section className="py-24 bg-white">
-        <div className="container px-4 md:px-6 mx-auto max-w-5xl grid md:grid-cols-2 gap-8">
-          {ownKeyAllowed && (
-            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="bg-emerald-100 p-3 rounded-lg text-emerald-700">
-                  <KeyRound className="h-6 w-6" />
+            <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 mb-10 leading-relaxed">
+              Upload your resume and paste any job description. {SITE.name} rewrites your real background to match what
+              hiring managers and hiring software look for, drafts a matching cover letter, and shows every edit side by
+              side.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
+              <Link href="/login">
+                <Button size="lg" className="h-14 px-8 text-lg font-semibold shadow-xl shadow-primary/20">
+                  {sellsPacks ? 'Tailor my resume free' : 'Try it with your key'}
+                </Button>
+              </Link>
+              <Link href="/example">
+                <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-semibold border-2">
+                  See a real example
+                </Button>
+              </Link>
+            </div>
+            <p className="text-sm text-slate-500">
+              {sellsPacks
+                ? `Includes ${APP_CONFIG.LIMITS.FREE_LIMIT} free tailored resumes and cover letters (PDF). After that, ${PACK_PRICE} once for ${PACK.generations} — never a subscription.`
+                : 'Browse the full sample result with no sign-in required.'}
+            </p>
+
+            {sampleDiff && (
+              <div className="mt-14 text-left bg-slate-50 border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200/80">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                    <span>Side-by-side diff preview</span>
+                  </div>
+                  <Link
+                    href="/example"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800"
+                  >
+                    Inspect full sample
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
-                <h2 className="text-xl font-bold text-slate-900">{sellsPacks ? 'Or use your own key' : 'Bring your own key'}</h2>
-              </div>
-              <ul className="space-y-4">
-                {byok.map((item) => (
-                  <li key={item} className="flex items-start text-slate-700">
-                    <CheckCircle2 className="h-5 w-5 text-emerald-500 mr-3 mt-0.5 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
 
-          <div className={`bg-slate-50 p-8 rounded-2xl border border-slate-100 ${ownKeyAllowed ? '' : 'md:col-span-2'}`}>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="bg-slate-200 p-3 rounded-lg text-slate-700">
-                <ServerCog className="h-6 w-6" />
+                <div className="grid md:grid-cols-2 gap-4 mb-5">
+                  <div className="bg-white rounded-xl border border-slate-200 p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1.5">Your original bullet</p>
+                    <p className="text-sm text-slate-600 line-through decoration-slate-300">
+                      &ldquo;{sampleDiff.original}&rdquo;
+                    </p>
+                  </div>
+                  <div className="bg-emerald-50/60 rounded-xl border border-emerald-200 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">Tailored for the role</p>
+                      <span className="text-[11px] font-medium text-emerald-800 bg-white border border-emerald-200 rounded-full px-2 py-0.5">
+                        {sampleDiff.reason}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium text-slate-900">&ldquo;{sampleDiff.new}&rdquo;</p>
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <p className="font-semibold text-slate-500 mb-2">Matched from your resume</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {sampleMatched.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 rounded-md bg-white border border-emerald-200 text-emerald-800 font-medium"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-slate-500 mb-2">Missing from resume (left out, not faked)</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {sampleMissing.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 rounded-md bg-white border border-amber-200 text-amber-800 font-medium"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h2 className="text-xl font-bold text-slate-900">Open source and self-hostable</h2>
+            )}
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" className="py-24 bg-slate-50 border-t border-slate-100">
+          <div className="container px-4 md:px-6 mx-auto max-w-5xl">
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold text-slate-900 mb-3">How it works</h2>
+              <p className="text-lg text-slate-600">
+                Stop spending 45 minutes rewriting the same resume for every opening.
+              </p>
             </div>
-            <ul className="space-y-4 mb-6">
-              {openSource.map((item) => (
-                <li key={item} className="flex items-start text-slate-700">
-                  <CheckCircle2 className="h-5 w-5 text-slate-500 mr-3 mt-0.5 shrink-0" />
+            <div className="grid md:grid-cols-3 gap-8">
+              {steps.map(({ icon: Icon, title, body }, i) => (
+                <div key={title} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                  <div className="h-12 w-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">Step {i + 1}</p>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">{title}</h3>
+                  <p className="text-slate-600">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Honestfit */}
+        <section className="py-24 bg-slate-900 text-white">
+          <div className="container px-4 md:px-6 mx-auto max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6 tracking-tight">
+                Built to get you interviews — and hold up in the room.
+              </h2>
+              <p className="text-lg text-slate-300 leading-relaxed">
+                Generic AI tools pad resumes with buzzwords and skills you&apos;ve never used. {SITE.name} aligns your
+                actual experience to the role&apos;s language and shows its receipts before you submit.
+              </p>
+            </div>
+            <ul className="space-y-4">
+              {receipts.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-slate-200">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-0.5 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <a
-              href={SITE.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
-            >
-              <Github className="h-4 w-4" />
-              View on GitHub
-            </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Closing CTA */}
-      <section className="py-20 bg-emerald-50/60 border-y border-emerald-100 text-center">
-        <div className="container px-4 md:px-6 mx-auto max-w-2xl">
-          <ScanSearch className="h-10 w-10 text-emerald-600 mx-auto mb-6" />
-          <h2 className="text-3xl font-heading font-bold text-slate-900 mb-4">See what it produces first</h2>
-          <p className="text-lg text-slate-600 mb-8">
-            A full sample: tailored resume, cover letter, match analysis and honesty warnings for a fictional candidate.
-          </p>
-          <Link href="/example">
-            <Button size="lg" className="h-12 px-8 font-semibold">Open the example</Button>
-          </Link>
-        </div>
-      </section>
+        {sellsPacks && <PricingSection />}
 
-      {sellsPacks && <PricingSection />}
+        {/* Closing CTA */}
+        <section className="py-20 bg-emerald-50/60 border-y border-emerald-100 text-center">
+          <div className="container px-4 md:px-6 mx-auto max-w-2xl">
+            <h2 className="text-3xl font-heading font-bold text-slate-900 mb-4">
+              Ready to apply without rewriting from scratch?
+            </h2>
+            <p className="text-lg text-slate-600 mb-8">
+              {sellsPacks
+                ? `Start with ${APP_CONFIG.LIMITS.FREE_LIMIT} free tailored applications, or browse a complete sample first.`
+                : 'Browse a complete sample first, or sign in to run with your own API key.'}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/login">
+                <Button size="lg" className="h-12 px-8 font-semibold">
+                  {sellsPacks ? 'Tailor my resume free' : 'Try it with your key'}
+                </Button>
+              </Link>
+              <Link href="/example">
+                <Button size="lg" variant="outline" className="h-12 px-8 font-semibold bg-white">
+                  Open the example
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <footer className="py-12 bg-white border-t border-slate-200">
-        <div className="container px-4 md:px-6 mx-auto flex flex-col md:flex-row justify-between items-center opacity-80">
-          <div className="flex items-center space-x-2 mb-4 md:mb-0">
-            <Logo className="scale-75 origin-left" />
-            <span className="text-sm text-slate-500">Open source under the MIT license</span>
+        <div className="container px-4 md:px-6 mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center space-x-2">
+              <Logo className="scale-75 origin-left" />
+              <span className="text-sm text-slate-500">
+                {sellsPacks ? 'Honest resume tailoring, without subscriptions.' : 'Open-source resume tailoring.'}
+              </span>
+            </div>
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-slate-500">
+              <Link href="/example" className="hover:text-primary transition-colors">Example</Link>
+              <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
+              <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
+              <a
+                href={SITE.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors"
+              >
+                GitHub
+              </a>
+            </div>
           </div>
-          <div className="flex space-x-8 text-sm text-slate-500">
-            <Link href="/example" className="hover:text-primary transition-colors">Example</Link>
-            <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">GitHub</a>
-            <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
-            <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
-          </div>
+
+          <p className="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-500 text-center md:text-left">
+            Open source under the MIT license.{' '}
+            {sellsPacks && ownKeyAllowed && (
+              <>
+                Prefer to use your own OpenAI-compatible API key or self-host? Add a key anytime in Settings or inspect
+                the code on{' '}
+                <a
+                  href={SITE.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-slate-700"
+                >
+                  GitHub
+                </a>
+                .
+              </>
+            )}
+            {sellsPacks && !ownKeyAllowed && (
+              <>
+                Inspect the code or self-host from{' '}
+                <a
+                  href={SITE.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-slate-700"
+                >
+                  GitHub
+                </a>
+                .
+              </>
+            )}
+            {!sellsPacks && (
+              <>
+                Your API key is stored only in your browser and sent over HTTPS without being stored or logged. Works
+                with OpenAI and OpenAI-compatible providers.
+              </>
+            )}
+          </p>
         </div>
       </footer>
     </div>

@@ -34,32 +34,34 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                     </section>
                 )}
 
-                <section>
-                    <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-6 flex items-center">
-                        {data.sectionTitles?.experience || 'Experience'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
-                    </h2>
-                    <div className="space-y-8">
-                        {experience.map((job: any, i) => (
-                            <div key={i} className="relative pl-6 border-l md:border-l-0 md:pl-0">
-                                <div className="flex flex-col md:flex-row justify-between md:items-baseline mb-2">
-                                    <h3 className="font-bold text-lg text-slate-900">{job.role || job.position || 'Role Title Missing'}</h3>
-                                    <span className="text-sm font-bold text-blue-600">{job.startDate} — {job.endDate}</span>
+                {experience && experience.length > 0 && (
+                    <section>
+                        <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-6 flex items-center">
+                            {data.sectionTitles?.experience || 'Experience'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                        </h2>
+                        <div className="space-y-8">
+                            {experience.map((job: any, i) => (
+                                <div key={i} className="relative pl-6 border-l md:border-l-0 md:pl-0">
+                                    <div className="flex flex-col md:flex-row justify-between md:items-baseline mb-2">
+                                        <h3 className="font-bold text-lg text-slate-900">{job.role || job.position || 'Role Title Missing'}</h3>
+                                        <span className="text-sm font-bold text-blue-600">{job.startDate} — {job.endDate}</span>
+                                    </div>
+                                    <div className="text-slate-500 font-medium mb-3">
+                                        {job.location ? `${job.company} • ${job.location}` : job.company}
+                                    </div>
+                                    <ul className="space-y-2">
+                                        {(job.bullets || job.highlights || []).map((bullet: string, j: number) => (
+                                            <li key={j} className="text-sm text-slate-600 leading-relaxed flex items-start">
+                                                <span className="text-blue-400 mr-2">›</span>
+                                                {bullet}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
-                                <div className="text-slate-500 font-medium mb-3">
-                                    {job.location ? `${job.company} • ${job.location}` : job.company}
-                                </div>
-                                <ul className="space-y-2">
-                                    {(job.bullets || job.highlights || []).map((bullet: string, j: number) => (
-                                        <li key={j} className="text-sm text-slate-600 leading-relaxed flex items-start">
-                                            <span className="text-blue-400 mr-2">›</span>
-                                            {bullet}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 {projects && projects.length > 0 && (
                     <section>

@@ -29,32 +29,36 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                     </section>
                 )}
 
-                <section>
-                    <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-4 pb-1 inline-block">
-                        {'// ' + (data.sectionTitles?.experience || 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}
-                    </h2>
-                    <div className="space-y-6">
-                        {experience.map((job: any, i) => (
-                            <div key={i} className="pl-4 border-l-2 border-slate-200">
-                                <div className="flex justify-between items-baseline mb-1">
-                                    <h3 className="font-bold text-sm">{job.role}</h3>
-                                    <span className="text-xs font-bold text-slate-900">
-                                        {job.startDate} {'->'} {job.endDate}
-                                    </span>
+                {experience && experience.length > 0 && (
+                    <section>
+                        <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-4 pb-1 inline-block">
+                            {'// ' + (data.sectionTitles?.experience || 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}
+                        </h2>
+                        <div className="space-y-6">
+                            {experience.map((job: any, i) => (
+                                <div key={i} className="pl-4 border-l-2 border-slate-200">
+                                    <div className="flex justify-between items-baseline mb-1">
+                                        <h3 className="font-bold text-sm">{job.role}</h3>
+                                        <span className="text-xs font-bold text-slate-900">
+                                            {job.startDate} {'->'} {job.endDate}
+                                        </span>
+                                    </div>
+                                    <div className="text-xs text-slate-500 italic mb-2">
+                                        {job.location ? `${job.company} @ ${job.location}` : job.company}
+                                    </div>
+                                    <ul className="space-y-1">
+                                        {(job.bullets || []).map((bullet: string, j: number) => (
+                                            <li key={j} className="text-xs text-slate-600 flex items-start">
+                                                <span className="mr-2 text-slate-900 font-bold">{'>'}</span>
+                                                {bullet}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
-                                <div className="text-xs text-slate-500 italic mb-2">{job.company} @ {job.location}</div>
-                                <ul className="space-y-1">
-                                    {(job.bullets || []).map((bullet: string, j: number) => (
-                                        <li key={j} className="text-xs text-slate-600 flex items-start">
-                                            <span className="mr-2 text-slate-900 font-bold">{'>'}</span>
-                                            {bullet}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 {projects && projects.length > 0 && (
                     <section>

@@ -141,36 +141,38 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                 </View>
             )}
 
-            <View style={styles.section}>
-                <Text style={styles.sectionTitle}>{data.sectionTitles?.experience || 'Experience'}</Text>
-                {experience.map((job, i) => (
-                    <View key={i} style={styles.item}>
-                        <View style={styles.itemHeader}>
-                            <Text style={styles.itemTitle}>{job.role}</Text>
-                            <Text style={styles.itemMeta}>{job.startDate} – {job.endDate}</Text>
-                        </View>
-                        <View style={styles.itemHeader}>
-                            <Text style={styles.itemSubtitle}>{job.company}</Text>
-                            <Text style={styles.itemMeta}>{job.location}</Text>
-                        </View>
+            {experience && experience.length > 0 && (
+                <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>{data.sectionTitles?.experience || 'Experience'}</Text>
+                    {experience.map((job, i) => (
+                        <View key={i} style={styles.item} wrap={false}>
+                            <View style={styles.itemHeader}>
+                                <Text style={styles.itemTitle}>{job.role}</Text>
+                                <Text style={styles.itemMeta}>{job.startDate} – {job.endDate}</Text>
+                            </View>
+                            <View style={styles.itemHeader}>
+                                <Text style={styles.itemSubtitle}>{job.company}</Text>
+                                <Text style={styles.itemMeta}>{job.location}</Text>
+                            </View>
 
-                        <View style={styles.bulletList}>
-                            {(job.bullets || []).map((bullet, j) => (
-                                <View key={j} style={styles.bullet}>
-                                    <Text style={styles.bulletDot}>•</Text>
-                                    <Text style={styles.bulletText}>{bullet}</Text>
-                                </View>
-                            ))}
+                            <View style={styles.bulletList}>
+                                {(job.bullets || []).map((bullet, j) => (
+                                    <View key={j} style={styles.bullet}>
+                                        <Text style={styles.bulletDot}>•</Text>
+                                        <Text style={styles.bulletText}>{bullet}</Text>
+                                    </View>
+                                ))}
+                            </View>
                         </View>
-                    </View>
-                ))}
-            </View>
+                    ))}
+                </View>
+            )}
 
             {projects && projects.length > 0 && (
                 <View style={styles.section}>
                     <Text style={styles.sectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
                     {projects.map((proj, i) => (
-                        <View key={i} style={styles.item}>
+                        <View key={i} style={styles.item} wrap={false}>
                             <View style={styles.itemHeader}>
                                 <Text style={styles.itemTitle}>{proj.name}</Text>
                                 {proj.url && <Text style={styles.itemMeta}>{proj.url}</Text>}

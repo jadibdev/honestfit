@@ -181,34 +181,36 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
                     </View>
                 )}
 
-                <View style={styles.mainSection}>
-                    <Text style={styles.mainSectionTitle}>{data.sectionTitles?.experience || 'Professional Experience'}</Text>
-                    {experience.map((job, i) => (
-                        <View key={i} style={styles.experienceItem}>
-                            <View style={{ marginBottom: 2 }}>
-                                <Text style={styles.role}>{job.role}</Text>
+                {experience && experience.length > 0 && (
+                    <View style={styles.mainSection}>
+                        <Text style={styles.mainSectionTitle}>{data.sectionTitles?.experience || 'Professional Experience'}</Text>
+                        {experience.map((job, i) => (
+                            <View key={i} style={styles.experienceItem} wrap={false}>
+                                <View style={{ marginBottom: 2 }}>
+                                    <Text style={styles.role}>{job.role}</Text>
+                                </View>
+                                <View style={styles.companyLine}>
+                                    <Text style={styles.companyName}>{job.location ? `${job.company} | ${job.location}` : job.company}</Text>
+                                    <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                                </View>
+                                <View style={{ marginTop: 4 }}>
+                                    {(job.bullets || []).map((bullet, j) => (
+                                        <View key={j} style={styles.bullet}>
+                                            <Text style={{ width: 10, fontSize: 10, color: DESIGN.COLORS.primary }}>▪</Text>
+                                            <Text style={styles.bulletText}>{bullet}</Text>
+                                        </View>
+                                    ))}
+                                </View>
                             </View>
-                            <View style={styles.companyLine}>
-                                <Text style={styles.companyName}>{job.location ? `${job.company} | ${job.location}` : job.company}</Text>
-                                <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
-                            </View>
-                            <View style={{ marginTop: 4 }}>
-                                {(job.bullets || []).map((bullet, j) => (
-                                    <View key={j} style={styles.bullet}>
-                                        <Text style={{ width: 10, fontSize: 10, color: DESIGN.COLORS.primary }}>▪</Text>
-                                        <Text style={styles.bulletText}>{bullet}</Text>
-                                    </View>
-                                ))}
-                            </View>
-                        </View>
-                    ))}
-                </View>
+                        ))}
+                    </View>
+                )}
 
                 {projects && projects.length > 0 && (
                     <View style={styles.mainSection}>
                         <Text style={styles.mainSectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
                         {projects.map((proj, i) => (
-                            <View key={i} style={styles.experienceItem}>
+                            <View key={i} style={styles.experienceItem} wrap={false}>
                                 <View style={styles.companyLine}>
                                     <Text style={styles.role}>{proj.name}</Text>
                                     {proj.url && <Text style={styles.dates}>{proj.url}</Text>}

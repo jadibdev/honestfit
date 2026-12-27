@@ -137,7 +137,7 @@ interface ModernResumeProps {
 }
 
 export const ModernResume = ({ data }: ModernResumeProps) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -221,6 +221,37 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
                     ))}
                 </View>
             )}
+
+            {/* Additional Sections */}
+            {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                <View key={idx} style={styles.section}>
+                    <View style={styles.sectionHeader}>
+                        <Text style={styles.sectionTitle}>{safeSectionTitle(section.title, 'additional').toLowerCase()}</Text>
+                        <View style={styles.sectionLine} />
+                        {section.subtitle && <Text style={[styles.dates, { marginLeft: 8 }]}>{section.subtitle}</Text>}
+                    </View>
+                    {section.note && (
+                        <Text style={[styles.company, { marginBottom: 6 }]}>{section.note}</Text>
+                    )}
+                    {section.items.map((item, i) => (
+                        <View key={i} style={styles.jobBlock} wrap={false}>
+                            <View style={styles.jobHeader}>
+                                <Text style={styles.role}>{item.heading}</Text>
+                                {(item.meta || item.url) && (
+                                    <Text style={styles.dates}>{[item.meta, item.url].filter(Boolean).join(' · ')}</Text>
+                                )}
+                            </View>
+                            {item.text && <Text style={[styles.company, { marginBottom: 4 }]}>{item.text}</Text>}
+                            {(item.bullets || []).map((bullet, j) => (
+                                <View key={j} style={styles.bullet}>
+                                    <Text style={styles.bulletPoint}>›</Text>
+                                    <Text style={styles.bulletText}>{bullet}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    ))}
+                </View>
+            ))}
 
             {/* Education & Skills Split */}
             <View style={{ flexDirection: 'row', gap: 24 }}>

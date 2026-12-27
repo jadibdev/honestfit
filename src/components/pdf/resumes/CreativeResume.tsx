@@ -127,7 +127,7 @@ interface CreativeResumeProps {
 }
 
 export const CreativeResume = ({ data }: CreativeResumeProps) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -201,6 +201,39 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                         ))}
                     </View>
                 )}
+
+                {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                    <View key={idx} style={styles.section}>
+                        <Text style={styles.sectionTitle}>
+                            {'// ' + safeSectionTitle(section.title, 'ADDITIONAL').toUpperCase().replace(/ /g, '_')}
+                            {section.subtitle ? `  [${section.subtitle}]` : ''}
+                        </Text>
+                        {section.note && (
+                            <Text style={[styles.expCompany, { marginBottom: 8 }]}>{section.note}</Text>
+                        )}
+                        {section.items.map((item, i) => (
+                            <View key={i} style={styles.expItem} wrap={false}>
+                                <View style={styles.expHeader}>
+                                    <Text style={styles.expRole}>{item.heading}</Text>
+                                    {(item.meta || item.url) && (
+                                        <Text style={{ fontSize: 9, color: '#6b7280' }}>{[item.meta, item.url].filter(Boolean).join(' · ')}</Text>
+                                    )}
+                                </View>
+                                {item.text && <Text style={styles.expCompany}>{item.text}</Text>}
+                                {item.bullets && item.bullets.length > 0 && (
+                                    <View style={{ marginTop: 6 }}>
+                                        {item.bullets.map((bullet, j) => (
+                                            <View key={j} style={styles.bullet}>
+                                                <Text style={styles.bulletChar}>{'>'}</Text>
+                                                <Text style={styles.bulletText}>{bullet}</Text>
+                                            </View>
+                                        ))}
+                                    </View>
+                                )}
+                            </View>
+                        ))}
+                    </View>
+                ))}
 
                 {skills && skills.length > 0 && (
                     <View style={styles.section}>

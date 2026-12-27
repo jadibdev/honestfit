@@ -2,7 +2,7 @@ import { ResumeContent } from '@/lib/types';
 import { safeSectionTitle } from '@/lib/templates';
 
 export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
-    const { profile, experience, projects, education, skills } = data;
+    const { profile, experience, projects, education, skills, additionalSections } = data;
 
     return (
         <div className="font-mono bg-white text-slate-800 min-h-[800px] text-sm">
@@ -89,6 +89,39 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                         </div>
                     </section>
                 )}
+
+                {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                    <section key={idx}>
+                        <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-3 pb-1 inline-block">
+                            {'// ' + safeSectionTitle(section.title, 'ADDITIONAL').toUpperCase().replace(/ /g, '_')}
+                            {section.subtitle ? ` [${section.subtitle}]` : ''}
+                        </h2>
+                        {section.note && <p className="text-xs text-slate-600 mb-3">{section.note}</p>}
+                        <div className="space-y-5">
+                            {section.items.map((item, i) => (
+                                <div key={i} className="pl-4 border-l-2 border-slate-200">
+                                    <div className="flex justify-between items-baseline mb-1">
+                                        <h3 className="font-bold text-sm">{item.heading}</h3>
+                                        {(item.meta || item.url) && (
+                                            <span className="text-xs text-slate-500">{[item.meta, item.url].filter(Boolean).join(' · ')}</span>
+                                        )}
+                                    </div>
+                                    {item.text && <div className="text-xs text-slate-500 italic mb-2">{item.text}</div>}
+                                    {item.bullets && item.bullets.length > 0 && (
+                                        <ul className="space-y-1">
+                                            {item.bullets.map((bullet, j) => (
+                                                <li key={j} className="text-xs text-slate-600 flex items-start">
+                                                    <span className="mr-2 text-slate-900 font-bold">{'>'}</span>
+                                                    {bullet}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                ))}
 
                 {skills && skills.length > 0 && (
                     <section>

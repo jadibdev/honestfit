@@ -107,7 +107,7 @@ interface CompactResumeProps {
 }
 
 export const CompactResume = ({ data }: CompactResumeProps) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -204,6 +204,30 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
                             ))}
                         </View>
                     )}
+                    {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                        <View key={idx} style={styles.section}>
+                            <Text style={styles.sectionTitle}>
+                                {section.subtitle
+                                    ? `${safeSectionTitle(section.title, 'Additional Details')} (${section.subtitle})`
+                                    : safeSectionTitle(section.title, 'Additional Details')}
+                            </Text>
+                            {section.note && (
+                                <Text style={{ fontSize: 8, color: '#475569', marginBottom: 4 }}>{section.note}</Text>
+                            )}
+                            {section.items.map((item, i) => (
+                                <View key={i} style={{ marginBottom: 6 }} wrap={false}>
+                                    <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{item.heading}</Text>
+                                    {(item.meta || item.url) && (
+                                        <Text style={{ fontSize: 7.5, color: '#64748b' }}>{[item.meta, item.url].filter(Boolean).join(' · ')}</Text>
+                                    )}
+                                    {item.text && <Text style={{ fontSize: 8 }}>{item.text}</Text>}
+                                    {(item.bullets || []).map((bullet, j) => (
+                                        <Text key={j} style={{ fontSize: 7.5, marginTop: 1 }}>• {bullet}</Text>
+                                    ))}
+                                </View>
+                            ))}
+                        </View>
+                    ))}
                 </View>
             </View>
         </Page>

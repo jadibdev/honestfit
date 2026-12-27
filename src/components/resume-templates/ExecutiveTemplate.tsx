@@ -96,7 +96,7 @@ export const ExecutiveTemplate = ({ data }: { data: ResumeContent }) => {
                                         <span className="text-xs text-slate-500 font-sans italic">{[item.meta, item.url].filter(Boolean).join(' · ')}</span>
                                     )}
                                 </div>
-                                {item.text && <p className="text-emerald-800 font-semibold text-sm mb-1.5 font-sans">{item.text}</p>}
+                                {item.text && <p className="text-slate-700 text-sm leading-relaxed mb-1.5 font-sans">{item.text}</p>}
                                 {item.bullets && item.bullets.length > 0 && (
                                     <ul className="list-disc list-outside ml-5 space-y-1.5">
                                         {item.bullets.map((bullet, j) => (

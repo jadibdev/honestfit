@@ -1,9 +1,9 @@
 /** Product identity and public links, in one place. */
 export const SITE = {
   name: 'Honestfit',
-  tagline: 'Tailor your resume to each job, honestly.',
+  tagline: 'Tailor your resume to every job in 60 seconds',
   description:
-    'Open-source resume and cover-letter tailoring. Honestfit rewrites your real experience for each job and flags claims it added that your resume doesn’t back up.',
+    'Upload your resume and paste any job description. Honestfit tailors your real experience, drafts a matching cover letter, and shows every edit side by side — without inventing experience or paying a subscription.',
   /** The public demo. Self-hosters set NEXT_PUBLIC_SITE_URL instead. */
   demoUrl: 'https://honestfit.vercel.app',
   repoUrl: 'https://github.com/jadibdev/honestfit',

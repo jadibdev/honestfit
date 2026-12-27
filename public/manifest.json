@@ -1,7 +1,7 @@
 {
     "name": "Honestfit",
     "short_name": "Honestfit",
-    "description": "Open-source resume and cover-letter tailoring. Bring your own key.",
+    "description": "Tailor your resume and cover letter to every job in 60 seconds — without inventing experience or paying a subscription.",
     "start_url": "/dashboard",
     "display": "standalone",
     "background_color": "#00A678",

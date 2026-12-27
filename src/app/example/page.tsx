@@ -7,7 +7,7 @@ import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
     title: 'Example result',
-    description: `A sample ${SITE.name} result: tailored resume, cover letter, match analysis and honesty warnings for a fictional candidate. No login or API key needed.`,
+    description: `A sample ${SITE.name} result: tailored resume, cover letter, match analysis, side-by-side diffs, and honesty warnings for a fictional candidate. No sign-in required.`,
 };
 
 /**
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
  * and no database.
  */
 export default function ExamplePage() {
+    const isByok = getBillingMode() === 'byok';
     return (
         <div>
             <div className="bg-emerald-50 border-b border-emerald-200 px-4 py-3 text-sm text-emerald-900">
@@ -25,10 +26,12 @@ export default function ExamplePage() {
                         for this demo, not a live run, so nothing is sent to an AI provider.
                     </p>
                     <div className="flex gap-4 shrink-0">
-                        <Link href="/login" className="font-semibold underline">{getBillingMode() === 'byok' ? 'Try it with your own key' : 'Try it free'}</Link>
-                        <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-                            Source on GitHub
-                        </a>
+                        <Link href="/login" className="font-semibold underline">{isByok ? 'Try it with your own key' : 'Tailor my resume free'}</Link>
+                        {isByok && (
+                            <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                                Source on GitHub
+                            </a>
+                        )}
                     </div>
                 </div>
                 <details className="max-w-[1600px] mx-auto mt-2">

@@ -61,12 +61,28 @@ export interface ResumeProject {
     url?: string;
 }
 
+export interface ResumeSectionItem {
+    heading: string;
+    meta?: string;
+    text?: string;
+    bullets?: string[];
+    url?: string;
+}
+
+export interface ResumeAdditionalSection {
+    title: string;
+    subtitle?: string;
+    note?: string;
+    items: ResumeSectionItem[];
+}
+
 // STRICT Resume Data Structure
 export interface ResumeData {
     profile: ResumeProfile;
     experience: ResumeExperience[];
     education?: ResumeEducation[];
     projects?: ResumeProject[];
+    additionalSections?: ResumeAdditionalSection[];
     skills?: string[]; // Flat list preferred for ATS
     coreCompetencies?: string[]; // Optional secondary cluster
     certifications?: string[];

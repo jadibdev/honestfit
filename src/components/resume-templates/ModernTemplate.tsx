@@ -4,7 +4,7 @@ import { safeSectionTitle } from '@/lib/templates';
 import { Mail, MapPin, Phone, Linkedin, Globe } from 'lucide-react';
 
 export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <div className="p-10 bg-white text-slate-800 font-sans min-h-[800px]">
@@ -92,6 +92,39 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                         </div>
                     </section>
                 )}
+
+                {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                    <section key={idx}>
+                        <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-4 flex items-center">
+                            {safeSectionTitle(section.title, 'Additional Details')} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                            {section.subtitle && <span className="ml-4 text-xs font-medium text-slate-400 normal-case tracking-normal">{section.subtitle}</span>}
+                        </h2>
+                        {section.note && <p className="text-sm text-slate-600 mb-4">{section.note}</p>}
+                        <div className="space-y-5">
+                            {section.items.map((item, i) => (
+                                <div key={i} className="relative pl-6 border-l md:border-l-0 md:pl-0">
+                                    <div className="flex flex-col md:flex-row justify-between md:items-baseline mb-1">
+                                        <h3 className="font-bold text-base text-slate-900">{item.heading}</h3>
+                                        {(item.meta || item.url) && (
+                                            <span className="text-xs font-medium text-blue-600">{[item.meta, item.url].filter(Boolean).join(' · ')}</span>
+                                        )}
+                                    </div>
+                                    {item.text && <div className="text-slate-500 font-medium text-sm mb-2">{item.text}</div>}
+                                    {item.bullets && item.bullets.length > 0 && (
+                                        <ul className="space-y-1.5">
+                                            {item.bullets.map((bullet, j) => (
+                                                <li key={j} className="text-sm text-slate-600 leading-relaxed flex items-start">
+                                                    <span className="text-blue-400 mr-2">›</span>
+                                                    {bullet}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                ))}
 
                 <div className={`grid grid-cols-1 gap-10 ${education && education.length > 0 ? 'md:grid-cols-2' : ''}`}>
                     {education && education.length > 0 && (

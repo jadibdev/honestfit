@@ -2,7 +2,7 @@ import { ResumeContent } from '@/lib/types';
 import { safeSectionTitle } from '@/lib/templates';
 
 export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <div className="p-8 bg-white text-slate-900 font-sans min-h-[800px] text-sm leading-snug">
@@ -113,6 +113,34 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
                             </div>
                         </section>
                     )}
+                    {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                        <section key={idx}>
+                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">
+                                {section.subtitle
+                                    ? `${safeSectionTitle(section.title, 'Additional Details')} (${section.subtitle})`
+                                    : safeSectionTitle(section.title, 'Additional Details')}
+                            </h2>
+                            {section.note && <p className="text-[11px] text-slate-600 mb-2">{section.note}</p>}
+                            <div className="space-y-3">
+                                {section.items.map((item, i) => (
+                                    <div key={i}>
+                                        <div className="font-bold text-xs">{item.heading}</div>
+                                        {(item.meta || item.url) && (
+                                            <div className="text-[10px] text-slate-400">{[item.meta, item.url].filter(Boolean).join(' · ')}</div>
+                                        )}
+                                        {item.text && <div className="text-xs text-slate-600 leading-tight">{item.text}</div>}
+                                        {item.bullets && item.bullets.length > 0 && (
+                                            <ul className="list-disc list-outside ml-3 space-y-0.5 mt-1">
+                                                {item.bullets.map((bullet, j) => (
+                                                    <li key={j} className="text-[10px] text-slate-600 pl-0.5">{bullet}</li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    ))}
                 </div>
             </div>
         </div>

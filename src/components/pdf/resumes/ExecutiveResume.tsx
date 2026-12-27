@@ -129,7 +129,7 @@ interface ExecutiveResumeProps {
 }
 
 export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -231,6 +231,39 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
                         ))}
                     </View>
                 )}
+                {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                    <View key={idx} style={styles.mainSection}>
+                        <Text style={styles.mainSectionTitle}>
+                            {section.subtitle
+                                ? `${safeSectionTitle(section.title, 'Additional Details')} (${section.subtitle})`
+                                : safeSectionTitle(section.title, 'Additional Details')}
+                        </Text>
+                        {section.note && (
+                            <Text style={[styles.companyName, { marginBottom: 6 }]}>{section.note}</Text>
+                        )}
+                        {section.items.map((item, i) => (
+                            <View key={i} style={styles.experienceItem} wrap={false}>
+                                <View style={styles.companyLine}>
+                                    <Text style={styles.role}>{item.heading}</Text>
+                                    {(item.meta || item.url) && (
+                                        <Text style={styles.dates}>{[item.meta, item.url].filter(Boolean).join(' · ')}</Text>
+                                    )}
+                                </View>
+                                {item.text && <Text style={styles.companyName}>{item.text}</Text>}
+                                {item.bullets && item.bullets.length > 0 && (
+                                    <View style={{ marginTop: 4 }}>
+                                        {item.bullets.map((bullet, j) => (
+                                            <View key={j} style={styles.bullet}>
+                                                <Text style={{ width: 10, fontSize: 10, color: DESIGN.COLORS.primary }}>▪</Text>
+                                                <Text style={styles.bulletText}>{bullet}</Text>
+                                            </View>
+                                        ))}
+                                    </View>
+                                )}
+                            </View>
+                        ))}
+                    </View>
+                ))}
             </View>
         </Page>
     );

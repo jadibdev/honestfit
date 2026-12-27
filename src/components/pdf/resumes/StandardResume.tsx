@@ -116,7 +116,7 @@ interface StandardResumeProps {
 }
 
 export const StandardResume = ({ data }: StandardResumeProps) => {
-    const { profile, experience, education, skills, projects } = data;
+    const { profile, experience, education, skills, projects, additionalSections } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -193,6 +193,40 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                     ))}
                 </View>
             )}
+
+            {/* Additional Sections */}
+            {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
+                <View key={idx} style={styles.section}>
+                    <View style={styles.itemHeader}>
+                        <Text style={styles.sectionTitle}>{safeSectionTitle(section.title, 'Additional Details')}</Text>
+                        {section.subtitle && <Text style={styles.itemMeta}>{section.subtitle}</Text>}
+                    </View>
+                    {section.note && (
+                        <Text style={[styles.itemSubtitle, { marginBottom: 6 }]}>{section.note}</Text>
+                    )}
+                    {section.items.map((item, i) => (
+                        <View key={i} style={styles.item} wrap={false}>
+                            <View style={styles.itemHeader}>
+                                <Text style={styles.itemTitle}>{item.heading}</Text>
+                                {(item.meta || item.url) && (
+                                    <Text style={styles.itemMeta}>{[item.meta, item.url].filter(Boolean).join(' · ')}</Text>
+                                )}
+                            </View>
+                            {item.text && <Text style={styles.itemSubtitle}>{item.text}</Text>}
+                            {item.bullets && item.bullets.length > 0 && (
+                                <View style={styles.bulletList}>
+                                    {item.bullets.map((bullet, j) => (
+                                        <View key={j} style={styles.bullet}>
+                                            <Text style={styles.bulletDot}>•</Text>
+                                            <Text style={styles.bulletText}>{bullet}</Text>
+                                        </View>
+                                    ))}
+                                </View>
+                            )}
+                        </View>
+                    ))}
+                </View>
+            ))}
 
             {/* Education & Skills Grid Strategy */}
             <View style={{ flexDirection: 'row', gap: DESIGN.SPACING.XL }}>

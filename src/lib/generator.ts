@@ -80,6 +80,11 @@ PROCESS:
    - If the user uses a single short custom header for a section (e.g., 'SHIPPED PRODUCTS' instead of 'Experience'), preserve that string in the matching 'sectionTitles' field.
    - Never concatenate multiple section headers into one string (do not join headers with ';' or combine date ranges from separate sections). If a section combines multiple original headers, use a clean standard label like 'Projects' or 'Experience'.
    - If you split a single user section (like 'SHIPPED PRODUCTS') into both 'experience' and 'projects', you may set both 'sectionTitles.experience' and 'sectionTitles.projects' to that single short header.
+10. EXTRA SECTIONS & CONTEXT ('additionalSections'):
+   - If the input has 3 or more distinct non-education sections (for example: Open Source, How I Work, Earlier Projects, Publications, Talks, Volunteer, or Awards), do NOT flatten them into 'experience' or 'projects' and do NOT drop their timeframes, framing notes, or links.
+   - Keep the primary section in 'experience', the secondary section in 'projects', and place every remaining distinct section in 'additionalSections' with its concise 'title' (under 35 chars), optional 'subtitle' (such as a timeframe like "Late 2025 – Mid 2026"), optional 'note' (framing text or ledger URL), and 'items' ({ heading, meta?, text?, bullets?, url? }).
+   - Tailor INSIDE each section by reordering items/bullets by job relevance and tightening wording honestly — never drop a timeframe, note, or distinct section boundary.
+   - Omit 'additionalSections' (or return []) for standard resumes that already fit cleanly into 'experience', 'projects', 'education', and 'skills'.
 
 OUTPUT FORMAT:
 Return a single JSON object with this exact structure:
@@ -122,6 +127,22 @@ Return a single JSON object with this exact structure:
         "description": "A high scale web app...",
         "bullets": ["Built with React...", "Scaled to 10k users"],
         "url": "github.com/john/alpha"
+      }
+    ],
+    "additionalSections": [
+      {
+        "title": "Earlier Projects",
+        "subtitle": "Late 2025 – Mid 2026",
+        "note": "Optional framing note or link preserved from the source resume.",
+        "items": [
+          {
+            "heading": "Example Project",
+            "meta": "2025",
+            "text": "Short summary of what it did.",
+            "bullets": ["Optional detail"],
+            "url": "example.com"
+          }
+        ]
       }
     ],
     "skills": ["React", "TypeScript", "Node.js"],

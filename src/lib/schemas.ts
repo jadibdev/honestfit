@@ -39,11 +39,27 @@ export const ResumeProjectSchema = z.object({
     url: z.string().optional(),
 });
 
+export const ResumeSectionItemSchema = z.object({
+    heading: z.string(),
+    meta: z.string().optional(),
+    text: z.string().optional(),
+    bullets: z.array(z.string()).optional(),
+    url: z.string().optional(),
+});
+
+export const ResumeAdditionalSectionSchema = z.object({
+    title: z.string(),
+    subtitle: z.string().optional(),
+    note: z.string().optional(),
+    items: z.array(ResumeSectionItemSchema),
+});
+
 export const ResumeDataSchema = z.object({
     profile: ResumeProfileSchema,
     experience: z.array(ResumeExperienceSchema),
     education: z.array(ResumeEducationSchema).optional(),
     projects: z.array(ResumeProjectSchema).optional(),
+    additionalSections: z.array(ResumeAdditionalSectionSchema).optional(),
     skills: z.array(z.string()).optional(),
     coreCompetencies: z.array(z.string()).optional(),
     certifications: z.array(z.string()).optional(),

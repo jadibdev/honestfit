@@ -91,12 +91,20 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
 
                     {projects && projects.length > 0 && (
                         <section>
-                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">Projects</h2>
+                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">{data.sectionTitles?.projects || 'Projects'}</h2>
                             <div className="space-y-3">
                                 {projects.map((proj, i) => (
                                     <div key={i}>
                                         <div className="font-bold text-xs">{proj.name}</div>
-                                        <div className="text-xs text-slate-600 leading-tight">{proj.description}</div>
+                                        {proj.url && <div className="text-[10px] text-slate-400">{proj.url}</div>}
+                                        {proj.description && <div className="text-xs text-slate-600 leading-tight">{proj.description}</div>}
+                                        {proj.bullets && proj.bullets.length > 0 && (
+                                            <ul className="list-disc list-outside ml-3 space-y-0.5 mt-1">
+                                                {proj.bullets.map((bullet, j) => (
+                                                    <li key={j} className="text-[10px] text-slate-600 pl-0.5">{bullet}</li>
+                                                ))}
+                                            </ul>
+                                        )}
                                     </div>
                                 ))}
                             </div>

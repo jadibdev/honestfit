@@ -2,7 +2,7 @@ import { ResumeContent } from '@/lib/types';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
 export const ExecutiveTemplate = ({ data }: { data: ResumeContent }) => {
-    const { profile, experience, education, skills } = data;
+    const { profile, experience, education, skills, projects } = data;
 
     return (
         <div className="p-10 bg-white text-slate-800 font-serif min-h-[800px]">
@@ -27,7 +27,7 @@ export const ExecutiveTemplate = ({ data }: { data: ResumeContent }) => {
             {/* Experience */}
             <section className="mb-8">
                 <div className="flex items-center mb-4">
-                    <h2 className="text-lg font-bold text-emerald-900 uppercase tracking-widest border-b border-emerald-100 flex-1 pb-1">Professional Experience</h2>
+                    <h2 className="text-lg font-bold text-emerald-900 uppercase tracking-widest border-b border-emerald-100 flex-1 pb-1">{data.sectionTitles?.experience || 'Professional Experience'}</h2>
                 </div>
                 <div className="space-y-8">
                     {experience.map((job: any, i) => (
@@ -36,7 +36,9 @@ export const ExecutiveTemplate = ({ data }: { data: ResumeContent }) => {
                                 <h3 className="font-bold text-xl text-slate-900">{job.role || job.position || 'Role Title Missing'}</h3>
                                 <span className="text-sm text-slate-500 font-sans italic">{job.startDate} – {job.endDate}</span>
                             </div>
-                            <div className="text-emerald-800 font-semibold mb-3 font-sans">{job.company}, {job.location}</div>
+                            <div className="text-emerald-800 font-semibold mb-3 font-sans">
+                                {job.location ? `${job.company}, ${job.location}` : job.company}
+                            </div>
                             <ul className="list-disc list-outside ml-5 space-y-2">
                                 {(job.bullets || job.highlights || []).map((bullet: string, j: number) => (
                                     <li key={j} className="text-sm text-slate-700 font-sans pl-1">{bullet}</li>
@@ -47,22 +49,51 @@ export const ExecutiveTemplate = ({ data }: { data: ResumeContent }) => {
                 </div>
             </section>
 
-            {/* Skills & Education Row */}
-            <div className="grid grid-cols-2 gap-12">
-                <section>
+            {/* Projects */}
+            {projects && projects.length > 0 && (
+                <section className="mb-8">
                     <div className="flex items-center mb-4">
-                        <h2 className="text-lg font-bold text-emerald-900 uppercase tracking-widest border-b border-emerald-100 flex-1 pb-1">Education</h2>
+                        <h2 className="text-lg font-bold text-emerald-900 uppercase tracking-widest border-b border-emerald-100 flex-1 pb-1">{data.sectionTitles?.projects || 'Projects'}</h2>
                     </div>
-                    <div className="space-y-4">
-                        {education?.map((edu, i) => (
+                    <div className="space-y-6">
+                        {projects.map((proj, i) => (
                             <div key={i}>
-                                <h3 className="font-bold text-slate-900">{edu.institution}</h3>
-                                <p className="text-sm text-emerald-800 italic">{edu.degree}</p>
-                                <p className="text-xs text-slate-500 mt-1 font-sans">{edu.startDate} – {edu.endDate}</p>
+                                <div className="flex justify-between items-end mb-1">
+                                    <h3 className="font-bold text-lg text-slate-900">{proj.name}</h3>
+                                    {proj.url && <span className="text-xs text-slate-500 font-sans italic">{proj.url}</span>}
+                                </div>
+                                {proj.description && <p className="text-emerald-800 font-semibold text-sm mb-2 font-sans">{proj.description}</p>}
+                                {proj.bullets && proj.bullets.length > 0 && (
+                                    <ul className="list-disc list-outside ml-5 space-y-1.5">
+                                        {proj.bullets.map((bullet, j) => (
+                                            <li key={j} className="text-sm text-slate-700 font-sans pl-1">{bullet}</li>
+                                        ))}
+                                    </ul>
+                                )}
                             </div>
                         ))}
                     </div>
                 </section>
+            )}
+
+            {/* Skills & Education Row */}
+            <div className={`grid gap-12 ${education && education.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {education && education.length > 0 && (
+                    <section>
+                        <div className="flex items-center mb-4">
+                            <h2 className="text-lg font-bold text-emerald-900 uppercase tracking-widest border-b border-emerald-100 flex-1 pb-1">{data.sectionTitles?.education || 'Education'}</h2>
+                        </div>
+                        <div className="space-y-4">
+                            {education.map((edu, i) => (
+                                <div key={i}>
+                                    <h3 className="font-bold text-slate-900">{edu.institution}</h3>
+                                    <p className="text-sm text-emerald-800 italic">{edu.degree}</p>
+                                    <p className="text-xs text-slate-500 mt-1 font-sans">{edu.startDate} – {edu.endDate}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 <section>
                     <div className="flex items-center mb-4">

@@ -142,7 +142,7 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
             )}
 
             <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Experience</Text>
+                <Text style={styles.sectionTitle}>{data.sectionTitles?.experience || 'Experience'}</Text>
                 {experience.map((job, i) => (
                     <View key={i} style={styles.item}>
                         <View style={styles.itemHeader}>
@@ -166,13 +166,37 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                 ))}
             </View>
 
+            {projects && projects.length > 0 && (
+                <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
+                    {projects.map((proj, i) => (
+                        <View key={i} style={styles.item}>
+                            <View style={styles.itemHeader}>
+                                <Text style={styles.itemTitle}>{proj.name}</Text>
+                                {proj.url && <Text style={styles.itemMeta}>{proj.url}</Text>}
+                            </View>
+                            {proj.description && <Text style={styles.itemSubtitle}>{proj.description}</Text>}
+                            {proj.bullets && proj.bullets.length > 0 && (
+                                <View style={styles.bulletList}>
+                                    {proj.bullets.map((bullet, j) => (
+                                        <View key={j} style={styles.bullet}>
+                                            <Text style={styles.bulletDot}>•</Text>
+                                            <Text style={styles.bulletText}>{bullet}</Text>
+                                        </View>
+                                    ))}
+                                </View>
+                            )}
+                        </View>
+                    ))}
+                </View>
+            )}
+
             {/* Education & Skills Grid Strategy */}
             <View style={{ flexDirection: 'row', gap: DESIGN.SPACING.XL }}>
-                {/* Left Col: Education */}
-                <View style={{ flex: 1 }}>
-                    {education && education.length > 0 && (
+                {education && education.length > 0 && (
+                    <View style={{ flex: 1 }}>
                         <View style={styles.section}>
-                            <Text style={styles.sectionTitle}>Education</Text>
+                            <Text style={styles.sectionTitle}>{data.sectionTitles?.education || 'Education'}</Text>
                             {education.map((edu, i) => (
                                 <View key={i} style={{ marginBottom: DESIGN.SPACING.M }}>
                                     <Text style={[styles.itemTitle, { fontSize: DESIGN.TYPOGRAPHY.SIZES.body }]}>{edu.institution}</Text>
@@ -184,12 +208,11 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                                 </View>
                             ))}
                         </View>
-                    )}
-                </View>
+                    </View>
+                )}
 
-                {/* Right Col: Skills */}
-                <View style={{ flex: 1 }}>
-                    {skills && skills.length > 0 && (
+                {skills && skills.length > 0 && (
+                    <View style={{ flex: 1 }}>
                         <View style={styles.section}>
                             <Text style={styles.sectionTitle}>Skills</Text>
                             <View style={styles.skillsRow}>
@@ -198,8 +221,8 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                                 ))}
                             </View>
                         </View>
-                    )}
-                </View>
+                    </View>
+                )}
             </View>
         </Page>
     );

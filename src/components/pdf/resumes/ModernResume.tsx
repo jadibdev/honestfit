@@ -136,7 +136,7 @@ interface ModernResumeProps {
 }
 
 export const ModernResume = ({ data }: ModernResumeProps) => {
-    const { profile, experience, education, skills } = data;
+    const { profile, experience, education, skills, projects } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -173,7 +173,7 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
             {/* Experience */}
             <View style={styles.section}>
                 <View style={styles.sectionHeader}>
-                    <Text style={styles.sectionTitle}>experience</Text>
+                    <Text style={styles.sectionTitle}>{(data.sectionTitles?.experience || 'experience').toLowerCase()}</Text>
                     <View style={styles.sectionLine} />
                 </View>
                 {experience.map((job, i) => (
@@ -182,7 +182,9 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
                             <Text style={styles.role}>{job.role}</Text>
                             <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
                         </View>
-                        <Text style={[styles.company, { marginBottom: 4 }]}>{job.company}  |  {job.location}</Text>
+                        <Text style={[styles.company, { marginBottom: 4 }]}>
+                            {job.location ? `${job.company}  |  ${job.location}` : job.company}
+                        </Text>
                         {(job.bullets || []).map((bullet, j) => (
                             <View key={j} style={styles.bullet}>
                                 <Text style={styles.bulletPoint}>›</Text>
@@ -193,33 +195,61 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
                 ))}
             </View>
 
-            {/* Education & Skills Split */}
-            <View style={{ flexDirection: 'row', gap: 24 }}>
-                <View style={{ flex: 1 }}>
+            {projects && projects.length > 0 && (
+                <View style={styles.section}>
                     <View style={styles.sectionHeader}>
-                        <Text style={styles.sectionTitle}>education</Text>
+                        <Text style={styles.sectionTitle}>{(data.sectionTitles?.projects || 'projects').toLowerCase()}</Text>
                         <View style={styles.sectionLine} />
                     </View>
-                    {education?.map((edu, i) => (
-                        <View key={i} style={{ marginBottom: 12 }}>
-                            <Text style={{ fontSize: 10, fontFamily: 'Helvetica-Bold' }}>{edu.institution}</Text>
-                            <Text style={{ fontSize: 9, color: '#2563eb' }}>{edu.degree}</Text>
-                            <Text style={{ fontSize: 9, color: '#64748b', fontStyle: 'italic' }}>{edu.endDate}</Text>
+                    {projects.map((proj, i) => (
+                        <View key={i} style={styles.jobBlock}>
+                            <View style={styles.jobHeader}>
+                                <Text style={styles.role}>{proj.name}</Text>
+                                {proj.url && <Text style={styles.dates}>{proj.url}</Text>}
+                            </View>
+                            {proj.description && <Text style={[styles.company, { marginBottom: 4 }]}>{proj.description}</Text>}
+                            {(proj.bullets || []).map((bullet, j) => (
+                                <View key={j} style={styles.bullet}>
+                                    <Text style={styles.bulletPoint}>›</Text>
+                                    <Text style={styles.bulletText}>{bullet}</Text>
+                                </View>
+                            ))}
                         </View>
                     ))}
                 </View>
+            )}
 
-                <View style={{ flex: 1 }}>
-                    <View style={styles.sectionHeader}>
-                        <Text style={styles.sectionTitle}>expertise</Text>
-                        <View style={styles.sectionLine} />
-                    </View>
-                    <View style={styles.skillsGrid}>
-                        {skills?.map((skill, i) => (
-                            <Text key={i} style={styles.skillTag}>{skill}</Text>
+            {/* Education & Skills Split */}
+            <View style={{ flexDirection: 'row', gap: 24 }}>
+                {education && education.length > 0 && (
+                    <View style={{ flex: 1 }}>
+                        <View style={styles.sectionHeader}>
+                            <Text style={styles.sectionTitle}>{(data.sectionTitles?.education || 'education').toLowerCase()}</Text>
+                            <View style={styles.sectionLine} />
+                        </View>
+                        {education.map((edu, i) => (
+                            <View key={i} style={{ marginBottom: 12 }}>
+                                <Text style={{ fontSize: 10, fontFamily: 'Helvetica-Bold' }}>{edu.institution}</Text>
+                                <Text style={{ fontSize: 9, color: '#2563eb' }}>{edu.degree}</Text>
+                                <Text style={{ fontSize: 9, color: '#64748b', fontStyle: 'italic' }}>{edu.endDate}</Text>
+                            </View>
                         ))}
                     </View>
-                </View>
+                )}
+
+                {skills && skills.length > 0 && (
+                    <View style={{ flex: 1 }}>
+                        <View style={styles.sectionHeader}>
+                            <Text style={styles.sectionTitle}>expertise</Text>
+                            <View style={styles.sectionLine} />
+                        </View>
+                        <View style={styles.skillsGrid}>
+                            {skills.map((skill, i) => (
+                                <Text key={i} style={styles.skillTag}>{skill}</Text>
+                            ))}
+                        </View>
+                    </View>
+                )}
             </View>
         </Page>
     );

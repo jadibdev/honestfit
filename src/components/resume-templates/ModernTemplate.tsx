@@ -3,7 +3,7 @@ import { ResumeContent } from '@/lib/types';
 import { Mail, MapPin, Phone, Linkedin, Globe } from 'lucide-react';
 
 export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
-    const { profile, experience, education, skills } = data;
+    const { profile, experience, education, skills, projects } = data;
 
     return (
         <div className="p-10 bg-white text-slate-800 font-sans min-h-[800px]">
@@ -36,7 +36,7 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
 
                 <section>
                     <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-6 flex items-center">
-                        Experience <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                        {data.sectionTitles?.experience || 'Experience'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
                     </h2>
                     <div className="space-y-8">
                         {experience.map((job: any, i) => (
@@ -45,7 +45,9 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                                     <h3 className="font-bold text-lg text-slate-900">{job.role || job.position || 'Role Title Missing'}</h3>
                                     <span className="text-sm font-bold text-blue-600">{job.startDate} — {job.endDate}</span>
                                 </div>
-                                <div className="text-slate-500 font-medium mb-3">{job.company} • {job.location}</div>
+                                <div className="text-slate-500 font-medium mb-3">
+                                    {job.location ? `${job.company} • ${job.location}` : job.company}
+                                </div>
                                 <ul className="space-y-2">
                                     {(job.bullets || job.highlights || []).map((bullet: string, j: number) => (
                                         <li key={j} className="text-sm text-slate-600 leading-relaxed flex items-start">
@@ -59,21 +61,52 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                     </div>
                 </section>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                {projects && projects.length > 0 && (
                     <section>
-                        <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-4 flex items-center">
-                            Education <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                        <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-6 flex items-center">
+                            {data.sectionTitles?.projects || 'Projects'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
                         </h2>
-                        <div className="space-y-4">
-                            {education?.map((edu, i) => (
-                                <div key={i}>
-                                    <div className="font-bold text-slate-900">{edu.institution}</div>
-                                    <div className="text-blue-600 text-sm">{edu.degree}</div>
-                                    <div className="text-slate-400 text-xs mt-1">{edu.startDate} – {edu.endDate}</div>
+                        <div className="space-y-6">
+                            {projects.map((proj, i) => (
+                                <div key={i} className="relative pl-6 border-l md:border-l-0 md:pl-0">
+                                    <div className="flex flex-col md:flex-row justify-between md:items-baseline mb-1">
+                                        <h3 className="font-bold text-lg text-slate-900">{proj.name}</h3>
+                                        {proj.url && <span className="text-xs font-medium text-blue-600">{proj.url}</span>}
+                                    </div>
+                                    {proj.description && <div className="text-slate-500 font-medium text-sm mb-2">{proj.description}</div>}
+                                    {proj.bullets && proj.bullets.length > 0 && (
+                                        <ul className="space-y-2">
+                                            {proj.bullets.map((bullet, j) => (
+                                                <li key={j} className="text-sm text-slate-600 leading-relaxed flex items-start">
+                                                    <span className="text-blue-400 mr-2">›</span>
+                                                    {bullet}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
                                 </div>
                             ))}
                         </div>
                     </section>
+                )}
+
+                <div className={`grid grid-cols-1 gap-10 ${education && education.length > 0 ? 'md:grid-cols-2' : ''}`}>
+                    {education && education.length > 0 && (
+                        <section>
+                            <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-4 flex items-center">
+                                {data.sectionTitles?.education || 'Education'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                            </h2>
+                            <div className="space-y-4">
+                                {education.map((edu, i) => (
+                                    <div key={i}>
+                                        <div className="font-bold text-slate-900">{edu.institution}</div>
+                                        <div className="text-blue-600 text-sm">{edu.degree}</div>
+                                        <div className="text-slate-400 text-xs mt-1">{edu.startDate} – {edu.endDate}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    )}
 
                     <section>
                         <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-4 flex items-center">

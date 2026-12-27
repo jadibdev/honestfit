@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 import { Mail, MapPin, Phone, Linkedin, Globe } from 'lucide-react';
 
 export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
@@ -26,7 +27,7 @@ export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
             {/* Experience */}
             {experience && experience.length > 0 && (
                 <section className="mb-6">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.experience || 'Experience'}</h2>
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{safeSectionTitle(data.sectionTitles?.experience, 'Experience')}</h2>
                     <div className="space-y-6">
                         {experience.map((job: any, i) => (
                             <div key={i}>
@@ -52,7 +53,7 @@ export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
             {/* Projects */}
             {projects && projects.length > 0 && (
                 <section className="mb-6">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.projects || 'Projects'}</h2>
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{safeSectionTitle(data.sectionTitles?.projects, 'Projects')}</h2>
                     <div className="space-y-4">
                         {projects.map((proj, i) => (
                             <div key={i}>
@@ -78,7 +79,7 @@ export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
             <section className={`grid gap-8 ${education && education.length > 0 ? 'grid-cols-3' : 'grid-cols-1'}`}>
                 {education && education.length > 0 && (
                     <div className="col-span-2">
-                        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.education || 'Education'}</h2>
+                        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{safeSectionTitle(data.sectionTitles?.education, 'Education')}</h2>
                         <div className="space-y-4">
                             {education.map((edu, i) => (
                                 <div key={i}>

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Executive uses a Sidebar layout (30% Left, 70% Right)
@@ -160,7 +161,7 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
 
                 {education && education.length > 0 && (
                     <View style={styles.sidebarSection}>
-                        <Text style={styles.sidebarTitle}>{data.sectionTitles?.education || 'Education'}</Text>
+                        <Text style={styles.sidebarTitle}>{safeSectionTitle(data.sectionTitles?.education, 'Education')}</Text>
                         {education.map((edu, i) => (
                             <View key={i} style={{ marginBottom: 12 }}>
                                 <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{edu.degree}</Text>
@@ -183,7 +184,7 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
 
                 {experience && experience.length > 0 && (
                     <View style={styles.mainSection}>
-                        <Text style={styles.mainSectionTitle}>{data.sectionTitles?.experience || 'Professional Experience'}</Text>
+                        <Text style={styles.mainSectionTitle}>{safeSectionTitle(data.sectionTitles?.experience, 'Professional Experience')}</Text>
                         {experience.map((job, i) => (
                             <View key={i} style={styles.experienceItem} wrap={false}>
                                 <View style={{ marginBottom: 2 }}>
@@ -208,7 +209,7 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
 
                 {projects && projects.length > 0 && (
                     <View style={styles.mainSection}>
-                        <Text style={styles.mainSectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
+                        <Text style={styles.mainSectionTitle}>{safeSectionTitle(data.sectionTitles?.projects, 'Projects')}</Text>
                         {projects.map((proj, i) => (
                             <View key={i} style={styles.experienceItem} wrap={false}>
                                 <View style={styles.companyLine}>

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Modern: Bold Header, Blue Accents, Clean layout
@@ -174,7 +175,7 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
             {experience && experience.length > 0 && (
                 <View style={styles.section}>
                     <View style={styles.sectionHeader}>
-                        <Text style={styles.sectionTitle}>{(data.sectionTitles?.experience || 'experience').toLowerCase()}</Text>
+                        <Text style={styles.sectionTitle}>{safeSectionTitle(data.sectionTitles?.experience, 'experience').toLowerCase()}</Text>
                         <View style={styles.sectionLine} />
                     </View>
                     {experience.map((job, i) => (
@@ -200,7 +201,7 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
             {projects && projects.length > 0 && (
                 <View style={styles.section}>
                     <View style={styles.sectionHeader}>
-                        <Text style={styles.sectionTitle}>{(data.sectionTitles?.projects || 'projects').toLowerCase()}</Text>
+                        <Text style={styles.sectionTitle}>{safeSectionTitle(data.sectionTitles?.projects, 'projects').toLowerCase()}</Text>
                         <View style={styles.sectionLine} />
                     </View>
                     {projects.map((proj, i) => (
@@ -226,7 +227,7 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
                 {education && education.length > 0 && (
                     <View style={{ flex: 1 }}>
                         <View style={styles.sectionHeader}>
-                            <Text style={styles.sectionTitle}>{(data.sectionTitles?.education || 'education').toLowerCase()}</Text>
+                            <Text style={styles.sectionTitle}>{safeSectionTitle(data.sectionTitles?.education, 'education').toLowerCase()}</Text>
                             <View style={styles.sectionLine} />
                         </View>
                         {education.map((edu, i) => (

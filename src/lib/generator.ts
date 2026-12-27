@@ -76,8 +76,9 @@ PROCESS:
    - If you added "Managed 50 people" but the user only said "Team Lead", flag it.
    - Add these strings to the "honesty_warnings" array.
 9. PRESERVE UNCONVENTIONAL HEADERS:
-   - If the user uses a custom, unconventional header for a section (e.g., 'SHIPPED PRODUCTS' instead of 'Experience'), you MUST preserve that exact string and return it in 'sectionTitles.experience'.
-   - CRITICAL: If you split a single user section (like 'SHIPPED PRODUCTS') into both 'experience' and 'projects', you MUST set both 'sectionTitles.experience' and 'sectionTitles.projects' to the user's custom header so it doesn't get lost.
+   - If the user uses a single short custom header for a section (e.g., 'SHIPPED PRODUCTS' instead of 'Experience'), you may preserve that string in 'sectionTitles.experience' (keep each title concise, under 35 characters).
+   - Never concatenate multiple section headers into one string (do not join headers with ';' or combine date ranges from separate sections). If a section combines multiple original headers, use a clean standard label like 'Projects' or 'Experience'.
+   - If you split a single user section (like 'SHIPPED PRODUCTS') into both 'experience' and 'projects', you may set both 'sectionTitles.experience' and 'sectionTitles.projects' to that single short header.
 
 OUTPUT FORMAT:
 Return a single JSON object with this exact structure:

@@ -1,5 +1,6 @@
 
 import { ResumeContent } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 import { Mail, MapPin, Phone, Linkedin, Globe } from 'lucide-react';
 
 export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
@@ -37,7 +38,7 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                 {experience && experience.length > 0 && (
                     <section>
                         <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-6 flex items-center">
-                            {data.sectionTitles?.experience || 'Experience'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                            {safeSectionTitle(data.sectionTitles?.experience, 'Experience')} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
                         </h2>
                         <div className="space-y-8">
                             {experience.map((job: any, i) => (
@@ -66,7 +67,7 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                 {projects && projects.length > 0 && (
                     <section>
                         <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-6 flex items-center">
-                            {data.sectionTitles?.projects || 'Projects'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                            {safeSectionTitle(data.sectionTitles?.projects, 'Projects')} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
                         </h2>
                         <div className="space-y-6">
                             {projects.map((proj, i) => (
@@ -96,7 +97,7 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                     {education && education.length > 0 && (
                         <section>
                             <h2 className="text-blue-600 font-bold text-sm uppercase tracking-wider mb-4 flex items-center">
-                                {data.sectionTitles?.education || 'Education'} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
+                                {safeSectionTitle(data.sectionTitles?.education, 'Education')} <span className="flex-1 ml-4 h-px bg-slate-100"></span>
                             </h2>
                             <div className="space-y-4">
                                 {education.map((edu, i) => (

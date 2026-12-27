@@ -2,7 +2,7 @@ import { ResumeContent } from '@/lib/types';
 import { Mail, MapPin, Phone, Linkedin, Globe } from 'lucide-react';
 
 export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
-    const { profile, experience, education, skills } = data;
+    const { profile, experience, education, skills, projects } = data;
 
     return (
         <div className="p-8 bg-white text-slate-900 font-sans min-h-[800px]">
@@ -25,7 +25,7 @@ export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
 
             {/* Experience */}
             <section className="mb-6">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Experience</h2>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.experience || 'Experience'}</h2>
                 <div className="space-y-6">
                     {experience.map((job: any, i) => (
                         <div key={i}>
@@ -47,23 +47,50 @@ export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
                 </div>
             </section>
 
-            {/* Education & Skills Grid */}
-            <section className="grid grid-cols-3 gap-8">
-                <div className="col-span-2">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Education</h2>
+            {/* Projects */}
+            {projects && projects.length > 0 && (
+                <section className="mb-6">
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.projects || 'Projects'}</h2>
                     <div className="space-y-4">
-                        {education?.map((edu, i) => (
+                        {projects.map((proj, i) => (
                             <div key={i}>
-                                <h3 className="font-bold">{edu.institution}</h3>
-                                <p className="text-sm text-slate-700">{edu.degree}</p>
-                                <div className="flex justify-between text-xs text-slate-400 mt-1">
-                                    <span>{edu.location}</span>
-                                    <span>{edu.startDate} – {edu.endDate}</span>
+                                <div className="flex justify-between items-baseline mb-1">
+                                    <h3 className="font-bold text-base">{proj.name}</h3>
+                                    {proj.url && <span className="text-xs text-slate-500">{proj.url}</span>}
                                 </div>
+                                {proj.description && <p className="text-sm text-slate-700 mb-1">{proj.description}</p>}
+                                {proj.bullets && proj.bullets.length > 0 && (
+                                    <ul className="list-disc list-outside ml-4 space-y-1">
+                                        {proj.bullets.map((bullet, j) => (
+                                            <li key={j} className="text-sm text-slate-600 pl-1">{bullet}</li>
+                                        ))}
+                                    </ul>
+                                )}
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
+            )}
+
+            {/* Education & Skills Grid */}
+            <section className={`grid gap-8 ${education && education.length > 0 ? 'grid-cols-3' : 'grid-cols-1'}`}>
+                {education && education.length > 0 && (
+                    <div className="col-span-2">
+                        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.education || 'Education'}</h2>
+                        <div className="space-y-4">
+                            {education.map((edu, i) => (
+                                <div key={i}>
+                                    <h3 className="font-bold">{edu.institution}</h3>
+                                    <p className="text-sm text-slate-700">{edu.degree}</p>
+                                    <div className="flex justify-between text-xs text-slate-400 mt-1">
+                                        <span>{edu.location}</span>
+                                        <span>{edu.startDate} – {edu.endDate}</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 <div className="col-span-1">
                     <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Skills</h2>

@@ -188,11 +188,15 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
 
                     {projects && projects.length > 0 && (
                         <View style={styles.section}>
-                            <Text style={styles.sectionTitle}>Projects</Text>
+                            <Text style={styles.sectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
                             {projects.map((proj, i) => (
                                 <View key={i} style={{ marginBottom: 6 }}>
                                     <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{proj.name}</Text>
-                                    <Text style={{ fontSize: 8 }}>{proj.description}</Text>
+                                    {proj.url && <Text style={{ fontSize: 7.5, color: '#64748b' }}>{proj.url}</Text>}
+                                    {proj.description && <Text style={{ fontSize: 8 }}>{proj.description}</Text>}
+                                    {(proj.bullets || []).map((bullet, j) => (
+                                        <Text key={j} style={{ fontSize: 7.5, marginTop: 1 }}>• {bullet}</Text>
+                                    ))}
                                 </View>
                             ))}
                         </View>

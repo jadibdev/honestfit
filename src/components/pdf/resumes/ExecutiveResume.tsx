@@ -128,7 +128,7 @@ interface ExecutiveResumeProps {
 }
 
 export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
-    const { profile, experience, education, skills, coreCompetencies } = data;
+    const { profile, experience, education, skills, projects } = data;
 
     return (
         <Page size="A4" style={styles.page}>
@@ -160,7 +160,7 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
 
                 {education && education.length > 0 && (
                     <View style={styles.sidebarSection}>
-                        <Text style={styles.sidebarTitle}>Education</Text>
+                        <Text style={styles.sidebarTitle}>{data.sectionTitles?.education || 'Education'}</Text>
                         {education.map((edu, i) => (
                             <View key={i} style={{ marginBottom: 12 }}>
                                 <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{edu.degree}</Text>
@@ -182,14 +182,14 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
                 )}
 
                 <View style={styles.mainSection}>
-                    <Text style={styles.mainSectionTitle}>Professional Experience</Text>
+                    <Text style={styles.mainSectionTitle}>{data.sectionTitles?.experience || 'Professional Experience'}</Text>
                     {experience.map((job, i) => (
                         <View key={i} style={styles.experienceItem}>
                             <View style={{ marginBottom: 2 }}>
                                 <Text style={styles.role}>{job.role}</Text>
                             </View>
                             <View style={styles.companyLine}>
-                                <Text style={styles.companyName}>{job.company} | {job.location}</Text>
+                                <Text style={styles.companyName}>{job.location ? `${job.company} | ${job.location}` : job.company}</Text>
                                 <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
                             </View>
                             <View style={{ marginTop: 4 }}>
@@ -203,6 +203,31 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
                         </View>
                     ))}
                 </View>
+
+                {projects && projects.length > 0 && (
+                    <View style={styles.mainSection}>
+                        <Text style={styles.mainSectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
+                        {projects.map((proj, i) => (
+                            <View key={i} style={styles.experienceItem}>
+                                <View style={styles.companyLine}>
+                                    <Text style={styles.role}>{proj.name}</Text>
+                                    {proj.url && <Text style={styles.dates}>{proj.url}</Text>}
+                                </View>
+                                {proj.description && <Text style={styles.companyName}>{proj.description}</Text>}
+                                {proj.bullets && proj.bullets.length > 0 && (
+                                    <View style={{ marginTop: 4 }}>
+                                        {proj.bullets.map((bullet, j) => (
+                                            <View key={j} style={styles.bullet}>
+                                                <Text style={{ width: 10, fontSize: 10, color: DESIGN.COLORS.primary }}>▪</Text>
+                                                <Text style={styles.bulletText}>{bullet}</Text>
+                                            </View>
+                                        ))}
+                                    </View>
+                                )}
+                            </View>
+                        ))}
+                    </View>
+                )}
             </View>
         </Page>
     );

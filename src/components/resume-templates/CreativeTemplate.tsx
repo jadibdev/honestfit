@@ -33,7 +33,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {experience && experience.length > 0 && (
                     <section>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-4 pb-1 inline-block">
-                            {'// ' + safeSectionTitle(data.sectionTitles?.experience, 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(data.sectionTitles?.experience, 'EXPERIENCE').toUpperCase().replace(/ /g, '_')}
                         </h2>
                         <div className="space-y-6">
                             {experience.map((job: any, i) => (
@@ -64,7 +64,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {projects && projects.length > 0 && (
                     <section>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-4 pb-1 inline-block">
-                            {'// ' + safeSectionTitle(data.sectionTitles?.projects, 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(data.sectionTitles?.projects, 'PROJECTS').toUpperCase().replace(/ /g, '_')}
                         </h2>
                         <div className="space-y-6">
                             {projects.map((project: any, i) => (

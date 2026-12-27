@@ -46,8 +46,8 @@ describe('ResumeDataSchema additionalSections', () => {
     expect(parsed.success).toBe(true);
     if (parsed.success) {
       expect(parsed.data.additionalSections).toHaveLength(2);
-      expect(parsed.data.additionalSections?.[1].subtitle).toBe('Late 2025 – Mid 2026');
-      expect(parsed.data.additionalSections?.[1].items).toHaveLength(2);
+      expect(parsed.data.additionalSections?.[1]?.subtitle).toBe('Late 2025 – Mid 2026');
+      expect(parsed.data.additionalSections?.[1]?.items).toHaveLength(2);
     }
   });
 });

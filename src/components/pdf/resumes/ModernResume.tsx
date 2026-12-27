@@ -171,29 +171,31 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
             )}
 
             {/* Experience */}
-            <View style={styles.section}>
-                <View style={styles.sectionHeader}>
-                    <Text style={styles.sectionTitle}>{(data.sectionTitles?.experience || 'experience').toLowerCase()}</Text>
-                    <View style={styles.sectionLine} />
-                </View>
-                {experience.map((job, i) => (
-                    <View key={i} style={styles.jobBlock}>
-                        <View style={styles.jobHeader}>
-                            <Text style={styles.role}>{job.role}</Text>
-                            <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
-                        </View>
-                        <Text style={[styles.company, { marginBottom: 4 }]}>
-                            {job.location ? `${job.company}  |  ${job.location}` : job.company}
-                        </Text>
-                        {(job.bullets || []).map((bullet, j) => (
-                            <View key={j} style={styles.bullet}>
-                                <Text style={styles.bulletPoint}>›</Text>
-                                <Text style={styles.bulletText}>{bullet}</Text>
-                            </View>
-                        ))}
+            {experience && experience.length > 0 && (
+                <View style={styles.section}>
+                    <View style={styles.sectionHeader}>
+                        <Text style={styles.sectionTitle}>{(data.sectionTitles?.experience || 'experience').toLowerCase()}</Text>
+                        <View style={styles.sectionLine} />
                     </View>
-                ))}
-            </View>
+                    {experience.map((job, i) => (
+                        <View key={i} style={styles.jobBlock} wrap={false}>
+                            <View style={styles.jobHeader}>
+                                <Text style={styles.role}>{job.role}</Text>
+                                <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                            </View>
+                            <Text style={[styles.company, { marginBottom: 4 }]}>
+                                {job.location ? `${job.company}  |  ${job.location}` : job.company}
+                            </Text>
+                            {(job.bullets || []).map((bullet, j) => (
+                                <View key={j} style={styles.bullet}>
+                                    <Text style={styles.bulletPoint}>›</Text>
+                                    <Text style={styles.bulletText}>{bullet}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    ))}
+                </View>
+            )}
 
             {projects && projects.length > 0 && (
                 <View style={styles.section}>
@@ -202,7 +204,7 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
                         <View style={styles.sectionLine} />
                     </View>
                     {projects.map((proj, i) => (
-                        <View key={i} style={styles.jobBlock}>
+                        <View key={i} style={styles.jobBlock} wrap={false}>
                             <View style={styles.jobHeader}>
                                 <Text style={styles.role}>{proj.name}</Text>
                                 {proj.url && <Text style={styles.dates}>{proj.url}</Text>}

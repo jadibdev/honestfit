@@ -138,26 +138,28 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
                         </View>
                     )}
 
-                    <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>Key Experience</Text>
-                        {experience.map((job, i) => (
-                            <View key={i} style={styles.jobBlock}>
-                                <View style={styles.roleLine}>
-                                    <Text style={styles.role}>{job.role}</Text>
-                                    <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                    {experience && experience.length > 0 && (
+                        <View style={styles.section}>
+                            <Text style={styles.sectionTitle}>{data.sectionTitles?.experience || 'Key Experience'}</Text>
+                            {experience.map((job, i) => (
+                                <View key={i} style={styles.jobBlock} wrap={false}>
+                                    <View style={styles.roleLine}>
+                                        <Text style={styles.role}>{job.role}</Text>
+                                        <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                                    </View>
+                                    <Text style={styles.company}>{job.location ? `${job.company}, ${job.location}` : job.company}</Text>
+                                    <View style={{ marginTop: 2 }}>
+                                        {(job.bullets || []).map((bullet, j) => (
+                                            <View key={j} style={styles.bullet}>
+                                                <Text style={{ fontSize: 8, marginRight: 4 }}>•</Text>
+                                                <Text style={styles.bulletText}>{bullet}</Text>
+                                            </View>
+                                        ))}
+                                    </View>
                                 </View>
-                                <Text style={styles.company}>{job.company}, {job.location}</Text>
-                                <View style={{ marginTop: 2 }}>
-                                    {(job.bullets || []).map((bullet, j) => (
-                                        <View key={j} style={styles.bullet}>
-                                            <Text style={{ fontSize: 8, marginRight: 4 }}>•</Text>
-                                            <Text style={styles.bulletText}>{bullet}</Text>
-                                        </View>
-                                    ))}
-                                </View>
-                            </View>
-                        ))}
-                    </View>
+                            ))}
+                        </View>
+                    )}
                 </View>
 
                 {/* Sidebar Column */}
@@ -190,7 +192,7 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
                         <View style={styles.section}>
                             <Text style={styles.sectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
                             {projects.map((proj, i) => (
-                                <View key={i} style={{ marginBottom: 6 }}>
+                                <View key={i} style={{ marginBottom: 6 }} wrap={false}>
                                     <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{proj.name}</Text>
                                     {proj.url && <Text style={{ fontSize: 7.5, color: '#64748b' }}>{proj.url}</Text>}
                                     {proj.description && <Text style={{ fontSize: 8 }}>{proj.description}</Text>}

@@ -24,28 +24,30 @@ export const StandardTemplate = ({ data }: { data: ResumeContent }) => {
             </section>
 
             {/* Experience */}
-            <section className="mb-6">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.experience || 'Experience'}</h2>
-                <div className="space-y-6">
-                    {experience.map((job: any, i) => (
-                        <div key={i}>
-                            <div className="flex justify-between items-baseline mb-1">
-                                <h3 className="font-bold text-lg">{job.role || job.position || 'Role Title Missing'}</h3>
-                                <span className="text-sm text-slate-500 font-medium whitespace-nowrap">{job.startDate} – {job.endDate}</span>
+            {experience && experience.length > 0 && (
+                <section className="mb-6">
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{data.sectionTitles?.experience || 'Experience'}</h2>
+                    <div className="space-y-6">
+                        {experience.map((job: any, i) => (
+                            <div key={i}>
+                                <div className="flex justify-between items-baseline mb-1">
+                                    <h3 className="font-bold text-lg">{job.role || job.position || 'Role Title Missing'}</h3>
+                                    <span className="text-sm text-slate-500 font-medium whitespace-nowrap">{job.startDate} – {job.endDate}</span>
+                                </div>
+                                <div className="flex justify-between items-center mb-2">
+                                    <span className="text-slate-700 font-semibold">{job.company}</span>
+                                    <span className="text-xs text-slate-400">{job.location}</span>
+                                </div>
+                                <ul className="list-disc list-outside ml-4 space-y-1">
+                                    {(job.bullets || job.highlights || []).map((bullet: string, j: number) => (
+                                        <li key={j} className="text-sm text-slate-600 pl-1">{bullet}</li>
+                                    ))}
+                                </ul>
                             </div>
-                            <div className="flex justify-between items-center mb-2">
-                                <span className="text-slate-700 font-semibold">{job.company}</span>
-                                <span className="text-xs text-slate-400">{job.location}</span>
-                            </div>
-                            <ul className="list-disc list-outside ml-4 space-y-1">
-                                {(job.bullets || job.highlights || []).map((bullet: string, j: number) => (
-                                    <li key={j} className="text-sm text-slate-600 pl-1">{bullet}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                </div>
-            </section>
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {/* Projects */}
             {projects && projects.length > 0 && (

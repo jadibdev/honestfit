@@ -151,33 +151,35 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                     </View>
                 )}
 
-                <View style={styles.section}>
-                    <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.experience || 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}</Text>
-                    {experience.map((job, i) => (
-                        <View key={i} style={styles.expItem}>
-                            <View style={styles.expHeader}>
-                                <Text style={styles.expRole}>{job.role}</Text>
-                                <Text style={{ fontSize: 9 }}>{job.startDate} {'->'} {job.endDate}</Text>
-                            </View>
-                            <Text style={styles.expCompany}>{job.company} @ {job.location}</Text>
+                {experience && experience.length > 0 && (
+                    <View style={styles.section}>
+                        <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.experience || 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}</Text>
+                        {experience.map((job, i) => (
+                            <View key={i} style={styles.expItem} wrap={false}>
+                                <View style={styles.expHeader}>
+                                    <Text style={styles.expRole}>{job.role}</Text>
+                                    <Text style={{ fontSize: 9 }}>{job.startDate} {'->'} {job.endDate}</Text>
+                                </View>
+                                <Text style={styles.expCompany}>{job.location ? `${job.company} @ ${job.location}` : job.company}</Text>
 
-                            <View style={{ marginTop: 8 }}>
-                                {(job.bullets || []).map((bullet, j) => (
-                                    <View key={j} style={styles.bullet}>
-                                        <Text style={styles.bulletChar}>{'>'}</Text>
-                                        <Text style={styles.bulletText}>{bullet}</Text>
-                                    </View>
-                                ))}
+                                <View style={{ marginTop: 8 }}>
+                                    {(job.bullets || []).map((bullet, j) => (
+                                        <View key={j} style={styles.bullet}>
+                                            <Text style={styles.bulletChar}>{'>'}</Text>
+                                            <Text style={styles.bulletText}>{bullet}</Text>
+                                        </View>
+                                    ))}
+                                </View>
                             </View>
-                        </View>
-                    ))}
-                </View>
+                        ))}
+                    </View>
+                )}
 
                 {projects && projects.length > 0 && (
                     <View style={styles.section}>
                         <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.projects || 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}</Text>
                         {projects.map((project, i) => (
-                            <View key={i} style={styles.expItem}>
+                            <View key={i} style={styles.expItem} wrap={false}>
                                 <View style={styles.expHeader}>
                                     <Text style={styles.expRole}>{project.name}</Text>
                                     {project.url && (

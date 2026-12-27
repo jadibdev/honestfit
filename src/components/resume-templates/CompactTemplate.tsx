@@ -38,25 +38,27 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
                         </section>
                     )}
 
-                    <section>
-                        <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">Key Experience</h2>
-                        <div className="space-y-4">
-                            {experience.map((job: any, i) => (
-                                <div key={i}>
-                                    <div className="flex justify-between items-baseline">
-                                        <h3 className="font-bold text-sm text-slate-800">{job.role}</h3>
-                                        <span className="text-xs text-slate-500">{job.startDate} – {job.endDate}</span>
+                    {experience && experience.length > 0 && (
+                        <section>
+                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">{data.sectionTitles?.experience || 'Key Experience'}</h2>
+                            <div className="space-y-4">
+                                {experience.map((job: any, i) => (
+                                    <div key={i}>
+                                        <div className="flex justify-between items-baseline">
+                                            <h3 className="font-bold text-sm text-slate-800">{job.role}</h3>
+                                            <span className="text-xs text-slate-500">{job.startDate} – {job.endDate}</span>
+                                        </div>
+                                        <div className="text-xs text-slate-600 italic mb-1">{job.location ? `${job.company}, ${job.location}` : job.company}</div>
+                                        <ul className="list-disc list-outside ml-3 space-y-0.5">
+                                            {(job.bullets || []).map((bullet: string, j: number) => (
+                                                <li key={j} className="text-xs text-slate-600 pl-1">{bullet}</li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                    <div className="text-xs text-slate-600 italic mb-1">{job.company}, {job.location}</div>
-                                    <ul className="list-disc list-outside ml-3 space-y-0.5">
-                                        {(job.bullets || []).map((bullet: string, j: number) => (
-                                            <li key={j} className="text-xs text-slate-600 pl-1">{bullet}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
+                                ))}
+                            </div>
+                        </section>
+                    )}
                 </div>
 
                 {/* Sidebar Column */}

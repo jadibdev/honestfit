@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/Logo';
 import { PricingSection } from '@/components/landing/PricingSection';
-import { ArrowRight, CheckCircle2, FileCheck, ScanSearch, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileCheck, FileDown, ScanSearch, ShieldCheck } from 'lucide-react';
 import { getBillingMode } from '@/lib/billing-mode';
 import { APP_CONFIG } from '@/lib/config';
 import { SAMPLE_APPLICATION } from '@/lib/example/sample-application';
@@ -22,7 +22,7 @@ const steps = [
     body: 'See your match score, matched skills, and the top requirements missing from your resume before you apply.',
   },
   {
-    icon: Sparkles,
+    icon: FileDown,
     title: 'Download ready-to-send PDFs',
     body: 'Get a tailored resume and matching cover letter in five clean templates, with every rewrite explained.',
   },

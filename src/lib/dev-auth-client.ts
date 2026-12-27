@@ -1,5 +1,5 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js';
-import { isDevAuthBypassEnabledClient } from '@/lib/dev-mode';
+import { getDevBypassPassword, isDevAuthBypassEnabledClient } from '@/lib/dev-mode';
 
 interface BootstrapResponse {
   email: string;
@@ -8,12 +8,7 @@ interface BootstrapResponse {
 let bootstrapPromise: Promise<User | null> | null = null;
 
 async function bootstrapAndSignIn(supabase: SupabaseClient): Promise<User | null> {
-  const bypassPassword = process.env.NEXT_PUBLIC_DEV_AUTH_BYPASS_PASSWORD;
-  if (!bypassPassword) {
-    throw new Error(
-      'NEXT_PUBLIC_DEV_AUTH_BYPASS_PASSWORD is missing for local auth bypass.'
-    );
-  }
+  const bypassPassword = getDevBypassPassword();
 
   const bootstrapRes = await fetch('/api/dev/bootstrap-auth', { method: 'POST' });
   if (!bootstrapRes.ok) {

@@ -90,6 +90,7 @@ PROCESS:
    - Leave 'startDate' and 'endDate' as "" when an entry has no dates rather than inventing placeholders.
    - Do NOT repeat the candidate's headline (e.g. 'AI-Enabled Software Builder') as the 'role' above every product entry — use the product name itself or a concrete role if the input specifies one.
    - Preserve the candidate's distinctive honest voice in the summary instead of rewriting it into generic corporate boilerplate.
+   - Never write in third person or refer to the candidate by name (e.g., never write '<Name> stands behind...' or 'he/she/they'). Match the source resume's point of view — keep first person ('I use...', 'I remain responsible...') in prose sections when the source uses first person, and implied first-person action verbs for bullets.
 
 OUTPUT FORMAT:
 Return a single JSON object with this exact structure:

@@ -19,7 +19,7 @@ import {
   CheckCircle2,
   LayoutDashboard,
   Crown,
-  Sparkles,
+  FileText,
   Settings,
   Menu,
   X,
@@ -586,7 +586,7 @@ export default function DashboardClient() {
             <Card className="shadow-sm border-slate-200">
               <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
                 <div className="flex items-center space-x-2">
-                  <div className="h-8 w-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center font-bold text-sm">
+                  <div className="h-8 w-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold text-sm">
                     1
                   </div>
                   <CardTitle className="text-lg">Upload Resume</CardTitle>
@@ -606,7 +606,7 @@ export default function DashboardClient() {
             <Card className="shadow-sm border-slate-200">
               <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
                 <div className="flex items-center space-x-2">
-                  <div className="h-8 w-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center font-bold text-sm">
+                  <div className="h-8 w-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold text-sm">
                     2
                   </div>
                   <CardTitle className="text-lg">Job Description</CardTitle>
@@ -644,7 +644,7 @@ export default function DashboardClient() {
                   </>
                 ) : (
                   <>
-                    <Sparkles className="mr-2 h-5 w-5" />
+                    <FileText className="mr-2 h-5 w-5" />
                     Generate Documents
                   </>
                 )}
@@ -677,7 +677,7 @@ export default function DashboardClient() {
             <CardContent className="flex flex-col items-center p-8 text-center">
               {purchaseStatus === "checking" ? (
                 <>
-                  <Loader2 className="h-12 w-12 text-blue-500 animate-spin mb-4" />
+                  <Loader2 className="h-12 w-12 text-emerald-600 animate-spin mb-4" />
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
                     Verifying Purchase...
                   </h3>

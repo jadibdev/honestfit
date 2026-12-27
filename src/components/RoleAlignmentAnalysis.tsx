@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Zap, Lock, AlertTriangle, ArrowRight, Activity, Sparkles } from "lucide-react";
+import { CheckCircle2, Zap, Lock, AlertTriangle, ArrowRight, Activity } from "lucide-react";
 import { GeneratedApplication } from "@/lib/types";
 
 interface RoleAlignmentAnalysisProps {

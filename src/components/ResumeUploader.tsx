@@ -62,12 +62,12 @@ export default function ResumeUploader({ onFileSelect }: ResumeUploaderProps) {
                 />
 
                 {fileName ? (
-                    <div className="flex items-center justify-between p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                    <div className="flex items-center justify-between p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
                         <div className="flex items-center space-x-3 overflow-hidden">
-                            <div className="bg-blue-100 p-2 rounded-lg text-blue-600 shrink-0">
+                            <div className="bg-emerald-100 p-2 rounded-lg text-emerald-700 shrink-0">
                                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             </div>
-                            <span className="font-medium text-blue-900 truncate text-sm">{fileName}</span>
+                            <span className="font-medium text-emerald-900 truncate text-sm">{fileName}</span>
                         </div>
                         <button
                             onClick={(e) => {
@@ -85,7 +85,7 @@ export default function ResumeUploader({ onFileSelect }: ResumeUploaderProps) {
                         onClick={onButtonClick}
                         className="w-full h-16 bg-white border border-slate-300 rounded-xl flex items-center justify-center space-x-2 active:bg-slate-50 transition-colors cursor-pointer shadow-sm"
                     >
-                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                        <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
                         <span className="font-semibold text-slate-700">Select Resume PDF</span>
                     </div>
                 )}
@@ -94,7 +94,7 @@ export default function ResumeUploader({ onFileSelect }: ResumeUploaderProps) {
             {/* Desktop View: Drag & Drop */}
             <div
                 className={`hidden md:flex relative flex-col items-center justify-center w-full h-32 rounded-xl border-2 border-dashed transition-colors ${dragActive
-                    ? 'border-blue-500 bg-blue-50'
+                    ? 'border-emerald-500 bg-emerald-50'
                     : 'border-slate-300 bg-slate-50 hover:bg-slate-100'
                     }`}
                 onDragEnter={handleDrag}
@@ -111,7 +111,7 @@ export default function ResumeUploader({ onFileSelect }: ResumeUploaderProps) {
                 />
 
                 {fileName ? (
-                    <div className="flex items-center space-x-2 text-blue-600">
+                    <div className="flex items-center space-x-2 text-emerald-700">
                         <svg
                             className="w-6 h-6"
                             fill="none"
@@ -140,7 +140,7 @@ export default function ResumeUploader({ onFileSelect }: ResumeUploaderProps) {
                 ) : (
                     <div className="text-center cursor-pointer" onClick={onButtonClick}>
                         <p className="text-sm text-slate-600">
-                            <span className="font-semibold text-blue-600">Click to upload</span>{' '}
+                            <span className="font-semibold text-emerald-700">Click to upload</span>{' '}
                             or drag and drop
                         </p>
                         <p className="text-xs text-slate-500 mt-1">PDF or TXT (max 5MB)</p>

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { cn } from '@/lib/utils';
 import { GeneratedApplication } from '@/lib/types';
-import { CheckCircle2, TrendingUp, Sparkles, ArrowRight, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, TrendingUp, PenLine, ArrowRight, ShieldAlert } from 'lucide-react';
 import { DeepAnalysisSection } from '@/components/RoleAlignmentAnalysis';
 
 interface ResultsStackProps {
@@ -94,7 +94,7 @@ export const ResultsStack: FC<ResultsStackProps> = ({ application, className }) 
                             {phraseChanges.length > 0 && (
                                 <div>
                                     <h4 className="text-xs font-bold uppercase text-slate-400 mb-3 mt-2 flex items-center gap-1">
-                                        <Sparkles className="w-3 h-3 text-amber-500" />
+                                        <PenLine className="w-3 h-3 text-amber-500" />
                                         Smart Phrase Enhancements
                                     </h4>
                                     <div className="space-y-4">

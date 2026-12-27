@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 
 export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
     const { profile, experience, education, skills, projects, additionalSections } = data;
@@ -47,7 +47,7 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
                                     <div key={i}>
                                         <div className="flex justify-between items-baseline">
                                             <h3 className="font-bold text-sm text-slate-800">{job.role}</h3>
-                                            <span className="text-xs text-slate-500">{job.startDate} – {job.endDate}</span>
+                                            <span className="text-xs text-slate-500">{formatDateRange(job.startDate, job.endDate)}</span>
                                         </div>
                                         <div className="text-xs text-slate-600 italic mb-1">{job.location ? `${job.company}, ${job.location}` : job.company}</div>
                                         <ul className="list-disc list-outside ml-3 space-y-0.5">

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Creative: Unique header, Courier fonts for "Draft" feel, stylized accents
@@ -159,7 +159,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                             <View key={i} style={styles.expItem} wrap={false}>
                                 <View style={styles.expHeader}>
                                     <Text style={styles.expRole}>{job.role}</Text>
-                                    <Text style={{ fontSize: 9 }}>{job.startDate} {'->'} {job.endDate}</Text>
+                                    <Text style={{ fontSize: 9 }}>{formatDateRange(job.startDate, job.endDate, ' -> ')}</Text>
                                 </View>
                                 <Text style={styles.expCompany}>{job.location ? `${job.company} @ ${job.location}` : job.company}</Text>
 

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Modern: Bold Header, Blue Accents, Clean layout
@@ -182,7 +182,7 @@ export const ModernResume = ({ data }: ModernResumeProps) => {
                         <View key={i} style={styles.jobBlock} wrap={false}>
                             <View style={styles.jobHeader}>
                                 <Text style={styles.role}>{job.role}</Text>
-                                <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                                <Text style={styles.dates}>{formatDateRange(job.startDate, job.endDate)}</Text>
                             </View>
                             <Text style={[styles.company, { marginBottom: 4 }]}>
                                 {job.location ? `${job.company}  |  ${job.location}` : job.company}

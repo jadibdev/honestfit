@@ -85,6 +85,11 @@ PROCESS:
    - Keep the primary section in 'experience', the secondary section in 'projects', and place every remaining distinct section in 'additionalSections' with its concise 'title' (under 35 chars), optional 'subtitle' (such as a timeframe like "Late 2025 – Mid 2026"), optional 'note' (framing text or ledger URL), and 'items' ({ heading, meta?, text?, bullets?, url? }).
    - Tailor INSIDE each section by reordering items/bullets by job relevance and tightening wording honestly — never drop a timeframe, note, or distinct section boundary.
    - Omit 'additionalSections' (or return []) for standard resumes that already fit cleanly into 'experience', 'projects', 'education', and 'skills'.
+11. PRESERVE VOICE, LINKS, AND DATES:
+   - Keep the candidate's real product URLs, npm/license badges (e.g. 'live demo · MIT', 'npm v0.1.0 · Apache-2.0'), and framing notes when present in the source resume instead of dropping them.
+   - Leave 'startDate' and 'endDate' as "" when an entry has no dates rather than inventing placeholders.
+   - Do NOT repeat the candidate's headline (e.g. 'AI-Enabled Software Builder') as the 'role' above every product entry — use the product name itself or a concrete role if the input specifies one.
+   - Preserve the candidate's distinctive honest voice in the summary instead of rewriting it into generic corporate boilerplate.
 
 OUTPUT FORMAT:
 Return a single JSON object with this exact structure:

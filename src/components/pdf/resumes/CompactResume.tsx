@@ -2,7 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Compact: High density, 2 columns for experience/skills, minimal spacing
@@ -146,7 +146,7 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
                                 <View key={i} style={styles.jobBlock} wrap={false}>
                                     <View style={styles.roleLine}>
                                         <Text style={styles.role}>{job.role}</Text>
-                                        <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                                        <Text style={styles.dates}>{formatDateRange(job.startDate, job.endDate)}</Text>
                                     </View>
                                     <Text style={styles.company}>{job.location ? `${job.company}, ${job.location}` : job.company}</Text>
                                     <View style={{ marginTop: 2 }}>

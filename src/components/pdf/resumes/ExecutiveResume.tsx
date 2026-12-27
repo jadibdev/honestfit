@@ -2,7 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Executive uses a Sidebar layout (30% Left, 70% Right)
@@ -192,7 +192,7 @@ export const ExecutiveResume = ({ data }: ExecutiveResumeProps) => {
                                 </View>
                                 <View style={styles.companyLine}>
                                     <Text style={styles.companyName}>{job.location ? `${job.company} | ${job.location}` : job.company}</Text>
-                                    <Text style={styles.dates}>{job.startDate} – {job.endDate}</Text>
+                                    <Text style={styles.dates}>{formatDateRange(job.startDate, job.endDate)}</Text>
                                 </View>
                                 <View style={{ marginTop: 4 }}>
                                     {(job.bullets || []).map((bullet, j) => (

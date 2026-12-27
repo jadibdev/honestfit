@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 
 export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
     const { profile, experience, projects, education, skills, additionalSections } = data;
@@ -41,7 +41,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                                     <div className="flex justify-between items-baseline mb-1">
                                         <h3 className="font-bold text-sm">{job.role}</h3>
                                         <span className="text-xs font-bold text-slate-900">
-                                            {job.startDate} {'->'} {job.endDate}
+                                            {formatDateRange(job.startDate, job.endDate, ' -> ')}
                                         </span>
                                     </div>
                                     <div className="text-xs text-slate-500 italic mb-2">

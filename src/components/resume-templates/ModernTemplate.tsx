@@ -1,6 +1,6 @@
 
 import { ResumeContent } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 import { Mail, MapPin, Phone, Linkedin, Globe } from 'lucide-react';
 
 export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
@@ -45,7 +45,7 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                                 <div key={i} className="relative pl-6 border-l md:border-l-0 md:pl-0">
                                     <div className="flex flex-col md:flex-row justify-between md:items-baseline mb-2">
                                         <h3 className="font-bold text-lg text-slate-900">{job.role || job.position || 'Role Title Missing'}</h3>
-                                        <span className="text-sm font-bold text-blue-600">{job.startDate} — {job.endDate}</span>
+                                        <span className="text-sm font-bold text-blue-600">{formatDateRange(job.startDate, job.endDate, ' — ')}</span>
                                     </div>
                                     <div className="text-slate-500 font-medium mb-3">
                                         {job.location ? `${job.company} • ${job.location}` : job.company}
@@ -137,7 +137,7 @@ export const ModernTemplate = ({ data }: { data: ResumeContent }) => {
                                     <div key={i}>
                                         <div className="font-bold text-slate-900">{edu.institution}</div>
                                         <div className="text-blue-600 text-sm">{edu.degree}</div>
-                                        <div className="text-slate-400 text-xs mt-1">{edu.startDate} – {edu.endDate}</div>
+                                        <div className="text-slate-400 text-xs mt-1">{formatDateRange(edu.startDate, edu.endDate)}</div>
                                     </div>
                                 ))}
                             </div>

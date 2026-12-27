@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { safeSectionTitle } from './templates';
+import { formatDateRange, safeSectionTitle } from './templates';
 
 describe('safeSectionTitle', () => {
   it('keeps short single section titles', () => {
@@ -14,5 +14,16 @@ describe('safeSectionTitle', () => {
       safeSectionTitle('OPEN SOURCE · MERGED; EARLIER PROJECTS · LATE 2025 – MID 2026', 'Projects')
     ).toBe('Projects');
     expect(safeSectionTitle('A'.repeat(36), 'Projects')).toBe('Projects');
+  });
+});
+
+describe('formatDateRange', () => {
+  it('joins both dates with the separator and omits dangling separators', () => {
+    expect(formatDateRange('Jan 2022', 'Present')).toBe('Jan 2022 – Present');
+    expect(formatDateRange('2025', undefined)).toBe('2025');
+    expect(formatDateRange('', 'Nov 2026')).toBe('Nov 2026');
+    expect(formatDateRange('', '')).toBe('');
+    expect(formatDateRange(undefined, undefined)).toBe('');
+    expect(formatDateRange('Oct 2026', 'Nov 2026', ' -> ')).toBe('Oct 2026 -> Nov 2026');
   });
 });

@@ -86,3 +86,15 @@ export function safeSectionTitle(raw: string | undefined, fallback: string): str
     }
     return trimmed;
 }
+
+/** Joins start and end dates without leaving a dangling separator when either side is empty. */
+export function formatDateRange(
+    startDate?: string,
+    endDate?: string,
+    separator = ' – '
+): string {
+    const start = startDate?.trim();
+    const end = endDate?.trim();
+    if (start && end) return `${start}${separator}${end}`;
+    return start || end || '';
+}

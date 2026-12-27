@@ -2,7 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
-import { safeSectionTitle } from '@/lib/templates';
+import { formatDateRange, safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 const styles = StyleSheet.create({
@@ -149,7 +149,7 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                         <View key={i} style={styles.item} wrap={false}>
                             <View style={styles.itemHeader}>
                                 <Text style={styles.itemTitle}>{job.role}</Text>
-                                <Text style={styles.itemMeta}>{job.startDate} – {job.endDate}</Text>
+                                <Text style={styles.itemMeta}>{formatDateRange(job.startDate, job.endDate)}</Text>
                             </View>
                             <View style={styles.itemHeader}>
                                 <Text style={styles.itemSubtitle}>{job.company}</Text>
@@ -240,7 +240,7 @@ export const StandardResume = ({ data }: StandardResumeProps) => {
                                     <Text style={styles.itemSubtitle}>{edu.degree}</Text>
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 }}>
                                         <Text style={styles.itemMeta}>{edu.location}</Text>
-                                        <Text style={styles.itemMeta}>{edu.startDate} – {edu.endDate}</Text>
+                                        <Text style={styles.itemMeta}>{formatDateRange(edu.startDate, edu.endDate)}</Text>
                                     </View>
                                 </View>
                             ))}

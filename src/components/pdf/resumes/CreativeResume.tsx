@@ -2,6 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Creative: Unique header, Courier fonts for "Draft" feel, stylized accents
@@ -153,7 +154,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
 
                 {experience && experience.length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.experience || 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}</Text>
+                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.experience, 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}</Text>
                         {experience.map((job, i) => (
                             <View key={i} style={styles.expItem} wrap={false}>
                                 <View style={styles.expHeader}>
@@ -177,7 +178,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
 
                 {projects && projects.length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.projects || 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}</Text>
+                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.projects, 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}</Text>
                         {projects.map((project, i) => (
                             <View key={i} style={styles.expItem} wrap={false}>
                                 <View style={styles.expHeader}>
@@ -203,7 +204,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
 
                 {skills && skills.length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.skills || 'SKILL_STACK').toUpperCase().replace(/ /g, '_')}</Text>
+                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.skills, 'SKILL_STACK').toUpperCase().replace(/ /g, '_')}</Text>
                         <View style={styles.skillsBox}>
                             {skills.map((skill, i) => (
                                 <Text key={i} style={styles.skillItem}>#{skill}</Text>
@@ -214,7 +215,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
 
                 {education && education.length > 0 && (
                     <View style={[styles.section, { marginBottom: 0 }]}>
-                        <Text style={styles.sectionTitle}>{'// ' + (data.sectionTitles?.education || 'EDUCATION').toUpperCase().replace(/ /g, '_')}</Text>
+                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.education, 'EDUCATION').toUpperCase().replace(/ /g, '_')}</Text>
                         {education.map((edu, i) => (
                             <View key={i} style={{ marginBottom: 4 }}>
                                 <Text style={{ fontFamily: 'Courier-Bold' }}>{edu.degree}</Text>

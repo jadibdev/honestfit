@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 
 export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
     const { profile, experience, projects, education, skills } = data;
@@ -32,7 +33,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {experience && experience.length > 0 && (
                     <section>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-4 pb-1 inline-block">
-                            {'// ' + (data.sectionTitles?.experience || 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(data.sectionTitles?.experience, 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}
                         </h2>
                         <div className="space-y-6">
                             {experience.map((job: any, i) => (
@@ -63,7 +64,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {projects && projects.length > 0 && (
                     <section>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-4 pb-1 inline-block">
-                            {'// ' + (data.sectionTitles?.projects || 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(data.sectionTitles?.projects, 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}
                         </h2>
                         <div className="space-y-6">
                             {projects.map((project: any, i) => (
@@ -92,7 +93,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {skills && skills.length > 0 && (
                     <section>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-3 pb-1 inline-block">
-                            {'// ' + (data.sectionTitles?.skills || 'SKILL_STACK').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(data.sectionTitles?.skills, 'SKILL_STACK').toUpperCase().replace(/ /g, '_')}
                         </h2>
                         <div className="border border-dashed border-slate-900 p-3 flex flex-wrap gap-2">
                             {skills.map((skill, i) => (
@@ -107,7 +108,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {education && education.length > 0 && (
                     <section>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-3 pb-1 inline-block">
-                            {'// ' + (data.sectionTitles?.education || 'EDUCATION').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(data.sectionTitles?.education, 'EDUCATION').toUpperCase().replace(/ /g, '_')}
                         </h2>
                         <div className="space-y-2">
                             {education.map((edu, i) => (

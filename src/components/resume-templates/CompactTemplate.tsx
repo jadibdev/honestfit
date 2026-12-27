@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 
 export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
     const { profile, experience, education, skills, projects } = data;
@@ -40,7 +41,7 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
 
                     {experience && experience.length > 0 && (
                         <section>
-                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">{data.sectionTitles?.experience || 'Key Experience'}</h2>
+                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">{safeSectionTitle(data.sectionTitles?.experience, 'Key Experience')}</h2>
                             <div className="space-y-4">
                                 {experience.map((job: any, i) => (
                                     <div key={i}>
@@ -93,7 +94,7 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
 
                     {projects && projects.length > 0 && (
                         <section>
-                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">{data.sectionTitles?.projects || 'Projects'}</h2>
+                            <h2 className="text-xs font-bold uppercase border-b border-slate-200 mb-2 pb-1 text-slate-700">{safeSectionTitle(data.sectionTitles?.projects, 'Projects')}</h2>
                             <div className="space-y-3">
                                 {projects.map((proj, i) => (
                                     <div key={i}>

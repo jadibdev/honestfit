@@ -77,3 +77,12 @@ export const COVER_LETTER_TEMPLATES = [
 
 export type ResumeTemplateId = typeof RESUME_TEMPLATES[number]['id'];
 export type CoverLetterTemplateId = typeof COVER_LETTER_TEMPLATES[number]['id'];
+
+/** Falls back when a generated section title is missing or concatenates multiple headers. */
+export function safeSectionTitle(raw: string | undefined, fallback: string): string {
+    const trimmed = raw?.trim();
+    if (!trimmed || trimmed.includes(';') || trimmed.length > 35) {
+        return fallback;
+    }
+    return trimmed;
+}

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Page, View, Text, StyleSheet } from '@react-pdf/renderer';
 import { ResumeData } from '@/lib/types';
+import { safeSectionTitle } from '@/lib/templates';
 import { DESIGN } from '@/lib/design-system';
 
 // Compact: High density, 2 columns for experience/skills, minimal spacing
@@ -140,7 +141,7 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
 
                     {experience && experience.length > 0 && (
                         <View style={styles.section}>
-                            <Text style={styles.sectionTitle}>{data.sectionTitles?.experience || 'Key Experience'}</Text>
+                            <Text style={styles.sectionTitle}>{safeSectionTitle(data.sectionTitles?.experience, 'Key Experience')}</Text>
                             {experience.map((job, i) => (
                                 <View key={i} style={styles.jobBlock} wrap={false}>
                                     <View style={styles.roleLine}>
@@ -190,7 +191,7 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
 
                     {projects && projects.length > 0 && (
                         <View style={styles.section}>
-                            <Text style={styles.sectionTitle}>{data.sectionTitles?.projects || 'Projects'}</Text>
+                            <Text style={styles.sectionTitle}>{safeSectionTitle(data.sectionTitles?.projects, 'Projects')}</Text>
                             {projects.map((proj, i) => (
                                 <View key={i} style={{ marginBottom: 6 }} wrap={false}>
                                     <Text style={{ fontSize: 9, fontWeight: 'bold' }}>{proj.name}</Text>

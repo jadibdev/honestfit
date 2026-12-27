@@ -154,7 +154,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
 
                 {experience && experience.length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.experience, 'WORK_HISTORY').toUpperCase().replace(/ /g, '_')}</Text>
+                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.experience, 'EXPERIENCE').toUpperCase().replace(/ /g, '_')}</Text>
                         {experience.map((job, i) => (
                             <View key={i} style={styles.expItem} wrap={false}>
                                 <View style={styles.expHeader}>
@@ -178,7 +178,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
 
                 {projects && projects.length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.projects, 'SIDE_PROJECTS').toUpperCase().replace(/ /g, '_')}</Text>
+                        <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.projects, 'PROJECTS').toUpperCase().replace(/ /g, '_')}</Text>
                         {projects.map((project, i) => (
                             <View key={i} style={styles.expItem} wrap={false}>
                                 <View style={styles.expHeader}>

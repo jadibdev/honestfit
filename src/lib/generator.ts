@@ -75,8 +75,9 @@ PROCESS:
    - If you added "React" but the user only had "Javascript", flag it.
    - If you added "Managed 50 people" but the user only said "Team Lead", flag it.
    - Add these strings to the "honesty_warnings" array.
-9. PRESERVE UNCONVENTIONAL HEADERS:
-   - If the user uses a single short custom header for a section (e.g., 'SHIPPED PRODUCTS' instead of 'Experience'), you may preserve that string in 'sectionTitles.experience' (keep each title concise, under 35 characters).
+9. PRESERVE DISTINCT SECTIONS & UNCONVENTIONAL HEADERS:
+   - If the input has two distinct non-education history sections (for example, Employment/Products AND Open Source/Projects), map the primary section to 'experience' and the secondary section to 'projects' with their own concise 'sectionTitles' (under 35 characters each) — do NOT dump both sections into 'projects' while leaving 'experience' empty.
+   - If the user uses a single short custom header for a section (e.g., 'SHIPPED PRODUCTS' instead of 'Experience'), preserve that string in the matching 'sectionTitles' field.
    - Never concatenate multiple section headers into one string (do not join headers with ';' or combine date ranges from separate sections). If a section combines multiple original headers, use a clean standard label like 'Projects' or 'Experience'.
    - If you split a single user section (like 'SHIPPED PRODUCTS') into both 'experience' and 'projects', you may set both 'sectionTitles.experience' and 'sectionTitles.projects' to that single short header.
 

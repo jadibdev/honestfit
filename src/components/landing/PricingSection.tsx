@@ -49,22 +49,22 @@ export function PricingSection() {
             </Link>
           </div>
 
-          <div className="bg-primary rounded-2xl p-6 flex flex-col text-white">
+          <div className="bg-emerald-700 rounded-2xl p-6 flex flex-col text-white">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-lg font-bold">{PACK.generations}-Application Pack</h3>
               <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold">One-time</span>
             </div>
             <div className="flex items-baseline gap-2 mt-2">
               <div className="text-3xl font-bold">{PACK_PRICE}</div>
-              <span className="text-sm text-blue-100">({centsPerApp}¢ per application)</span>
+              <span className="text-sm text-emerald-50">({centsPerApp}¢ per application)</span>
             </div>
-            <p className="text-sm text-blue-100 mt-1 mb-6">
+            <p className="text-sm text-emerald-50 mt-1 mb-6">
               Paid once. Never expires. Full refund within {REFUND.days} days if you&apos;ve used fewer than{' '}
               {REFUND.fewerThan}.
             </p>
             <Features />
             <Link href="/login">
-              <Button className="w-full bg-white text-primary hover:bg-blue-50 font-bold">
+              <Button className="w-full bg-white text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 font-bold">
                 Get {PACK.generations} applications for {PACK_PRICE}
               </Button>
             </Link>

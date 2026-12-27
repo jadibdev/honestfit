@@ -36,6 +36,7 @@ const receipts = [
 ];
 
 const sampleDiff = SAMPLE_APPLICATION.analysis.phrase_changes?.[0];
+const sampleHonestyNote = SAMPLE_APPLICATION.analysis.honesty_warnings?.[1];
 const sampleMatched = SAMPLE_APPLICATION.analysis.keywordsMatched.slice(0, 4);
 const sampleMissing = SAMPLE_APPLICATION.analysis.gap_analysis?.missing_from_resume.slice(0, 3) ?? [];
 
@@ -70,27 +71,27 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative pt-16 pb-20 md:pt-20 md:pb-24 overflow-hidden bg-white">
+        <section className="relative pt-10 pb-20 md:pt-12 md:pb-24 overflow-hidden bg-white">
           <div className="container relative z-10 px-4 md:px-6 mx-auto text-center max-w-4xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-sm font-medium text-emerald-700 mb-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-sm font-medium text-emerald-700 mb-5">
               {sellsPacks
                 ? `${APP_CONFIG.LIMITS.FREE_LIMIT} free applications · No card · No subscription`
                 : 'Bring your own API key · Pay your AI provider directly'}
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold tracking-tight text-slate-900 mb-4 leading-tight">
               Tailor your resume to every job in 60 seconds{' '}
               <span className="text-emerald-600">
                 without inventing experience{sellsPacks ? ' — or a subscription' : ''}.
               </span>
             </h1>
 
-            <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 mb-10 leading-relaxed">
+            <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 mb-6 leading-relaxed">
               Upload your resume and paste any job description. {SITE.name} rewrites your real background to match what
               hiring managers and hiring software look for, drafts a matching cover letter, and shows every edit side by
               side.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
               <Link href="/login">
                 <Button size="lg" className="h-14 px-8 text-lg font-semibold shadow-xl shadow-primary/20">
                   {sellsPacks ? 'Tailor my resume free' : 'Try it with your key'}
@@ -109,7 +110,7 @@ export default function LandingPage() {
             </p>
 
             {sampleDiff && (
-              <div className="mt-14 text-left bg-slate-50 border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm">
+              <div className="mt-8 text-left bg-slate-50 border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -124,7 +125,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4 mb-5">
+                <div className="grid md:grid-cols-2 gap-4 mb-4">
                   <div className="bg-white rounded-xl border border-slate-200 p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1.5">Your original bullet</p>
                     <p className="text-sm text-slate-600 line-through decoration-slate-300">
@@ -141,6 +142,12 @@ export default function LandingPage() {
                     <p className="text-sm font-medium text-slate-900">&ldquo;{sampleDiff.new}&rdquo;</p>
                   </div>
                 </div>
+
+                {sampleHonestyNote && (
+                  <p className="text-xs text-slate-600 bg-amber-50/80 border border-amber-200/80 rounded-lg px-3 py-2 mb-4">
+                    <span className="font-semibold text-amber-900">Honesty check:</span> {sampleHonestyNote}
+                  </p>
+                )}
 
                 <div className="grid sm:grid-cols-2 gap-4 text-xs">
                   <div>

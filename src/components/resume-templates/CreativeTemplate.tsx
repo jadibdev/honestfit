@@ -93,7 +93,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeContent }) => {
                 {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
                     <section key={idx}>
                         <h2 className="text-lg font-bold text-slate-900 border-b-2 border-slate-900 mb-3 pb-1 inline-block">
-                            {'// ' + safeSectionTitle(section.title, 'ADDITIONAL').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(section.title, 'ADDITIONAL').toUpperCase().replace(/\s*·\s*/g, '·').replace(/ +/g, '_').replace(/·/g, ' · ')}
                             {section.subtitle ? ` [${section.subtitle}]` : ''}
                         </h2>
                         {section.note && <p className="text-xs text-slate-600 mb-3">{section.note}</p>}

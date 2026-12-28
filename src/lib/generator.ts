@@ -49,7 +49,7 @@ CRITICAL RULES (NON-NEGOTIABLE):
    - Location: Put "Remote", "New York, NY", etc. here.
 7. NO INVENTED CONTACT INFO: Do not add fake email, phone, linkedin, or website.
 8. NEVER DELETE POSITIONS: You must NOT delete, merge, or compress the user's distinct jobs or projects. If they provided 4 different products/companies, you MUST return 4 distinct blocks in the JSON (either in 'experience' or 'projects'). You may rewrite the bullets, but you cannot erase the structural history.
-9. MISSING DATES OR TITLES: If the user provides a list of projects/products under a single global date range (e.g. 'SHIPPED PRODUCTS (Nov 2025 - Present)'), you MUST apply that global date range to EVERY distinct project/product block. Do NOT output 'Date Unknown'. If they omit a specific job title for a product, infer an appropriate one (e.g., 'Software Engineer') and map the product name to the 'company' field.
+9. MISSING DATES OR TITLES: If the user provides a list of projects/products under a single global date range (e.g. 'SHIPPED PRODUCTS (Nov 2025 - Present)'), you MUST apply that global date range to EVERY distinct project/product block. Do NOT output 'Date Unknown'. If they omit a specific job title for a product/project, do NOT invent a formal employment title (NEVER infer 'Software Engineer', 'Software Developer', or similar if the input doesn't state it). Put the product/project name itself in 'role' (or 'company' if a concrete role is stated in the source) and leave 'company' as "" when there is no separate employer.
 
 PROCESS:
 1. Analyze the Job Description to extract critical keywords.
@@ -74,6 +74,7 @@ PROCESS:
    - List any Hard Skills or Claims that you ADDED which were completely absent from the original text (and not just synonyms).
    - If you added "React" but the user only had "Javascript", flag it.
    - If you added "Managed 50 people" but the user only said "Team Lead", flag it.
+   - If you added, upgraded, or inferred ANY job title or role label that does not appear verbatim in the original resume (e.g. "Software Engineer" on an untitled product), flag it.
    - Add these strings to the "honesty_warnings" array.
 9. PRESERVE DISTINCT SECTIONS & UNCONVENTIONAL HEADERS:
    - If the input has two distinct non-education history sections (for example, Employment/Products AND Open Source/Projects), map the primary section to 'experience' and the secondary section to 'projects' with their own concise 'sectionTitles' (under 35 characters each) — do NOT dump both sections into 'projects' while leaving 'experience' empty.
@@ -86,7 +87,7 @@ PROCESS:
    - Tailor INSIDE each section by reordering items/bullets by job relevance and tightening wording honestly — never drop a timeframe, note, or distinct section boundary.
    - Omit 'additionalSections' (or return []) for standard resumes that already fit cleanly into 'experience', 'projects', 'education', and 'skills'.
 11. PRESERVE VOICE, LINKS, AND DATES:
-   - Keep the candidate's real product URLs, npm/license badges (e.g. 'live demo · MIT', 'npm v0.1.0 · Apache-2.0'), and framing notes when present in the source resume instead of dropping them.
+   - Keep EVERY real product URL, demo link, npm/license badge (e.g. 'live demo · MIT', 'npm v0.1.0 · Apache-2.0'), and framing note present in the source resume — never drop live URLs when rewriting a product entry.
    - Leave 'startDate' and 'endDate' as "" when an entry has no dates rather than inventing placeholders.
    - Do NOT repeat the candidate's headline (e.g. 'AI-Enabled Software Builder') as the 'role' above every product entry — use the product name itself or a concrete role if the input specifies one.
    - Preserve the candidate's distinctive honest voice in the summary instead of rewriting it into generic corporate boilerplate.

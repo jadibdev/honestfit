@@ -1,4 +1,5 @@
 import { GenerateResponseSchema } from '@/lib/schemas';
+import { auditAndScoreGeneration } from '@/lib/integrity';
 import { kv } from '@vercel/kv';
 import { APP_CONFIG } from '@/lib/config';
 import { AiConfig, createAiClient, generationModel, hashAiConfig } from '@/lib/ai/byok';
@@ -265,7 +266,8 @@ Return a single JSON object with this exact structure:
   // Parse and Validate
   try {
     const parsedJson = JSON.parse(content);
-    return GenerateResponseSchema.parse(parsedJson);
+    const parsed = GenerateResponseSchema.parse(parsedJson);
+    return auditAndScoreGeneration(parsed, resumeText);
   } catch (parseError: any) {
     console.error('AI parse error:', safeErrorMessage(parseError));
     throw new Error('AI generated invalid data structure.');

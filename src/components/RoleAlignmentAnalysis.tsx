@@ -132,16 +132,18 @@ export function DeepAnalysisSection({ analysis }: { analysis: GeneratedApplicati
                                     )}
                                 </div>
                             </div>
-                            <div>
-                                <h4 className="text-xs font-bold text-blue-500 uppercase mb-2">Inferred (Not Explicit)</h4>
-                                <div className="flex flex-wrap gap-2">
-                                    {analysis.gap_analysis.inferred_from_context.map((skill, i) => (
-                                        <span key={i} className="px-2 py-1 bg-white border border-blue-100 text-blue-600 text-xs rounded-md" title="We found this skill implied in your experience">
-                                            {skill}
-                                        </span>
-                                    ))}
+                            {analysis.gap_analysis.inferred_from_context.length > 0 && (
+                                <div>
+                                    <h4 className="text-xs font-bold text-blue-500 uppercase mb-2">Inferred (Not Explicit)</h4>
+                                    <div className="flex flex-wrap gap-2">
+                                        {analysis.gap_analysis.inferred_from_context.map((skill, i) => (
+                                            <span key={i} className="px-2 py-1 bg-white border border-blue-100 text-blue-600 text-xs rounded-md" title="We found this skill implied in your experience">
+                                                {skill}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                         </>
                     ) : (
                         <div className="text-sm text-amber-600/60 italic p-4">

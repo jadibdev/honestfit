@@ -101,14 +101,19 @@ const RenderBody = ({ content }: { content: string | CoverLetterData }) => {
     );
 };
 
+const joinContact = (...parts: Array<string | undefined>) =>
+    parts.map((p) => p?.trim()).filter(Boolean).join(' | ');
+
 const StandardCoverLetter = ({ content, data }: { content: string | CoverLetterData, data?: ResumeContent | undefined }) => (
     <Page size="A4" style={styles.page}>
         <View style={styles.headerStd}>
             {data && (
                 <>
                     <Text style={styles.nameStd}>{data.profile.firstName} {data.profile.lastName}</Text>
-                    <Text style={styles.contactStd}>{data.profile.email} | {data.profile.phone}</Text>
-                    <Text style={styles.contactStd}>{data.profile.location}</Text>
+                    {joinContact(data.profile.email, data.profile.phone) && (
+                        <Text style={styles.contactStd}>{joinContact(data.profile.email, data.profile.phone)}</Text>
+                    )}
+                    {data.profile.location && <Text style={styles.contactStd}>{data.profile.location}</Text>}
                 </>
             )}
         </View>
@@ -118,27 +123,33 @@ const StandardCoverLetter = ({ content, data }: { content: string | CoverLetterD
     </Page>
 );
 
-const ExecutiveCoverLetter = ({ content, data }: { content: string | CoverLetterData, data?: ResumeContent | undefined }) => (
-    <Page size="A4" style={[styles.page, { fontFamily: 'Times-Roman' }]}>
-        <View style={styles.headerExec}>
-            {data && (
-                <>
-                    <Text style={styles.nameExec}>{data.profile.firstName} {data.profile.lastName}</Text>
-                    <View style={styles.contactExec}>
-                        <Text>{data.profile.email}</Text>
-                        <Text>|</Text>
-                        <Text>{data.profile.phone}</Text>
-                        <Text>|</Text>
-                        <Text>{data.profile.location}</Text>
-                    </View>
-                </>
-            )}
-        </View>
-        <View style={styles.content}>
-            <RenderBody content={content} />
-        </View>
-    </Page>
-);
+const ExecutiveCoverLetter = ({ content, data }: { content: string | CoverLetterData, data?: ResumeContent | undefined }) => {
+    const contactParts = data ? [data.profile.email, data.profile.phone, data.profile.location].map((p) => p?.trim()).filter(Boolean) : [];
+    return (
+        <Page size="A4" style={[styles.page, { fontFamily: 'Times-Roman' }]}>
+            <View style={styles.headerExec}>
+                {data && (
+                    <>
+                        <Text style={styles.nameExec}>{data.profile.firstName} {data.profile.lastName}</Text>
+                        {contactParts.length > 0 && (
+                            <View style={styles.contactExec}>
+                                {contactParts.map((part, i) => (
+                                    <React.Fragment key={i}>
+                                        {i > 0 && <Text>|</Text>}
+                                        <Text>{part}</Text>
+                                    </React.Fragment>
+                                ))}
+                            </View>
+                        )}
+                    </>
+                )}
+            </View>
+            <View style={styles.content}>
+                <RenderBody content={content} />
+            </View>
+        </Page>
+    );
+};
 
 const ModernCoverLetter = ({ content, data }: { content: string | CoverLetterData, data?: ResumeContent | undefined }) => (
     <Page size="A4" style={styles.page}>
@@ -149,12 +160,14 @@ const ModernCoverLetter = ({ content, data }: { content: string | CoverLetterDat
                         <Text style={styles.nameModern}>
                             {data.profile.firstName} <Text style={styles.nameAccentModern}>{data.profile.lastName}</Text>
                         </Text>
-                        <Text style={[styles.contactTextModern, { marginTop: 5, fontSize: 10 }]}>{data.profile.location}</Text>
+                        {data.profile.location && (
+                            <Text style={[styles.contactTextModern, { marginTop: 5, fontSize: 10 }]}>{data.profile.location}</Text>
+                        )}
                     </View>
                     <View style={styles.contactModern}>
-                        <Text style={styles.contactTextModern}>{data.profile.email}</Text>
-                        <Text style={styles.contactTextModern}>{data.profile.phone}</Text>
-                        <Text style={styles.contactTextModern}>{data.profile.linkedin}</Text>
+                        {data.profile.email && <Text style={styles.contactTextModern}>{data.profile.email}</Text>}
+                        {data.profile.phone && <Text style={styles.contactTextModern}>{data.profile.phone}</Text>}
+                        {data.profile.linkedin && <Text style={styles.contactTextModern}>{data.profile.linkedin}</Text>}
                     </View>
                 </>
             )}
@@ -174,10 +187,12 @@ const CompactCoverLetter = ({ content, data }: { content: string | CoverLetterDa
                         <Text style={styles.nameCompact}>
                             {data.profile.firstName} {data.profile.lastName}
                         </Text>
-                        <Text style={{ fontSize: 9, color: '#666' }}>{data.profile.location}</Text>
+                        {data.profile.location && <Text style={{ fontSize: 9, color: '#666' }}>{data.profile.location}</Text>}
                     </View>
                     <View style={{ alignItems: 'flex-end', justifyContent: 'flex-end' }}>
-                        <Text style={{ fontSize: 9, color: '#444' }}>{data.profile.email} | {data.profile.phone}</Text>
+                        {joinContact(data.profile.email, data.profile.phone) && (
+                            <Text style={{ fontSize: 9, color: '#444' }}>{joinContact(data.profile.email, data.profile.phone)}</Text>
+                        )}
                     </View>
                 </>
             )}
@@ -195,12 +210,14 @@ const CreativeCoverLetter = ({ content, data }: { content: string | CoverLetterD
                 <>
                     <View>
                         <Text style={styles.nameCreative}>{data.profile.firstName} {data.profile.lastName}</Text>
-                        <Text style={{ fontSize: 10, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 2 }}>{data.profile.title}</Text>
+                        {data.profile.title && (
+                            <Text style={{ fontSize: 10, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 2 }}>{data.profile.title}</Text>
+                        )}
                     </View>
                     <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                        <Text style={styles.contactCreative}>{data.profile.email}</Text>
-                        <Text style={styles.contactCreative}>{data.profile.phone}</Text>
-                        <Text style={styles.contactCreative}>{data.profile.website}</Text>
+                        {data.profile.email && <Text style={styles.contactCreative}>{data.profile.email}</Text>}
+                        {data.profile.phone && <Text style={styles.contactCreative}>{data.profile.phone}</Text>}
+                        {data.profile.website && <Text style={styles.contactCreative}>{data.profile.website}</Text>}
                     </View>
                 </>
             )}

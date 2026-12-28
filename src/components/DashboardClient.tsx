@@ -407,7 +407,7 @@ export default function DashboardClient() {
 
       {/* Sidebar (Executive Navy) */}
       <aside
-        className={`w-72 bg-slate-900 border-r border-slate-800 flex flex-col fixed inset-y-0 z-40 text-slate-300 transition-transform duration-300 ease-in-out lg:translate-x-0 ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`w-72 bg-slate-900 border-r border-slate-800 flex flex-col fixed inset-y-0 left-0 z-40 text-slate-300 transition-transform duration-300 ease-in-out lg:translate-x-0 ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="p-6 border-b border-slate-800 flex items-center justify-between">
           <Logo className="text-white" />
@@ -480,7 +480,7 @@ export default function DashboardClient() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-slate-400">
-                    Generation Balance
+                    Paid Balance
                   </span>
                   <span className="text-xs font-bold text-white">
                     {generationsRemaining} left
@@ -495,7 +495,7 @@ export default function DashboardClient() {
                       0,
                       APP_CONFIG.LIMITS.FREE_LIMIT - generationCount,
                     )}
-                    /{APP_CONFIG.LIMITS.FREE_LIMIT}
+                    /{APP_CONFIG.LIMITS.FREE_LIMIT} left
                   </span>
                 </div>
                 {usesOwnKey && (

@@ -25,19 +25,23 @@ export const CoverLetterRenderer = ({ template, content, resumeData, className }
     const renderHeader = () => {
         if (!resumeData) return null;
         const { firstName, lastName, email, phone, location } = resumeData.profile;
+        const contactParts = [email, phone, location].filter((v): v is string => Boolean(v && v.trim()));
 
         switch (template) {
             case 'executive':
                 return (
                     <div className="bg-emerald-50 -mx-12 -mt-12 p-12 mb-8 text-center border-b-4 border-emerald-800">
                         <h1 className="text-4xl font-serif text-emerald-900 uppercase tracking-widest mb-4 font-bold">{firstName} {lastName}</h1>
-                        <div className="text-sm font-serif text-emerald-700 flex justify-center gap-4 flex-wrap uppercase tracking-wider">
-                            <span>{email}</span>
-                            <span>|</span>
-                            <span>{phone}</span>
-                            <span>|</span>
-                            <span>{location}</span>
-                        </div>
+                        {contactParts.length > 0 && (
+                            <div className="text-sm font-serif text-emerald-700 flex justify-center gap-4 flex-wrap uppercase tracking-wider">
+                                {contactParts.map((part, i) => (
+                                    <React.Fragment key={i}>
+                                        {i > 0 && <span>|</span>}
+                                        <span>{part}</span>
+                                    </React.Fragment>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 );
             case 'creative':
@@ -48,9 +52,7 @@ export const CoverLetterRenderer = ({ template, content, resumeData, className }
                             <p className="text-slate-400 text-xs uppercase tracking-[0.2em]">{resumeData.profile.title || 'Creative Professional'}</p>
                         </div>
                         <div className="text-right text-xs text-slate-400 space-y-1">
-                            <p>{email}</p>
-                            <p>{phone}</p>
-                            <p>{location}</p>
+                            {contactParts.map((part, i) => <p key={i}>{part}</p>)}
                         </div>
                     </div>
                 );
@@ -60,13 +62,16 @@ export const CoverLetterRenderer = ({ template, content, resumeData, className }
                         <div className="flex justify-between items-end">
                             <div>
                                 <h1 className="text-3xl font-bold text-slate-900 leading-none mb-1">{firstName} {lastName}</h1>
-                                <p className="text-slate-500 font-medium text-sm">{location}</p>
+                                {location && <p className="text-slate-500 font-medium text-sm">{location}</p>}
                             </div>
                             <div className="text-right text-xs text-slate-600 flex flex-col justify-end gap-1">
                                 <div className="flex gap-3 justify-end font-medium">
-                                    <span>{email}</span>
-                                    <span>|</span>
-                                    <span>{phone}</span>
+                                    {[email, phone].filter(Boolean).map((part, i) => (
+                                        <React.Fragment key={i}>
+                                            {i > 0 && <span>|</span>}
+                                            <span>{part}</span>
+                                        </React.Fragment>
+                                    ))}
                                 </div>
                             </div>
                         </div>
@@ -77,11 +82,11 @@ export const CoverLetterRenderer = ({ template, content, resumeData, className }
                     <div className="mb-10 flex justify-between items-start border-l-4 border-blue-600 pl-6">
                         <div>
                             <h1 className="text-5xl font-sans font-black text-slate-900 tracking-tighter mb-2">{firstName} <span className="text-blue-600">{lastName}</span></h1>
-                            <p className="text-slate-500 font-medium text-lg">{location}</p>
+                            {location && <p className="text-slate-500 font-medium text-lg">{location}</p>}
                         </div>
                         <div className="text-right text-sm font-semibold text-slate-600 flex flex-col gap-1">
-                            <span>{email}</span>
-                            <span>{phone}</span>
+                            {email && <span>{email}</span>}
+                            {phone && <span>{phone}</span>}
                         </div>
                     </div>
                 );
@@ -90,13 +95,16 @@ export const CoverLetterRenderer = ({ template, content, resumeData, className }
                 return (
                     <div className="mb-8 border-b border-slate-200 pb-6">
                         <h1 className="text-3xl font-bold text-slate-800 mb-2">{firstName} {lastName}</h1>
-                        <div className="text-sm text-slate-600 flex gap-3 flex-wrap items-center">
-                            <span>{email}</span>
-                            <span className="text-slate-300">•</span>
-                            <span>{phone}</span>
-                            <span className="text-slate-300">•</span>
-                            <span>{location}</span>
-                        </div>
+                        {contactParts.length > 0 && (
+                            <div className="text-sm text-slate-600 flex gap-3 flex-wrap items-center">
+                                {contactParts.map((part, i) => (
+                                    <React.Fragment key={i}>
+                                        {i > 0 && <span className="text-slate-300">•</span>}
+                                        <span>{part}</span>
+                                    </React.Fragment>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 );
         }

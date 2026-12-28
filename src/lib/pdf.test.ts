@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFString, StandardFonts } from 'pdf-lib';
 import { parsePdf, PDF_PARSE_ERROR_MESSAGE } from '@/lib/pdf';
 import { PublicError } from '@/lib/http-errors';
 
@@ -68,5 +68,32 @@ describe('parsePdf', () => {
         const buffer = await makePdf(true);
         await expectPublic400(parsePdf(buffer.subarray(0, 40)));
         spy.mockRestore();
+    });
+
+    it('appends embedded hyperlink annotation URLs not visible in page text', async () => {
+        const doc = await PDFDocument.create();
+        const font = await doc.embedFont(StandardFonts.Helvetica);
+        const page = doc.addPage([612, 792]);
+        page.drawText('Jane Example', { x: 72, y: 720, size: 14, font });
+        page.drawText('GitHub · LinkedIn', { x: 72, y: 696, size: 12, font });
+        const linkAnnot = doc.context.register(
+            doc.context.obj({
+                Type: 'Annot',
+                Subtype: 'Link',
+                Rect: [72, 692, 180, 710],
+                Border: [0, 0, 0],
+                A: {
+                    Type: 'Action',
+                    S: 'URI',
+                    URI: PDFString.of('https://github.com/jane-example'),
+                },
+            })
+        );
+        page.node.set(PDFName.of('Annots'), doc.context.obj([linkAnnot]));
+        const buffer = Buffer.from(await doc.save({ useObjectStreams: true }));
+
+        const text = await parsePdf(buffer);
+        expect(text).toContain('Jane Example');
+        expect(text).toContain('https://github.com/jane-example');
     });
 });

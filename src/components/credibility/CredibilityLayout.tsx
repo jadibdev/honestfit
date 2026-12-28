@@ -90,7 +90,12 @@ export const CredibilityLayout: FC<CredibilityLayoutProps> = ({ application, app
                                     ? <ResumePdf content={resumeContent} template={selectedTemplate} />
                                     : <CoverLetterPdf content={coverLetterContent} resumeData={resumeContent} template={selectedTemplate} />
                             }
-                            fileName={activeDocument === 'resume' ? 'RESUME.pdf' : `Honestfit_${application.companyName}_CoverLetter.pdf`}
+                            fileName={(() => {
+                                const safeCompany = (application.companyName || 'Application').replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '') || 'Application';
+                                return activeDocument === 'resume'
+                                    ? `Honestfit_${safeCompany}_Resume.pdf`
+                                    : `Honestfit_${safeCompany}_CoverLetter.pdf`;
+                            })()}
                             label="Download for free"
                         />
                     </div>

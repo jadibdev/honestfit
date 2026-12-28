@@ -18,7 +18,8 @@ const styles = StyleSheet.create({
     // Header
     headerContainer: {
         backgroundColor: '#1f2937', // Dark Gray
-        padding: 30,
+        paddingVertical: 18,
+        paddingHorizontal: 26,
         color: '#fff',
         flexDirection: 'row',
         justifyContent: 'space-between',
@@ -50,29 +51,30 @@ const styles = StyleSheet.create({
 
     // Main
     bodyMap: {
-        padding: 30,
+        paddingVertical: 18,
+        paddingHorizontal: 26,
     },
 
     // Section
     section: {
-        marginBottom: 20,
+        marginBottom: 12,
     },
     sectionTitle: {
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: 'Courier-Bold',
         color: '#1f2937',
-        borderBottomWidth: 3,
+        borderBottomWidth: 2,
         borderBottomColor: '#1f2937',
-        paddingBottom: 4,
-        marginBottom: 12,
+        paddingBottom: 3,
+        marginBottom: 8,
         display: 'flex',
         alignSelf: 'flex-start', // Fit content width
     },
 
     // Experience Item
     expItem: {
-        marginBottom: 16,
-        paddingLeft: 12,
+        marginBottom: 10,
+        paddingLeft: 10,
         borderLeftWidth: 2,
         borderLeftColor: '#e5e7eb',
     },
@@ -80,44 +82,44 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'baseline',
-        marginBottom: 4,
+        marginBottom: 3,
     },
     expRole: {
         fontFamily: 'Courier-Bold',
-        fontSize: 12,
+        fontSize: 11,
     },
     expCompany: {
-        fontSize: 10,
+        fontSize: 9.5,
         color: '#4b5563',
         fontStyle: 'italic',
     },
     bullet: {
         flexDirection: 'row',
-        marginBottom: 4,
+        marginBottom: 2,
     },
     bulletChar: {
-        width: 15,
-        fontSize: 12,
+        width: 14,
+        fontSize: 10,
         color: '#1f2937',
     },
     bulletText: {
         flex: 1,
-        fontSize: 9,
-        lineHeight: 1.4,
+        fontSize: 8.5,
+        lineHeight: 1.25,
     },
 
     // Skills Box
     skillsBox: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: 8,
-        padding: 12,
+        gap: 5,
+        padding: 8,
         borderWidth: 1,
         borderColor: '#1f2937',
         borderStyle: 'dashed',
     },
     skillItem: {
-        fontSize: 9,
+        fontSize: 8.5,
         fontFamily: 'Courier-Bold',
     }
 });
@@ -137,9 +139,9 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                     <Text style={styles.roleTitle}>{profile.title || 'Creative Professional'}</Text>
                 </View>
                 <View style={styles.contactCol}>
-                    <Text style={styles.contactItem}>{profile.email}</Text>
-                    <Text style={styles.contactItem}>{profile.phone}</Text>
-                    <Text style={styles.contactItem}>{profile.location}</Text>
+                    {profile.email && <Text style={styles.contactItem}>{profile.email}</Text>}
+                    {profile.phone && <Text style={styles.contactItem}>{profile.phone}</Text>}
+                    {profile.location && <Text style={styles.contactItem}>{profile.location}</Text>}
                     {profile.website && <Text style={styles.contactItem}>{profile.website}</Text>}
                 </View>
             </View>
@@ -148,7 +150,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                 {profile.summary && (
                     <View style={styles.section}>
                         <Text style={styles.sectionTitle}>{'// BIO'}</Text>
-                        <Text style={{ fontSize: 9.5, lineHeight: 1.5 }}>{profile.summary}</Text>
+                        <Text style={{ fontSize: 9, lineHeight: 1.35 }}>{profile.summary}</Text>
                     </View>
                 )}
 
@@ -163,7 +165,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                                 </View>
                                 <Text style={styles.expCompany}>{job.location ? `${job.company} @ ${job.location}` : job.company}</Text>
 
-                                <View style={{ marginTop: 8 }}>
+                                <View style={{ marginTop: 4 }}>
                                     {(job.bullets || []).map((bullet, j) => (
                                         <View key={j} style={styles.bullet}>
                                             <Text style={styles.bulletChar}>{'>'}</Text>
@@ -205,7 +207,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                 {additionalSections && additionalSections.length > 0 && additionalSections.map((section, idx) => (
                     <View key={idx} style={styles.section}>
                         <Text style={styles.sectionTitle}>
-                            {'// ' + safeSectionTitle(section.title, 'ADDITIONAL').toUpperCase().replace(/ /g, '_')}
+                            {'// ' + safeSectionTitle(section.title, 'ADDITIONAL').toUpperCase().replace(/\s*·\s*/g, '·').replace(/ +/g, '_').replace(/·/g, ' · ')}
                             {section.subtitle ? `  [${section.subtitle}]` : ''}
                         </Text>
                         {section.note && (
@@ -236,7 +238,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                 ))}
 
                 {skills && skills.length > 0 && (
-                    <View style={styles.section}>
+                    <View style={styles.section} wrap={false}>
                         <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.skills, 'SKILL_STACK').toUpperCase().replace(/ /g, '_')}</Text>
                         <View style={styles.skillsBox}>
                             {skills.map((skill, i) => (
@@ -247,7 +249,7 @@ export const CreativeResume = ({ data }: CreativeResumeProps) => {
                 )}
 
                 {education && education.length > 0 && (
-                    <View style={[styles.section, { marginBottom: 0 }]}>
+                    <View style={[styles.section, { marginBottom: 0 }]} wrap={false}>
                         <Text style={styles.sectionTitle}>{'// ' + safeSectionTitle(data.sectionTitles?.education, 'EDUCATION').toUpperCase().replace(/ /g, '_')}</Text>
                         {education.map((edu, i) => (
                             <View key={i} style={{ marginBottom: 4 }}>

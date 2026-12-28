@@ -235,7 +235,7 @@ export default function SettingsPage() {
                     <CardContent className="space-y-6">
                         <div className="bg-slate-50 p-4 rounded-lg border border-slate-100 flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-slate-500 mb-1">Generation Balance</p>
+                                <p className="text-sm text-slate-500 mb-1">Paid Balance</p>
                                 <span className="text-xl font-bold text-slate-900">
                                     {(profile?.generations_remaining || 0) + (profile?.credits || 0)} job applications left
                                 </span>

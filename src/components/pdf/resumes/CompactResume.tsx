@@ -113,19 +113,19 @@ export const CompactResume = ({ data }: CompactResumeProps) => {
         <Page size="A4" style={styles.page}>
             {/* Compact Header */}
             <View style={styles.header}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                    <View>
-                        <Text style={styles.name}>{profile.firstName} {profile.lastName}</Text>
-                        <Text style={{ fontSize: 10, color: '#4b5563' }}>{profile.title}</Text>
-                    </View>
-                    <View style={styles.contactRow}>
-                        <Text>{profile.email}</Text>
-                        <Text>|</Text>
-                        <Text>{profile.phone}</Text>
-                        <Text>|</Text>
-                        <Text>{profile.location}</Text>
-                        {profile.linkedin && <><Text>|</Text><Text>{profile.linkedin}</Text></>}
-                    </View>
+                <View>
+                    <Text style={styles.name}>{profile.firstName} {profile.lastName}</Text>
+                    {profile.title && <Text style={{ fontSize: 10, color: '#4b5563', marginTop: 2 }}>{profile.title}</Text>}
+                </View>
+                <View style={[styles.contactRow, { marginTop: 4, flexWrap: 'wrap' }]}>
+                    {[profile.email, profile.phone, profile.location, profile.linkedin, profile.website]
+                        .filter(Boolean)
+                        .map((item, i) => (
+                            <React.Fragment key={i}>
+                                {i > 0 && <Text>|</Text>}
+                                <Text>{item}</Text>
+                            </React.Fragment>
+                        ))}
                 </View>
             </View>
 

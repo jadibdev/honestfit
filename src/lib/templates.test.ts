@@ -25,5 +25,6 @@ describe('formatDateRange', () => {
     expect(formatDateRange('', '')).toBe('');
     expect(formatDateRange(undefined, undefined)).toBe('');
     expect(formatDateRange('Oct 2026', 'Nov 2026', ' -> ')).toBe('Oct 2026 -> Nov 2026');
+    expect(formatDateRange('Dec 2026', 'Dec 2026')).toBe('Dec 2026');
   });
 });

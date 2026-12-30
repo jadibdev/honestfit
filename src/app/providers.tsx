@@ -16,14 +16,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
             posthog.init(POSTHOG_KEY, {
                 api_host: POSTHOG_HOST,
                 person_profiles: 'identified_only',
-                capture_pageview: false, // pageviews are captured manually
+                capture_pageview: 'history_change',
+                capture_pageleave: true,
                 // Error tracking: unhandled errors and promise rejections.
                 capture_exceptions: true,
-                // Clicked elements' text and attributes could hold resume or job text.
-                mask_all_text: true,
-                mask_all_element_attributes: true,
-                // No session replay: pages show resumes and job descriptions.
-                disable_session_recording: true,
+                // Keep password / API key inputs masked in session replays.
+                session_recording: {
+                    maskAllInputs: false,
+                    maskInputOptions: { password: true },
+                },
                 // Last layer: strip keys, cookies, headers, bodies and long exception text.
                 before_send: scrubPostHogEvent,
             });

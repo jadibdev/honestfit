@@ -89,7 +89,7 @@ export default function PrivacyPage() {
                     <ul className={UL}>
                         <li>Supabase (sign-in and database), Vercel (hosting and request logs), Upstash (rate limiting){paid && ', OpenAI (writing your documents), Stripe (payments)'}.</li>
                         <li>Google or LinkedIn, if you sign in with them.</li>
-                        <li>Error reporting (PostHog or Sentry) and product analytics (PostHog) only when the operator has configured them. Error reports never include your AI key or your resume and job text.</li>
+                        <li>Error reporting (PostHog or Sentry) and product analytics including session replay (PostHog) only when the operator has configured them. Password and API key fields are masked in replays, and error reports never include your AI key or your resume and job text.</li>
                     </ul>
 
                     <h2 className={H2}>Deleting your data</h2>

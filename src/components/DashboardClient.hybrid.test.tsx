@@ -49,7 +49,7 @@ afterEach(() => {
 /** Waits for the balance to load, then pastes a job and generates. */
 async function generate(freeLeft: number) {
   render(<DashboardClient />);
-  await screen.findByText(`${freeLeft}/${FREE}`);
+  await screen.findByText(`${freeLeft}/${FREE} left`);
   const job = document.getElementById('job-description-textarea') as HTMLTextAreaElement;
   fireEvent.change(job, { target: { value: 'A job' } });
   const button = screen.getByRole('button', { name: /generate documents/i }) as HTMLButtonElement;

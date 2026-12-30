@@ -95,6 +95,6 @@ export function formatDateRange(
 ): string {
     const start = startDate?.trim();
     const end = endDate?.trim();
-    if (start && end) return `${start}${separator}${end}`;
+    if (start && end) return start === end ? start : `${start}${separator}${end}`;
     return start || end || '';
 }

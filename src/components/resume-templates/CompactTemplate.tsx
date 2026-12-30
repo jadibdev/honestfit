@@ -8,24 +8,19 @@ export const CompactTemplate = ({ data }: { data: ResumeContent }) => {
         <div className="p-8 bg-white text-slate-900 font-sans min-h-[800px] text-sm leading-snug">
             {/* Header */}
             <header className="border-b border-slate-300 pb-3 mb-4">
-                <div className="flex justify-between items-end">
-                    <div>
-                        <h1 className="text-2xl font-bold text-slate-900 leading-none mb-1">{profile.firstName} {profile.lastName}</h1>
-                        <p className="text-slate-500 font-medium">{profile.title}</p>
-                    </div>
-                    <div className="text-right text-xs text-slate-600 flex gap-3">
-                        <span>{profile.email}</span>
-                        <span>|</span>
-                        <span>{profile.phone}</span>
-                        <span>|</span>
-                        <span>{profile.location}</span>
-                        {profile.linkedin && (
-                            <>
-                                <span>|</span>
-                                <span>{profile.linkedin}</span>
-                            </>
-                        )}
-                    </div>
+                <div>
+                    <h1 className="text-2xl font-bold text-slate-900 leading-none mb-1">{profile.firstName} {profile.lastName}</h1>
+                    {profile.title && <p className="text-slate-500 font-medium">{profile.title}</p>}
+                </div>
+                <div className="text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1 mt-1.5">
+                    {[profile.email, profile.phone, profile.location, profile.linkedin, profile.website]
+                        .filter(Boolean)
+                        .map((item, i) => (
+                            <span key={i} className="inline-flex items-center gap-3">
+                                {i > 0 && <span className="text-slate-300">|</span>}
+                                <span>{item}</span>
+                            </span>
+                        ))}
                 </div>
             </header>
 
